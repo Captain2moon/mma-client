@@ -1,16 +1,16 @@
 /*
  * This source file is an example
  */
-package org.helmo.example.views;
+package org.helmo.mma.admin.infrastructures;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-public class View {
+public class Repository {
     private static final Logger LOGGER = LogManager.getLogger();
 
     //TODO supprime-moi, je suis un exemple
-    public static void greets() {
-        LOGGER.info("Bonjour de la vue");
+    public static void greetsFromInfra() {
+        LOGGER.warn("Coucou depuis l'infrastructure");
     }
 }
