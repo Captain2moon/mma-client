@@ -1,4 +1,4 @@
-package org.helmo.mma.admin.domains;
+package org.helmo.mma.admin.domains.entities;
 
 public class User {
     private final Matricule matricule;

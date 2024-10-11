@@ -1,7 +1,6 @@
-package org.helmo.mma.admin.domains;
+package org.helmo.mma.admin.domains.entities;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
 public class UserTest {
 
