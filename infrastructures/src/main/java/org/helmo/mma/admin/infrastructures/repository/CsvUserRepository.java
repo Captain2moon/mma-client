@@ -30,7 +30,7 @@ public class CsvUserRepository {
                 usersCsv.add(new User(matricule, email, name));
             }
         }
-g
+
         return usersCsv;
     }
 }
