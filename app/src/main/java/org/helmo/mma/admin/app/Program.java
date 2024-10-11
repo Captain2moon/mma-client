@@ -4,12 +4,10 @@
 package org.helmo.mma.admin.app;
 
 
-import org.helmo.mma.admin.infrastructures.Repository;
 import org.helmo.mma.admin.views.View;
 
 public class Program {
     public static void main(String[] args) {
         View.greets();
-        Repository.greetsFromInfra();
     }
 }
