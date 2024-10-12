@@ -5,6 +5,7 @@ import org.helmo.mma.admin.domains.exception.EmailFormatException;
 import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
 import org.helmo.mma.admin.domains.objet_value.Email;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
+import org.helmo.mma.admin.domains.repository.UserRepository;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -24,7 +25,7 @@ import java.util.Objects;
  * @author Jason Engels
  * @version 1.0
  */
-public class CsvUserRepository {
+public class CsvUserRepository implements UserRepository {
     private final String path;
 
     /**
@@ -49,7 +50,8 @@ public class CsvUserRepository {
      * @throws MatriculeFormatException Si le format du matricule est incorrect lors de la création d'un utilisateur
      * @throws EmailFormatException Si le format du email est incorrect lors de la création d'un utilisateur
      */
-    public List<User> readFile() throws IOException, MatriculeFormatException, EmailFormatException {
+    @Override
+    public List<User> readFile() throws IOException {
         List<User> usersCsv = new ArrayList<>();
 
         try (BufferedReader reader = Files.newBufferedReader(Path.of(path))) {

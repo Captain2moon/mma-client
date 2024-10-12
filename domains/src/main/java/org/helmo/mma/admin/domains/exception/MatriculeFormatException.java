@@ -18,7 +18,7 @@ package org.helmo.mma.admin.domains.exception;
  * @version 1.0
  * @author Jason Engels
  */
-public class MatriculeFormatException extends Exception {
+public class MatriculeFormatException extends RuntimeException {
     /**
      * Lance un exception de format
      *
