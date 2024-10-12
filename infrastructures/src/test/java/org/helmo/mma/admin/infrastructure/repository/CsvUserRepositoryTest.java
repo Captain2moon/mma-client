@@ -1,8 +1,6 @@
 package org.helmo.mma.admin.infrastructure.repository;
 
 import org.helmo.mma.admin.domains.entities.User;
-import org.helmo.mma.admin.domains.exception.EmailFormatException;
-import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
 import org.helmo.mma.admin.domains.objet_value.Email;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
@@ -23,7 +21,7 @@ public class CsvUserRepositoryTest {
     List<User> users = new ArrayList<>();
 
     @BeforeEach
-    public void setUp() throws MatriculeFormatException, EmailFormatException, IOException {
+    public void setUp() throws IOException {
         path = "src/test/resources/UsersTest.csv";
 
         users.add(new User(new Matricule("Q123045"), new Email("a.durant@helmo.be"), "Alice Durant"));
@@ -36,14 +34,14 @@ public class CsvUserRepositoryTest {
     }
 
     @Test
-    public void givenFileExists_whenCallReadFile_thenListOfUsers() throws IOException, MatriculeFormatException, EmailFormatException {
+    public void givenFileExists_whenCallReadFile_thenListOfUsers() throws IOException{
 
         Files.write(Path.of(path),
                 """
                 Matricule;Email;Nom
-                Q123045,a.durant@helmo.be,Alice Durant
-                Q123455,b.martin@helmo.be,Bob Martin
-                A451584,c.charlie@helmo.be,Charlie Charlie
+                Q123045;a.durant@helmo.be;Alice Durant
+                Q123455;b.martin@helmo.be;Bob Martin
+                A451584;c.charlie@helmo.be;Charlie Charlie
                 """.getBytes());
         CsvUserRepository repository = new CsvUserRepository(path);
 
@@ -54,7 +52,7 @@ public class CsvUserRepositoryTest {
     }
 
     @Test
-    void givenFileExistsButEmpty_whenCallReadFile_thenListEmptyList() throws IOException, MatriculeFormatException, EmailFormatException {
+    void givenFileExistsButEmpty_whenCallReadFile_thenListEmptyList() throws IOException {
 
         Files.write(Path.of(path), "Matricule;Email;Nom".getBytes());
         CsvUserRepository repository = new CsvUserRepository(path);
@@ -65,14 +63,14 @@ public class CsvUserRepositoryTest {
     }
 
     @Test
-    void givenNoFile_whenCallReadFile_thenIOException() throws IOException, MatriculeFormatException, EmailFormatException {
+    void givenNoFile_whenCallReadFile_thenIOException()  {
         CsvUserRepository repository = new CsvUserRepository("src/test/resources/Users.csv");
 
         assertThrows(IOException.class, () -> repository.readFile());
     }
 
     @Test
-    void givenPathNull_whenCallReadFile_thenNullPointerException() throws IOException, MatriculeFormatException, EmailFormatException {
+    void givenPathNull_whenCallReadFile_thenNullPointerException() {
         assertThrows(NullPointerException.class, () -> new CsvUserRepository(null));
     }
 }

@@ -61,16 +61,16 @@ public class CsvUserRepository implements UserRepository {
         return usersCsv;
     }
 
-    private void createUser(BufferedReader reader, List<User> usersCsv) throws IOException, MatriculeFormatException {
+    private void createUser(BufferedReader reader, List<User> usersCsv) throws IOException {
         String line;
 
         reader.readLine();
 
         line = reader.readLine();
         while (line != null) {
-            Matricule matricule = new Matricule(line.split(",")[0]);
-            Email email = new Email(line.split(",")[1]);
-            String name = line.split(",")[2];
+            Matricule matricule = new Matricule(line.split(";")[0]);
+            Email email = new Email(line.split(";")[1]);
+            String name = line.split(";")[2];
 
             usersCsv.add(new User(matricule, email, name));
             line = reader.readLine();
