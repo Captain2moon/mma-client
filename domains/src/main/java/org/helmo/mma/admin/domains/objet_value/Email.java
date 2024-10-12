@@ -1,9 +1,8 @@
-package org.helmo.mma.admin.domains.objetValue;
+package org.helmo.mma.admin.domains.objet_value;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.exception.EmailFormatException;
-import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
 
 import java.util.Objects;
 
@@ -19,7 +18,7 @@ public final class Email {
     private static final String PATTERN_EMAIL = "^[a-z]+\\.[a-z]+@helmo\\.be$";
     private static final Logger LOGGER = LogManager.getLogger();
 
-    private final String email;
+    private final String userEmail;
 
     /**
      * Crée un Email selon un format
@@ -29,27 +28,25 @@ public final class Email {
      */
     public Email(String email) throws EmailFormatException {
         if (isValidFormat(email)) {
-            this.email = email;
+            this.userEmail = email;
         } else {
             LOGGER.error("Format incorrect pour l'email: " + email);
             throw new EmailFormatException("L'email '" + email + "' n'est pas au bon format.");
         }
     }
 
-    public String getEmail() {
-        return email;
+    public String getUserEmail() {
+        return userEmail;
     }
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-
-        return other instanceof Email that && Objects.equals(email, that.email);
+        return this == other || other instanceof Email that && Objects.equals(userEmail, that.userEmail);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(email);
+        return Objects.hashCode(userEmail);
     }
 
     private boolean isValidFormat(String email) {

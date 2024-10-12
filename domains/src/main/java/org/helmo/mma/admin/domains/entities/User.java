@@ -1,8 +1,7 @@
 package org.helmo.mma.admin.domains.entities;
 
-import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
-import org.helmo.mma.admin.domains.objetValue.Email;
-import org.helmo.mma.admin.domains.objetValue.Matricule;
+import org.helmo.mma.admin.domains.objet_value.Email;
+import org.helmo.mma.admin.domains.objet_value.Matricule;
 
 import java.util.Objects;
 
@@ -18,8 +17,8 @@ import java.util.Objects;
  */
 public class User {
     private final Matricule matricule;
-    private Email email;
-    private String fullName;
+    private final Email email;
+    private final String fullName;
 
     /**
      * Crée un utilisateur à partir de son matricule, email et nom
@@ -32,5 +31,22 @@ public class User {
         this.matricule = Objects.requireNonNull(matricule);
         this.email = Objects.requireNonNull(email);
         this.fullName = fullName;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+       return this == other || other instanceof User that && matricule.equals(that.matricule);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(matricule);
+    }
+
+    @Override
+    public String toString() {
+
+        return String.format("User(Matricule: %s, Email: %s, Nom: %s",
+                matricule.getUserMatricule(), email.getUserEmail(), fullName);
     }
 }

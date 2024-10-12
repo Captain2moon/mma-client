@@ -1,4 +1,4 @@
-package org.helmo.mma.admin.domains.objetValue;
+package org.helmo.mma.admin.domains.objet_value;
 
 
 import org.apache.logging.log4j.LogManager;
@@ -17,7 +17,8 @@ import java.util.Objects;
 public final class Matricule {
     private static final String PATTERN_MATRICULE = "^[A-Z]\\d{6}$";
     private static final Logger LOGGER = LogManager.getLogger();
-    private final String matricule;
+
+    private final String userMatricule;
 
     /**
      * Crée un Matricule selon un format
@@ -27,7 +28,7 @@ public final class Matricule {
      */
     public Matricule(String matricule) throws MatriculeFormatException {
         if (isRightFormat(matricule)) {
-            this.matricule = matricule;
+            this.userMatricule = matricule;
         } else {
             LOGGER.error("Format incorrect pour le matricule: " + matricule);
             throw new MatriculeFormatException("Le matricule '" + matricule + "' n'est pas au bon format.");
@@ -38,21 +39,18 @@ public final class Matricule {
      * Retourne le matricule en format string
      * @return le Matricule en format string
      */
-    public String getMatricule() {
-        return matricule;
+    public String getUserMatricule() {
+        return userMatricule;
     }
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-
-        return other instanceof Matricule that
-                && Objects.equals(this.matricule, that.matricule);
+        return this == other || other instanceof Matricule that && Objects.equals(userMatricule, that.userMatricule);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(matricule);
+        return Objects.hashCode(userMatricule);
     }
 
     private boolean isRightFormat(String matricule) {

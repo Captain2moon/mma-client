@@ -3,12 +3,13 @@ package org.helmo.mma.admin.infrastructures.repository;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.EmailFormatException;
 import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
-import org.helmo.mma.admin.domains.objetValue.Email;
-import org.helmo.mma.admin.domains.objetValue.Matricule;
+import org.helmo.mma.admin.domains.objet_value.Email;
+import org.helmo.mma.admin.domains.objet_value.Matricule;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -24,7 +25,7 @@ import java.util.Objects;
  * @version 1.0
  */
 public class CsvUserRepository {
-    private String path;
+    private final String path;
 
     /**
      * Crée une instance de {@link CsvUserRepository} avec le chemin spécifié du fichier CSV
@@ -48,23 +49,29 @@ public class CsvUserRepository {
      * @throws MatriculeFormatException Si le format du matricule est incorrect lors de la création d'un utilisateur
      * @throws EmailFormatException Si le format du email est incorrect lors de la création d'un utilisateur
      */
-    public List<User> ReadFile() throws IOException, MatriculeFormatException, EmailFormatException {
+    public List<User> readFile() throws IOException, MatriculeFormatException, EmailFormatException {
         List<User> usersCsv = new ArrayList<>();
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
-            String line;
-
-            reader.readLine();
-
-            while ((line = reader.readLine()) != null) {
-                Matricule matricule = new Matricule(line.split(",")[0]);
-                Email email = new Email(line.split(",")[1]);
-                String name = line.split(",")[2];
-
-                usersCsv.add(new User(matricule, email, name));
-            }
+        try (BufferedReader reader = Files.newBufferedReader(Path.of(path))) {
+            createUser(reader, usersCsv);
         }
 
         return usersCsv;
+    }
+
+    private void createUser(BufferedReader reader, List<User> usersCsv) throws IOException, MatriculeFormatException {
+        String line;
+
+        reader.readLine();
+
+        line = reader.readLine();
+        while (line != null) {
+            Matricule matricule = new Matricule(line.split(",")[0]);
+            Email email = new Email(line.split(",")[1]);
+            String name = line.split(",")[2];
+
+            usersCsv.add(new User(matricule, email, name));
+            line = reader.readLine();
+        }
     }
 }

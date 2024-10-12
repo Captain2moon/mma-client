@@ -1,4 +1,4 @@
-package org.helmo.mma.admin.domains.objetValue;
+package org.helmo.mma.admin.domains.objet_value;
 
 import org.helmo.mma.admin.domains.exception.EmailFormatException;
 import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
@@ -20,7 +20,7 @@ public class EmailTest {
     void givenRightFormatString_whenCallGetEmail_thenReturnEmailString() throws EmailFormatException {
         Email email1 = new Email(this.email);
 
-        String emailStr = email1.getEmail();
+        String emailStr = email1.getUserEmail();
 
         assertEquals(email, emailStr);
     }

@@ -1,4 +1,4 @@
-package org.helmo.mma.admin.domains.objetValue;
+package org.helmo.mma.admin.domains.objet_value;
 
 import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
 import org.junit.jupiter.api.Test;
@@ -11,9 +11,9 @@ public class MatriculeTest {
     void givenStringFormatRight_whenCallGetMatricule_thenReturnMatricule() throws MatriculeFormatException {
         Matricule newMatricule = new Matricule("Q230182");
 
-        String matricule = newMatricule.getMatricule();
+        String matricule = newMatricule.getUserMatricule();
 
-        assertEquals(newMatricule.getMatricule(), matricule);
+        assertEquals(newMatricule.getUserMatricule(), matricule);
     }
 
     @Test
