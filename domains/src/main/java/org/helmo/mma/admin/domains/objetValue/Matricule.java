@@ -6,7 +6,6 @@ import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
 
 import java.util.Objects;
-import java.util.regex.Pattern;
 
 /**
  * Représent un matricule avec un format spécifique. Le matricule doit commencer par une lettre Majuscule et
@@ -17,7 +16,7 @@ import java.util.regex.Pattern;
  */
 public final class Matricule {
     private static final String PATTERN_MATRICULE = "^[A-Z]\\d{6}$";
-    private static final Logger LOGGER = LogManager.getLogger(Matricule.class);
+    private static final Logger LOGGER = LogManager.getLogger();
     private final String matricule;
 
     /**
@@ -57,11 +56,7 @@ public final class Matricule {
     }
 
     private boolean isRightFormat(String matricule) {
-        if (!(matricule == null || matricule.isEmpty()) ) {
-            LOGGER.info("format correct");
-            return Pattern.matches(PATTERN_MATRICULE, matricule);
-        }
-        return false;
+        return !(matricule == null || matricule.isEmpty()) && matricule.matches(PATTERN_MATRICULE);
     }
 
 }

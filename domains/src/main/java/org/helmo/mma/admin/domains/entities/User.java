@@ -1,6 +1,7 @@
 package org.helmo.mma.admin.domains.entities;
 
 import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
+import org.helmo.mma.admin.domains.objetValue.Email;
 import org.helmo.mma.admin.domains.objetValue.Matricule;
 
 public class User {

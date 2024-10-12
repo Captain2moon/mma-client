@@ -1,5 +1,8 @@
 package org.helmo.mma.admin.infrastructures.repository;
 
+import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -13,7 +16,7 @@ public class CsvUserRepository {
         this.path = path;
     }
 
-    public List<User> ReadFile() throws IOException {
+    public List<User> ReadFile() throws IOException, MatriculeFormatException {
         List<User> usersCsv = new ArrayList<>();
         String matricule, email, name;
 

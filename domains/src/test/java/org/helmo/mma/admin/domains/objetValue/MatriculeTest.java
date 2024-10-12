@@ -29,20 +29,6 @@ public class MatriculeTest {
     }
 
     @Test
-    void givenStringFormatRight_whenCallEqualsForThreeSameMatricule_thenReturnTrue() throws MatriculeFormatException {
-        Matricule newMatricule1 = new Matricule("Q230182");
-        Matricule newMatricule2 = new Matricule("Q230182");
-        Matricule newMatricule3 = new Matricule("Q230182");
-
-        boolean result = newMatricule1.equals(newMatricule2);
-        boolean result2 = newMatricule2.equals(newMatricule3);
-        boolean result3 = newMatricule1.equals(newMatricule3);
-
-        assertTrue(result);
-        assertTrue(result2);
-    }
-
-    @Test
     void givenStringFormatRight_whenCallEqualsForSameMatricule_thenReturntrue() throws MatriculeFormatException {
         Matricule newMatricule1 = new Matricule("Q230182");
 

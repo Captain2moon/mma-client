@@ -11,6 +11,7 @@ public class View {
 
     //TODO supprime-moi, je suis un exemple
     public static void greets() {
+
         LOGGER.info("Bonjour de la vue");
     }
 }
