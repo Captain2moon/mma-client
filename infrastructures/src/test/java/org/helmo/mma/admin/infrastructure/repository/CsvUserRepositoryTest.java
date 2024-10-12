@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CsvUserRepositoryTest {
     String path;
@@ -29,10 +30,14 @@ public class CsvUserRepositoryTest {
         users.add(new User(new Matricule("Q123455"), new Email("b.martin@helmo.be"), "Bob Martin"));
         users.add(new User(new Matricule("A451584"), new Email("c.charlie@helmo.be"), "Charlie Charlie"));
 
+        if (Files.notExists(Path.of(path))) {
+            Files.createFile(Path.of(path));
+        }
     }
 
     @Test
     public void givenFileExists_whenCallReadFile_thenListOfUsers() throws IOException, MatriculeFormatException, EmailFormatException {
+
         Files.write(Path.of(path),
                 """
                 Matricule;Email;Nom
@@ -45,7 +50,29 @@ public class CsvUserRepositoryTest {
         List<User> csvUser = repository.readFile();
 
         assertEquals(users, csvUser);
+        assertEquals(3, csvUser.size());
     }
 
+    @Test
+    void givenFileExistsButEmpty_whenCallReadFile_thenListEmptyList() throws IOException, MatriculeFormatException, EmailFormatException {
 
+        Files.write(Path.of(path), "Matricule;Email;Nom".getBytes());
+        CsvUserRepository repository = new CsvUserRepository(path);
+
+        List<User> csvUser = repository.readFile();
+
+        assertEquals(0, csvUser.size());
+    }
+
+    @Test
+    void givenNoFile_whenCallReadFile_thenIOException() throws IOException, MatriculeFormatException, EmailFormatException {
+        CsvUserRepository repository = new CsvUserRepository("src/test/resources/Users.csv");
+
+        assertThrows(IOException.class, () -> repository.readFile());
+    }
+
+    @Test
+    void givenPathNull_whenCallReadFile_thenNullPointerException() throws IOException, MatriculeFormatException, EmailFormatException {
+        assertThrows(NullPointerException.class, () -> new CsvUserRepository(null));
+    }
 }
