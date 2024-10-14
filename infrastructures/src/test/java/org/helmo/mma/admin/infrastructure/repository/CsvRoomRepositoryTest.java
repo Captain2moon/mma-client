@@ -1,7 +1,10 @@
 package org.helmo.mma.admin.infrastructure.repository;
 
 
+import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.objet_value.IdRoom;
+import org.helmo.mma.admin.infrastructures.repository.CsvRoomRepository;
 import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,9 +25,9 @@ public class CsvRoomRepositoryTest {
     public void setUp() throws IOException {
         path = "src/test/resources/RoomsTest.csv";
 
-        rooms.add(new Room(new IDRoom("LC1"), "Learning Center 1", 20));
-        rooms.add(new Room(new IDRoom("LC2"), "Learning Center 2", 20));
-        rooms.add(new Room(new IDRoom("LB1"), "Learning box 1", 5));
+        rooms.add(new Room(new IdRoom("LC1"), "Learning Center 1", 20));
+        rooms.add(new Room(new IdRoom("LC2"), "Learning Center 2", 20));
+        rooms.add(new Room(new IdRoom("LB1"), "Learning box 1", 5));
 
         if (Files.notExists(Path.of(path))) {
             Files.createFile(Path.of(path));
@@ -41,11 +44,11 @@ public class CsvRoomRepositoryTest {
                 LC2;Learning center 2;20
                 LB1;Learning box 1;5
                 """.getBytes());
-        CsvUserRepository repository = new CsvUserRepository(path);
+        CsvRoomRepository repository = new CsvRoomRepository(path);
 
-        List<User> csvUser = repository.readFile();
+        List<Room> csRooms = repository.readFile();
 
-        assertEquals(users, csvUser);
-        assertEquals(3, csvUser.size());
+        assertEquals(rooms, csRooms);
+        assertEquals(3, csRooms.size());
     }
 }

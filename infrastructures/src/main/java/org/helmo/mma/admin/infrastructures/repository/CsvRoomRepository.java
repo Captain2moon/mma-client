@@ -1,5 +1,8 @@
 package org.helmo.mma.admin.infrastructures.repository;
 
+import org.helmo.mma.admin.domains.entities.Room;
+import org.helmo.mma.admin.domains.objet_value.IdRoom;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -32,7 +35,7 @@ public class CsvRoomRepository {
 
         line = reader.readLine();
         while (line != null) {
-            IdRoom id = new Idroom(line.split(";")[0]);
+            IdRoom id = new IdRoom(line.split(";")[0]);
             String nom = line.split(";")[1];
             int capacity = Integer.parseInt(line.split(";")[2]);
 

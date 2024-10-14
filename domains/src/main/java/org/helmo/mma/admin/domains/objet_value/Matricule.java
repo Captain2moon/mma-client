@@ -26,7 +26,7 @@ public final class Matricule {
      * @param matricule une chaine de caractaire représentant le matricule
      * @throws MatriculeFormatException lance un exception si le format est incorrect
      */
-    public Matricule(String matricule) throws MatriculeFormatException {
+    public Matricule(String matricule){
         if (isRightFormat(matricule)) {
             this.userMatricule = matricule;
         } else {

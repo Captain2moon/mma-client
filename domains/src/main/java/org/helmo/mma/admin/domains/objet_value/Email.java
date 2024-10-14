@@ -26,7 +26,7 @@ public final class Email {
      * @param email une chaine de caractaire représentant l'email
      * @throws EmailFormatException lance un exception si le format est incorrect
      */
-    public Email(String email) throws EmailFormatException {
+    public Email(String email){
         if (isValidFormat(email)) {
             this.userEmail = email;
         } else {
