@@ -8,4 +8,6 @@ dependencies {
      implementation project(':domains')
      
      testImplementation 'org.mockito:mockito-core'
+
+     implementation("net.sf.jopt-simple:jopt-simple:5.0.4")
 }
