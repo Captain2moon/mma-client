@@ -1,6 +1,6 @@
 package org.helmo.mma.admin.domains.objet_value;
 
-import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
+import org.helmo.mma.admin.domains.exception.FormatException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -60,17 +60,17 @@ public class MatriculeTest {
 
     @Test
     void givenEmptyString_whenCreateMatricule_thenReturnMatriculeFormatException() {
-        assertThrows(MatriculeFormatException.class, () -> new Matricule(""));
+        assertThrows(FormatException.class, () -> new Matricule(""));
     }
 
     @Test
     void givenIncorrectStringFormat_whenCreateMatricule_thenReturnMatriculeFormatException() {
-        assertThrows(MatriculeFormatException.class, () -> new Matricule("Q23018"));
+        assertThrows(FormatException.class, () -> new Matricule("Q23018"));
     }
 
     @Test
     void givenNullString_whenCreateMatricule_thenReturnMatriculeFormatException() {
-        assertThrows(MatriculeFormatException.class, () -> new Matricule(null));
+        assertThrows(FormatException.class, () -> new Matricule(null));
     }
 
     @Test

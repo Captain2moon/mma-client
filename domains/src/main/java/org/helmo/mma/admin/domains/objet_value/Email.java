@@ -2,7 +2,7 @@ package org.helmo.mma.admin.domains.objet_value;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.helmo.mma.admin.domains.exception.EmailFormatException;
+import org.helmo.mma.admin.domains.exception.FormatException;
 
 import java.util.Objects;
 
@@ -24,14 +24,13 @@ public final class Email {
      * Crée un Email selon un format
      *
      * @param email une chaine de caractaire représentant l'email
-     * @throws EmailFormatException lance un exception si le format est incorrect
      */
     public Email(String email){
         if (isValidFormat(email)) {
             this.userEmail = email;
         } else {
             LOGGER.error("Format incorrect pour l'email: " + email);
-            throw new EmailFormatException("L'email '" + email + "' n'est pas au bon format.");
+            throw new FormatException("L'email '" + email + "' n'est pas au bon format.");
         }
     }
 

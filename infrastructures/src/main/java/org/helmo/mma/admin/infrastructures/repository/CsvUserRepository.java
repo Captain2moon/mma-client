@@ -1,8 +1,6 @@
 package org.helmo.mma.admin.infrastructures.repository;
 
 import org.helmo.mma.admin.domains.entities.User;
-import org.helmo.mma.admin.domains.exception.EmailFormatException;
-import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
 import org.helmo.mma.admin.domains.objet_value.Email;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.domains.repository.UserRepository;
@@ -47,8 +45,6 @@ public class CsvUserRepository implements UserRepository {
      * </P>
      *
      * @return une liste de {@link User}  représentant les utilisateurs lus à partir du fichier CSV.
-     * @throws MatriculeFormatException Si le format du matricule est incorrect lors de la création d'un utilisateur
-     * @throws EmailFormatException Si le format du email est incorrect lors de la création d'un utilisateur
      */
     @Override
     public List<User> readFile() throws IOException {

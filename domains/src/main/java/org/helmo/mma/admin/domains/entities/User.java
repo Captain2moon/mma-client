@@ -8,8 +8,8 @@ import java.util.Objects;
 /**
  * Représent un utilisateur dans le systéme
  * <p>
- *     Cette classe contient des information essentielles concernant un utilisateur, notamment son mattricule, son email
- *     et son nom complet.
+ *     Cette classe contient des information essentielles concernant un utilisateur,
+ *     notamment son mattricule, son email et son nom complet.
  * </p>
  *
  * @version 1.0

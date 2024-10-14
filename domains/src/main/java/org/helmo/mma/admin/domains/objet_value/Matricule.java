@@ -3,7 +3,7 @@ package org.helmo.mma.admin.domains.objet_value;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
+import org.helmo.mma.admin.domains.exception.FormatException;
 
 import java.util.Objects;
 
@@ -24,21 +24,16 @@ public final class Matricule {
      * Crée un Matricule selon un format
      *
      * @param matricule une chaine de caractaire représentant le matricule
-     * @throws MatriculeFormatException lance un exception si le format est incorrect
      */
     public Matricule(String matricule){
         if (isRightFormat(matricule)) {
             this.userMatricule = matricule;
         } else {
             LOGGER.error("Format incorrect pour le matricule: " + matricule);
-            throw new MatriculeFormatException("Le matricule '" + matricule + "' n'est pas au bon format.");
+            throw new FormatException("Le matricule '" + matricule + "' n'est pas au bon format.");
         }
     }
 
-    /**
-     * Retourne le matricule en format string
-     * @return le Matricule en format string
-     */
     public String getUserMatricule() {
         return userMatricule;
     }

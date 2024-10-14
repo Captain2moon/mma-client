@@ -1,6 +1,7 @@
 package org.helmo.mma.admin.infrastructures.repository;
 
 import org.helmo.mma.admin.domains.entities.Room;
+import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 
 import java.io.BufferedReader;
@@ -11,13 +12,40 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Représent un dépôt pour la gestion des salles stockés dans un fichier CSV.
+ * <p>
+ *     Cette classe fournit des fonctionnalités pour lire les donnée des salles à partir d'un fichier CSV et les
+ *     convertir en Objet {@link Room}.
+ * </p>
+ *
+ * @author Jason Engels
+ * @version 1.0
+ */
 public class CsvRoomRepository {
     private final String path;
 
+    /**
+     * Crée une instance de {@link CsvRoomRepository} avec le chemin spécifié du fichier CSV
+     *
+     * @param path le chemin d'accés au fichier CSV contenant les donnée des rooms.
+     *             ce paramétre ne doit pas être null et doit pointer vers un fichier valide.
+     */
     public CsvRoomRepository(String path) {
         this.path = Objects.requireNonNull(path);
     }
 
+
+    /**
+     * Lit le fichier CSV spécifié et retourne une liste des salles.
+     *
+     * <P>
+     *     Cette méthode lit chaque ligne du fichier, extrait les informations concernant les salles (id,
+     *     nom et capacité), et crée des objets {@link Room} correspondant
+     * </P>
+     *
+     * @return une liste de {@link User}  représentant les utilisateurs lus à partir du fichier CSV.
+     */
     public List<Room> readFile() throws IOException {
         List<Room> roomsCsv = new ArrayList<>();
 

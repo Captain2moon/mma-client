@@ -1,7 +1,6 @@
 package org.helmo.mma.admin.domains.objet_value;
 
-import org.helmo.mma.admin.domains.exception.IdFormatException;
-import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
+import org.helmo.mma.admin.domains.exception.FormatException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -61,17 +60,17 @@ public class IdRoomTest {
 
     @Test
     void givenEmptyString_whenCreateMatricule_thenReturnMatriculeFormatException() {
-        assertThrows(IdFormatException.class, () -> new IdRoom(""));
+        assertThrows(FormatException.class, () -> new IdRoom(""));
     }
 
     @Test
     void givenIncorrectStringFormat_whenCreateMatricule_thenReturnMatriculeFormatException() {
-        assertThrows(IdFormatException.class, () -> new IdRoom("lc2"));
+        assertThrows(FormatException.class, () -> new IdRoom("lc2"));
     }
 
     @Test
     void givenNullString_whenCreateMatricule_thenReturnMatriculeFormatException() {
-        assertThrows(IdFormatException.class, () -> new IdRoom(null));
+        assertThrows(FormatException.class, () -> new IdRoom(null));
     }
 
     @Test

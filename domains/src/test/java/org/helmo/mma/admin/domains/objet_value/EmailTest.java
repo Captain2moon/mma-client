@@ -1,6 +1,6 @@
 package org.helmo.mma.admin.domains.objet_value;
 
-import org.helmo.mma.admin.domains.exception.EmailFormatException;
+import org.helmo.mma.admin.domains.exception.FormatException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -63,17 +63,17 @@ public class EmailTest {
 
     @Test
     void givenEmptyString_whenCreateEmail_thenReturnEmailFormatException() {
-        assertThrows(EmailFormatException.class, () -> new Email(""));
+        assertThrows(FormatException.class, () -> new Email(""));
     }
 
     @Test
     void givenIncorrectStringFormat_whenCreateEmail_thenReturnEmailFormatException() {
-        assertThrows(EmailFormatException.class, () -> new Email("j.engels@student.helmo.be"));
+        assertThrows(FormatException.class, () -> new Email("j.engels@student.helmo.be"));
     }
 
     @Test
     void givenNullString_whenCreateEmail_thenReturnEmailFormatException() {
-        assertThrows(EmailFormatException.class, () -> new Email(null));
+        assertThrows(FormatException.class, () -> new Email(null));
     }
 
     @Test
