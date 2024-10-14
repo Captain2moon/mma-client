@@ -7,8 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
 public class UserTest {
@@ -52,8 +51,38 @@ public class UserTest {
     }
 
     @Test
+    void givenRightParameter_whenCallEqualsForDifferentUser_thenReturnFalse() {
+        User user1 = new User(new Matricule("Q230182"), new Email("j.engels@helmo.be"), "User User");
+        User user2 = new User(new Matricule("Q230182"), new Email("e.engels@helmo.be"), "User User");
+
+        boolean result = user1.equals(user);
+        boolean oppResult = user.equals(user1);
+        boolean result2 = user1.equals(user2);
+
+        assertFalse(result);
+        assertFalse(oppResult);
+        assertFalse(result2);
+    }
+
+    @Test
+    void givenRightParameter_whenCallEqualsForDifferentObject_thenReturnFalse() {
+        String userStr = "Matricule: M123456, Email: u.user@helmo.be, Nom: User User)";
+
+        boolean result = userStr.equals(user);
+
+        assertFalse(result);
+    }
+
+    @Test
+    void givenRighParameterAndNullObject_whenCallEqualsForRoomAndNull_thenReturnFalse() {
+        boolean result = user.equals(null);
+
+        assertFalse(result);
+    }
+
+    @Test
     void givenRightParameter_whenCallToString_thenReturnUserStringFormat() {
-        String expected = "User(Matricule: M123456, Email: u.user@helmo.be, Nom: User User";
+        String expected = "User(Matricule: M123456, Email: u.user@helmo.be, Nom: User User)";
 
         String result = user.toString();
 

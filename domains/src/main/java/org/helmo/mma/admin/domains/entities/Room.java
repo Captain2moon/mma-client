@@ -28,7 +28,7 @@ public class Room {
     @Override
     public String toString() {
 
-        return String.format("Room(IdRoom: %s, Name: %s, Capacity: %d",
+        return String.format("Room(IdRoom: %s, Name: %s, Capacity: %d)",
                 idRoom.getId(), name, capacity);
     }
 }

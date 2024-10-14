@@ -8,8 +8,8 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.Mockito.when;
 
 public class RoomTest {
@@ -50,8 +50,35 @@ public class RoomTest {
     }
 
     @Test
+    void givenRightParameter_whenCallEqualsForDifferentRoom_thenReturnFalse() {
+        Room room2 = new Room(new IdRoom("LC2"), "Learning Center 1", 20);
+
+        boolean result = room2.equals(room);
+        boolean oppResult = room.equals(room2);
+
+        assertFalse(result);
+        assertFalse(oppResult);
+    }
+
+    @Test
+    void givenRightParameter_whenCallEqualsForDifferentObject_thenReturnFalse() {
+        String roomStr = "Room(IdRoom: LC1, Name: Learning Center 1, Capacity: 20)";
+
+        boolean result = roomStr.equals(room);
+
+        assertFalse(result);
+    }
+
+    @Test
+    void givenRighParameterAndNullObject_whenCallEqualsForRoomAndNull_thenReturnFalse() {
+        boolean result = room.equals(null);
+
+        assertFalse(result);
+    }
+
+    @Test
     void givenRightParameter_whenCallToString_thenReturnRoomStringFormat() {
-        String expected = "Room(IdRoom: LC1, Name: Learning Center 1, Capacity: 20";
+        String expected = "Room(IdRoom: LC1, Name: Learning Center 1, Capacity: 20)";
 
         String result = room.toString();
 

@@ -35,18 +35,20 @@ public class User {
 
     @Override
     public boolean equals(Object other) {
-       return this == other || other instanceof User that && matricule.equals(that.matricule);
+       return this == other || other instanceof User that
+               && matricule.equals(that.matricule)
+               && email.equals(that.email);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(matricule);
+        return Objects.hash(matricule, email);
     }
 
     @Override
     public String toString() {
 
-        return String.format("User(Matricule: %s, Email: %s, Nom: %s",
+        return String.format("User(Matricule: %s, Email: %s, Nom: %s)",
                 matricule.getUserMatricule(), email.getUserEmail(), fullName);
     }
 }

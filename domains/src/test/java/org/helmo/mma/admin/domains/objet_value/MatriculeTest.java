@@ -1,40 +1,61 @@
 package org.helmo.mma.admin.domains.objet_value;
 
 import org.helmo.mma.admin.domains.exception.MatriculeFormatException;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MatriculeTest {
+    private Matricule matricule;
+    private String matriculeString;
 
-    @Test
-    void givenStringFormatRight_whenCallGetMatricule_thenReturnMatricule() throws MatriculeFormatException {
-        Matricule newMatricule = new Matricule("Q230182");
-
-        String matricule = newMatricule.getUserMatricule();
-
-        assertEquals(newMatricule.getUserMatricule(), matricule);
+    @BeforeEach
+    void setUp() {
+        this.matriculeString = "Q230182";
+        this.matricule = new Matricule("Q230182");
     }
 
     @Test
-    void givenStringFormatRight_whenCallEqualsForTwoSameMatricule_thenReturnTrue() throws MatriculeFormatException {
-        Matricule newMatricule1 = new Matricule("Q230182");
+    void givenStringFormatRight_whenCallGetMatricule_thenReturnMatricule(){
+        String matriculeStr = matricule.getUserMatricule();
+
+        assertEquals(matriculeString, matriculeStr);
+    }
+
+    @Test
+    void givenStringFormatRight_whenCallEqualsForTwoSameMatricule_thenReturnTrue() {
         Matricule newMatricule2 = new Matricule("Q230182");
 
-        boolean result = newMatricule1.equals(newMatricule2);
-        boolean result2 = newMatricule2.equals(newMatricule1);
+        boolean result = matricule.equals(newMatricule2);
+        boolean result2 = newMatricule2.equals(matricule);
 
         assertTrue(result);
         assertTrue(result2);
     }
 
     @Test
-    void givenStringFormatRight_whenCallEqualsForSameMatricule_thenReturntrue() throws MatriculeFormatException {
-        Matricule newMatricule1 = new Matricule("Q230182");
-
-        boolean result = newMatricule1.equals(newMatricule1);
+    void givenStringFormatRight_whenCallEqualsForSameMatricule_thenReturntrue(){
+        boolean result = matricule.equals(matricule);
 
         assertTrue(result);
+    }
+
+
+    @Test
+    void givenTwoDifferentMatricule_whenCallEquals_thenReturnFalse() {
+        Matricule newMatricule2 = new Matricule("Q230100");
+
+        boolean result = matricule.equals(newMatricule2);
+
+        assertFalse(result);
+    }
+
+    @Test
+    void givenRighEmail_whenCallEqualsWithNull_thenReturnFalse(){
+        boolean result = matricule.equals(null);
+
+        assertFalse(result);
     }
 
     @Test
@@ -53,23 +74,13 @@ public class MatriculeTest {
     }
 
     @Test
-    void givenTwoDifferentMatricule_whenCallEquals_thenReturnFalse() throws MatriculeFormatException {
-        Matricule newMatricule1 = new Matricule("Q230182");
-        Matricule newMatricule2 = new Matricule("Q230100");
+    void giventRightEmail_whenCallHashCode_thenReturnHashCode() {
+        Matricule newMatricule = new Matricule(this.matriculeString);
+        int result = newMatricule.hashCode();
 
-        boolean result = newMatricule1.equals(newMatricule2);
+        int value = matricule.hashCode();
 
-        assertFalse(result);
+        assertEquals(result, value);
     }
-
-//    @Test
-//    void givenTwoDifferentObjetc_whenCallEquals_thenReturnFalse() throws MatriculeFormatException {
-//        Matricule newMatricule1 = new Matricule("Q230182");
-//        User newUser = new User();
-//
-//        boolean result = newMatricule1.equals(newUser);
-//
-//        assertFalse(result);
-//    }
 
 }
