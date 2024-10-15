@@ -1,6 +1,7 @@
 package org.helmo.mma.admin.infrastructures.repository;
 
 import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.Email;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.domains.repository.UserRepository;
@@ -21,7 +22,7 @@ import java.util.Objects;
  * </p>
  *
  * @author Jason Engels
- * @version 1.0
+ * @version 1.0.1
  */
 public class CsvUserRepository implements UserRepository {
     private final String path;
@@ -44,14 +45,17 @@ public class CsvUserRepository implements UserRepository {
      *     email et nom complet), et crée des objets {@link User} correspondant
      * </P>
      *
+     * @throws ReadFileException un exception lancé si une IOException est lancé
      * @return une liste de {@link User}  représentant les utilisateurs lus à partir du fichier CSV.
      */
     @Override
-    public List<User> readFile() throws IOException {
+    public List<User> readFile() throws ReadFileException {
         List<User> usersCsv = new ArrayList<>();
 
         try (BufferedReader reader = Files.newBufferedReader(Path.of(path))) {
             createUser(reader, usersCsv);
+        } catch (IOException e) {
+            throw new ReadFileException("Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause());
         }
 
         return usersCsv;

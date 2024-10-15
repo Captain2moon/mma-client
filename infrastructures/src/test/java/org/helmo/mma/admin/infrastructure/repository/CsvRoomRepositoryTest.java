@@ -3,6 +3,7 @@ package org.helmo.mma.admin.infrastructure.repository;
 
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.infrastructures.repository.CsvRoomRepository;
 import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
@@ -35,7 +36,7 @@ public class CsvRoomRepositoryTest {
     }
 
     @Test
-    public void givenFileExists_whenCallReadFile_thenListOfRooms() throws IOException{
+    public void givenFileExists_whenCallReadFile_thenListOfRooms() throws ReadFileException, IOException {
 
         Files.write(Path.of(path),
                 """
