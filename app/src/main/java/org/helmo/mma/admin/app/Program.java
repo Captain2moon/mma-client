@@ -3,7 +3,41 @@
  */
 package org.helmo.mma.admin.app;
 
+import joptsimple.OptionParser;
+import joptsimple.OptionSet;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.helmo.mma.admin.views.MainView;
+
+import java.io.File;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+
 public class Program {
+    public static final String ARGUMENT_REQUIS_DIR_MANQUANT_OU_INCORRECT = "argument requis dir manquant ou incorrect";
+
     public static void main(String[] args) {
+        MainView view = new MainView();
+        checkArgument(args, view);
+    }
+
+    private static void checkArgument(String[] args, MainView view) {
+        OptionParser parser = new OptionParser();
+
+        parser.accepts("dir").withRequiredArg().ofType(String.class).describedAs("directory");
+
+        OptionSet options = parser.parse(args);
+
+        if (!options.has("dir")) {
+            view.afficherError(ARGUMENT_REQUIS_DIR_MANQUANT_OU_INCORRECT);
+        } else {
+            Path path = Paths.get((String) options.valueOf("dir"));
+            File directory = path.toFile();
+
+            if (!directory.exists()) {
+                view.afficherError(ARGUMENT_REQUIS_DIR_MANQUANT_OU_INCORRECT);
+            }
+        }
     }
 }
