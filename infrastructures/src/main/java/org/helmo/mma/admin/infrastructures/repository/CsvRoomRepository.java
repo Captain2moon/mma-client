@@ -2,6 +2,7 @@ package org.helmo.mma.admin.infrastructures.repository;
 
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.exception.FormatException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.repository.RoomRepository;
@@ -53,7 +54,7 @@ public class CsvRoomRepository implements RoomRepository {
 
         try (BufferedReader reader = Files.newBufferedReader(path)) {
             createUser(reader, roomsCsv);
-        } catch (IOException e) {
+        } catch (IOException | FormatException e) {
             throw new ReadFileException("Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause());
         }
 
@@ -66,7 +67,7 @@ public class CsvRoomRepository implements RoomRepository {
         reader.readLine();
 
         line = reader.readLine();
-        while (line != null) {
+        while (line != null && !line.isEmpty()) {
             IdRoom id = new IdRoom(line.split(";")[0]);
             String nom = line.split(";")[1];
             int capacity = Integer.parseInt(line.split(";")[2]);

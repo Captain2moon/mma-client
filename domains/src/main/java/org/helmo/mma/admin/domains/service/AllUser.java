@@ -31,6 +31,10 @@ public class AllUser implements Users {
                 ));
     }
 
+    public int getUserCount() {
+        return users.size();
+    }
+
     @Override
     public Iterator<Matricule> getKeys() {
         return users.keySet().iterator();

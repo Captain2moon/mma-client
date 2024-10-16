@@ -1,6 +1,9 @@
 package org.helmo.mma.admin.infrastructures.repository;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.exception.FormatException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.Email;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
@@ -24,6 +27,8 @@ import java.util.*;
  */
 public class CsvUserRepository implements UserRepository {
     private final Path path;
+
+    private static final Logger LOGGER = LogManager.getLogger();
 
     /**
      * Crée une instance de {@link CsvUserRepository} avec le chemin spécifié du fichier CSV
@@ -52,7 +57,7 @@ public class CsvUserRepository implements UserRepository {
 
         try (BufferedReader reader = Files.newBufferedReader(path)) {
             createUser(reader, usersCsv);
-        } catch (IOException e) {
+        } catch (IOException | FormatException e) {
             throw new ReadFileException("Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause());
         }
 
@@ -65,12 +70,13 @@ public class CsvUserRepository implements UserRepository {
         reader.readLine();
 
         line = reader.readLine();
-        while (line != null) {
+
+        while (line != null && !line.isEmpty()) {
             Matricule matricule = new Matricule(line.split(";")[0]);
             Email email = new Email(line.split(";")[1]);
             String name = line.split(";")[2];
-
             usersCsv.add(new User(matricule, email, name));
+
             line = reader.readLine();
         }
     }

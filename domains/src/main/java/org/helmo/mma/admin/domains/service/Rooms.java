@@ -25,6 +25,6 @@ public interface Rooms {
      * @param id l'id de la salle
      * @return une salle
      */
-    Room getUser(IdRoom id);
+    Room getRoom(IdRoom id);
 
 }

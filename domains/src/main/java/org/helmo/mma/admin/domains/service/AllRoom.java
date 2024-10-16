@@ -31,13 +31,17 @@ public class AllRoom implements Rooms {
                 ));
     }
 
+    public int getRoomsCount() {
+        return rooms.size();
+    }
+
     @Override
     public Iterator<IdRoom> getKeys() {
         return rooms.keySet().iterator();
     }
 
     @Override
-    public Room getUser(IdRoom id) {
+    public Room getRoom(IdRoom id) {
         return rooms.get(id);
     }
 }

@@ -18,7 +18,8 @@ public class Program {
             Path path = mainView.checkArgument(args);
             RoomRepository roomRepository = new CsvRoomRepository(path.resolve("room.csv"));
             UserRepository userRepository = new CsvUserRepository(path.resolve("user.csv"));
-            new MainPresenter(mainView, roomRepository, userRepository);
+            MainPresenter presenter = new MainPresenter(mainView, roomRepository, userRepository);
+            presenter.createCalandar();
         } catch (OptionException | IllegalArgumentException e) {
             mainView.show("argument requis dir manquant ou incorrect");
         }

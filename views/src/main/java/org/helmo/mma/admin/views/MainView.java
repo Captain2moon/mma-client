@@ -33,9 +33,15 @@ public class MainView implements View {
 
         return path;
     }
-
     @Override
     public void show(String message) {
         System.err.println(message);
+    }
+
+    @Override
+    public void showCalandare(String... calandare) {
+        for (String calandareStr : calandare) {
+            System.out.println(calandareStr);
+        }
     }
 }
