@@ -5,8 +5,6 @@ package org.helmo.mma.admin.app;
 
 import joptsimple.OptionParser;
 import joptsimple.OptionSet;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.views.MainView;
 
 import java.io.File;

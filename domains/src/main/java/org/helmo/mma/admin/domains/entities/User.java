@@ -33,6 +33,10 @@ public class User {
         this.fullName = fullName;
     }
 
+    public Matricule getMatricule() {
+        return matricule;
+    }
+
     @Override
     public boolean equals(Object other) {
        return this == other || other instanceof User that
