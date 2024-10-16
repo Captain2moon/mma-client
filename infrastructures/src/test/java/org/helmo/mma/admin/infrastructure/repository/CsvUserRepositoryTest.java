@@ -44,7 +44,7 @@ public class CsvUserRepositoryTest {
                 Q123455;b.martin@helmo.be;Bob Martin
                 A451584;c.charlie@helmo.be;Charlie Charlie
                 """.getBytes());
-        CsvUserRepository repository = new CsvUserRepository(path);
+        CsvUserRepository repository = new CsvUserRepository(Path.of(path));
 
         Set<User> csvUser = repository.readFile();
 
@@ -56,7 +56,7 @@ public class CsvUserRepositoryTest {
     void givenFileExistsButEmpty_whenCallReadFile_thenListEmptyList() throws IOException, ReadFileException {
 
         Files.write(Path.of(path), "Matricule;Email;Nom".getBytes());
-        CsvUserRepository repository = new CsvUserRepository(path);
+        CsvUserRepository repository = new CsvUserRepository(Path.of(path));
 
         Set<User> csvUser = repository.readFile();
 
@@ -65,7 +65,7 @@ public class CsvUserRepositoryTest {
 
     @Test
     void givenNoFile_whenCallReadFile_thenIOException()  {
-        CsvUserRepository repository = new CsvUserRepository("src/test/resources/Users.csv");
+        CsvUserRepository repository = new CsvUserRepository(Path.of("src/test/resources/Users.csv"));
 
         assertThrows(ReadFileException.class, () -> repository.readFile());
     }

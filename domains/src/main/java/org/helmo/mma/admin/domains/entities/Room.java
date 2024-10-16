@@ -32,6 +32,10 @@ public class Room {
         this.capacity = capacity;
     }
 
+    public IdRoom getIdRoom() {
+        return idRoom;
+    }
+
     @Override
     public boolean equals(Object other) {
         return this == other || other instanceof Room that && idRoom.equals(that.idRoom);

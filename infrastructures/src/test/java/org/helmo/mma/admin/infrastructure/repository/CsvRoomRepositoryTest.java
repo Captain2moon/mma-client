@@ -47,7 +47,7 @@ public class CsvRoomRepositoryTest {
                 LC2;Learning center 2;20
                 LB1;Learning box 1;5
                 """.getBytes());
-        CsvRoomRepository repository = new CsvRoomRepository(path);
+        CsvRoomRepository repository = new CsvRoomRepository(Path.of(path));
 
         Set<Room> csRooms = repository.readFile();
 

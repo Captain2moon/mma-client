@@ -8,6 +8,7 @@ import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.domains.repository.RoomRepository;
 import org.helmo.mma.admin.domains.repository.UserRepository;
 
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -26,7 +27,14 @@ public class MainPresenter {
      * @param userRepository dépot des users
      */
     public MainPresenter(View mainView, RoomRepository roomRepository, UserRepository userRepository) {
-        this.mainView = mainView;
+        this.mainView = Objects.requireNonNull(mainView);
+        Objects.requireNonNull(roomRepository);
+        Objects.requireNonNull(userRepository);
+
+        createUserRoom(mainView, roomRepository, userRepository);
+    }
+
+    private static void createUserRoom(View mainView, RoomRepository roomRepository, UserRepository userRepository) {
         try {
             Set<Room> roomSet = roomRepository.readFile();
             Set<User> userSet = userRepository.readFile();
@@ -35,6 +43,5 @@ public class MainPresenter {
         } catch (ReadFileException e) {
             mainView.show(e.getMessage());
         }
-
     }
 }
