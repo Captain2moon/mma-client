@@ -6,24 +6,37 @@ import org.helmo.mma.admin.domains.objet_value.Matricule;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class AllUser {
-        private final Map<Matricule, User> users;
+/**
+ * Classe qui gérer tout les utilisateurs du systéme. Il contient un map avec comme clé le matricule
+ * et commme valeur le utilisateur lié au matricule.
+ * 
+ * @author Jason Engels
+ * @version 1.0
+ */
+public class AllUser implements Users {
+    private final Map<Matricule, User> users;
 
-    public AllUser(Set<User> listUsers) {
-        Objects.requireNonNull(listUsers);
-        users = new HashMap<>();
+    /**
+     * Crée un Objet AllUser qui stock tout les utilisateurs du systéme
+     * 
+     * @param setUser Un set d'utilisateur
+     */
+    public AllUser(Set<User> setUser) {
+        Objects.requireNonNull(setUser);
 
-        users = listUsers.stream()
+        users = setUser.stream()
                 .collect(Collectors.toMap(
                         User::getMatricule,
                         user -> user
                 ));
     }
 
+    @Override
     public Iterator<Matricule> getKeys() {
         return users.keySet().iterator();
     }
 
+    @Override
     public User getUser(Matricule matricule) {
         return users.get(matricule);
     }

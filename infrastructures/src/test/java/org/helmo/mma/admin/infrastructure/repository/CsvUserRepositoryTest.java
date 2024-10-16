@@ -11,15 +11,15 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CsvUserRepositoryTest {
     String path;
-    List<User> users = new ArrayList<>();
+    Set<User> users = new HashSet<>();
 
     @BeforeEach
     public void setUp() throws IOException {
@@ -46,7 +46,7 @@ public class CsvUserRepositoryTest {
                 """.getBytes());
         CsvUserRepository repository = new CsvUserRepository(path);
 
-        List<User> csvUser = repository.readFile();
+        Set<User> csvUser = repository.readFile();
 
         assertEquals(users, csvUser);
         assertEquals(3, csvUser.size());
@@ -58,7 +58,7 @@ public class CsvUserRepositoryTest {
         Files.write(Path.of(path), "Matricule;Email;Nom".getBytes());
         CsvUserRepository repository = new CsvUserRepository(path);
 
-        List<User> csvUser = repository.readFile();
+        Set<User> csvUser = repository.readFile();
 
         assertEquals(0, csvUser.size());
     }

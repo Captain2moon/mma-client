@@ -10,9 +10,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * Représent un dépôt pour la gestion des utilisateurs stockés dans un fichier CSV.
@@ -25,7 +23,7 @@ import java.util.Objects;
  * @version 1.0.1
  */
 public class CsvUserRepository implements UserRepository {
-    private final String path;
+    private final Path path;
 
     /**
      * Crée une instance de {@link CsvUserRepository} avec le chemin spécifié du fichier CSV
@@ -33,7 +31,7 @@ public class CsvUserRepository implements UserRepository {
      * @param path le chemin d'accés au fichier CSV contenant les donnée d'utilisateur.
      *             ce paramétre ne doit pas être null et doit pointer vers un fichier valide.
      */
-    public CsvUserRepository(String path) {
+    public CsvUserRepository(Path path) {
         this.path = Objects.requireNonNull(path);
     }
 
@@ -49,10 +47,10 @@ public class CsvUserRepository implements UserRepository {
      * @return une liste de {@link User}  représentant les utilisateurs lus à partir du fichier CSV.
      */
     @Override
-    public List<User> readFile() throws ReadFileException {
-        List<User> usersCsv = new ArrayList<>();
+    public Set<User> readFile() throws ReadFileException {
+        Set<User> usersCsv = new HashSet<>();
 
-        try (BufferedReader reader = Files.newBufferedReader(Path.of(path))) {
+        try (BufferedReader reader = Files.newBufferedReader(path)) {
             createUser(reader, usersCsv);
         } catch (IOException e) {
             throw new ReadFileException("Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause());
@@ -61,7 +59,7 @@ public class CsvUserRepository implements UserRepository {
         return usersCsv;
     }
 
-    private void createUser(BufferedReader reader, List<User> usersCsv) throws IOException {
+    private void createUser(BufferedReader reader, Set<User> usersCsv) throws IOException {
         String line;
 
         reader.readLine();

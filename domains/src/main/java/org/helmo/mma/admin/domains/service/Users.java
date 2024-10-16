@@ -1,4 +1,28 @@
 package org.helmo.mma.admin.domains.service;
 
+import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.objet_value.Matricule;
+
+import java.util.Iterator;
+
+/**
+ * Interface représentant tout les utilisateurs, elle donne des méthode qui permet de récuper
+ * des utilisateurs selon le matricule
+ */
 public interface Users {
+
+    /**
+     * Retourne tout les clés du map pour pouvoir les parcourirs
+     *
+     * @return un iterator de matricule représent les clés de la map
+     */
+    public Iterator<Matricule> getKeys();
+
+    /**
+     * Retourn l'utilisateur lié au matricule
+     *
+     * @param matricule le matricule de l'utilisateur
+     * @return un utilisateur
+     */
+    public User getUser(Matricule matricule);
 }

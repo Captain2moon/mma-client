@@ -14,13 +14,15 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CsvRoomRepositoryTest {
     String path;
-    List<Room> rooms = new ArrayList<>();
+    Set<Room> rooms = new HashSet<>();
 
     @BeforeEach
     public void setUp() throws IOException {
@@ -47,7 +49,7 @@ public class CsvRoomRepositoryTest {
                 """.getBytes());
         CsvRoomRepository repository = new CsvRoomRepository(path);
 
-        List<Room> csRooms = repository.readFile();
+        Set<Room> csRooms = repository.readFile();
 
         assertEquals(rooms, csRooms);
         assertEquals(3, csRooms.size());

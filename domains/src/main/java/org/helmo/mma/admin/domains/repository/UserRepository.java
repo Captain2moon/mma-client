@@ -1,11 +1,24 @@
 package org.helmo.mma.admin.domains.repository;
 
+import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 
-import java.io.IOException;
-import java.util.List;
+import java.util.Set;
 
+/**
+ * Interface représentant un dépôts pour gérer la lecture des objets de type {@link User}.
+ * Cette interface fournit un méthode de lecture.
+ *
+ * @version 1.0
+ * @author Jason Engels
+ */
 public interface UserRepository {
-    List<User> readFile() throws ReadFileException;
+    /**
+     * Lit les donnée et le retourne sous forme du set de {@link User}
+     *
+     * @return un set de {@link Room}
+     * @throws ReadFileException une exception lancé lors d'un {@link java.io.IOException}
+     */
+    Set<User> readFile() throws ReadFileException;
 }

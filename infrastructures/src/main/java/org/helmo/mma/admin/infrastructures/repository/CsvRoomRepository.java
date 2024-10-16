@@ -10,9 +10,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * Représent un dépôt pour la gestion des salles stockés dans un fichier CSV.
@@ -25,7 +23,7 @@ import java.util.Objects;
  * @version 1.0.1
  */
 public class CsvRoomRepository implements RoomRepository {
-    private final String path;
+    private final Path path;
 
     /**
      * Crée une instance de {@link CsvRoomRepository} avec le chemin spécifié du fichier CSV
@@ -33,7 +31,7 @@ public class CsvRoomRepository implements RoomRepository {
      * @param path le chemin d'accés au fichier CSV contenant les donnée des rooms.
      *             ce paramétre ne doit pas être null et doit pointer vers un fichier valide.
      */
-    public CsvRoomRepository(String path) {
+    public CsvRoomRepository(Path path) {
         this.path = Objects.requireNonNull(path);
     }
 
@@ -50,10 +48,10 @@ public class CsvRoomRepository implements RoomRepository {
      * @return une liste de {@link User}  représentant les utilisateurs lus à partir du fichier CSV.
      */
     @Override
-    public List<Room> readFile() throws ReadFileException {
-        List<Room> roomsCsv = new ArrayList<>();
+    public Set<Room> readFile() throws ReadFileException {
+        Set<Room> roomsCsv = new HashSet<>();
 
-        try (BufferedReader reader = Files.newBufferedReader(Path.of(path))) {
+        try (BufferedReader reader = Files.newBufferedReader(path)) {
             createUser(reader, roomsCsv);
         } catch (IOException e) {
             throw new ReadFileException("Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause());
@@ -62,7 +60,7 @@ public class CsvRoomRepository implements RoomRepository {
         return roomsCsv;
     }
 
-    private void createUser(BufferedReader reader, List<Room> roomsCsv) throws IOException {
+    private void createUser(BufferedReader reader, Set<Room> roomsCsv) throws IOException {
         String line;
 
         reader.readLine();
