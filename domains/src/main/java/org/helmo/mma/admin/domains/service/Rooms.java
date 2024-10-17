@@ -27,4 +27,6 @@ public interface Rooms {
      */
     Room getRoom(IdRoom id);
 
+    int getRoomsCount();
+
 }

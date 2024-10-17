@@ -2,18 +2,13 @@ package org.helmo.mma.admin.presentations;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.helmo.mma.admin.domains.entities.Room;
-import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.entities.*;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
-import org.helmo.mma.admin.domains.service.AllRoom;
-import org.helmo.mma.admin.domains.service.AllUser;
-import org.helmo.mma.admin.domains.service.WorkingDaySlots;
+import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.view.View;
-import org.helmo.mma.admin.domains.repository.RoomRepository;
-import org.helmo.mma.admin.domains.repository.UserRepository;
+import org.helmo.mma.admin.domains.repository.*;
 
-import java.security.Key;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -30,9 +25,9 @@ public class MainPresenter {
     private static final Logger LOGGER = LogManager.getLogger();
 
     private final View mainView;
-    private AllRoom allRoom;
-    private AllUser allUser;
-    private final WorkingDaySlots workingDaySlots;
+    private Rooms allRoom;
+    private Users allUser;
+    private final DaySlots workingDaySlots;
 
     /**
      * Crée le présenter en lisant les dépôt room et user. Et inisialise les utilisateur

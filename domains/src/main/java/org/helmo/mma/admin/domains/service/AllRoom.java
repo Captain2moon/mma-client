@@ -31,6 +31,7 @@ public class AllRoom implements Rooms {
                 ));
     }
 
+    @Override
     public int getRoomsCount() {
         return rooms.size();
     }
