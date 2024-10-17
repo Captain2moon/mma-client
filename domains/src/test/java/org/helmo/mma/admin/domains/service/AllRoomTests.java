@@ -50,7 +50,7 @@ public class AllRoomTests {
         IdRoom idRoom = new IdRoom("LC1");
         Room room1 =  new Room(new IdRoom("LC1"), "Learning Center 1", 20);
 
-        Room result = users.getUser(idRoom);
+        Room result = users.getRoom(idRoom);
 
         assertEquals(room1, result);
     }

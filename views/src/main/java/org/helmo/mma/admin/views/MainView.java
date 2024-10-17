@@ -39,9 +39,12 @@ public class MainView implements View {
     }
 
     @Override
-    public void showCalandare(String... calandare) {
-        for (String calandareStr : calandare) {
-            System.out.println(calandareStr);
+    public void showCalandare(String[][] calandare) {
+        for (String[] row : calandare) {
+            for (String calandareStr : row) {
+                System.out.print(calandareStr);
+            }
+            System.out.println("|");
         }
     }
 }
