@@ -1,12 +1,8 @@
 package org.helmo.mma.admin.domains.entities;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.*;
 
 /**
@@ -20,8 +16,6 @@ import java.util.*;
  * @author Jason Engels
  */
 public class Room {
-    private static final Logger LOGGER = LogManager.getLogger();
-
     private final IdRoom idRoom;
     private final String name;
     private final int capacity;
@@ -45,14 +39,31 @@ public class Room {
         return idRoom;
     }
 
+    /**
+     * Retourne l'id de la salle en format string
+     *
+     * @return un string représentant l'id de la salle
+     */
     public String getIdString() {
         return idRoom.getId();
     }
 
+    /**
+     * Ajout un évenement à la salle
+     *
+     * @param event l'évenement à ajouter
+     */
     public void add(Event event) {
         events.add(Objects.requireNonNull(event));
     }
 
+    /**
+     * Vérifie que la salle est libre à la date et l'heure indiquer. Si la date et l'heure ne se trouve pas entre
+     * la la date et heure de début et de fin (ou égal à une des deux) retourne true
+     *
+     * @param dateTime l'heure à la quelle la salle est vérifier
+     * @return true si la salle est libre à la date et heure indiquer
+     */
     public boolean isAvailable(LocalDateTime dateTime) {
         for (Event event : events) {
             if (isBetween(dateTime, event)) {

@@ -1,17 +1,15 @@
 package org.helmo.mma.admin.presentations;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.service.*;
-import org.helmo.mma.admin.presentations.viewModel.CalandarView;
+import org.helmo.mma.admin.presentations.view.model.CalandarView;
 import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.domains.repository.*;
 
+import java.time.LocalDate;
 import java.util.*;
 
 /**
@@ -19,11 +17,10 @@ import java.util.*;
  * ou faire une demande de réservation
  */
 public class MainPresenter {
-    private static final Logger LOGGER = LogManager.getLogger();
-
     private final View mainView;
     private Rooms allRoom;
     private Users allUser;
+    private LocalDate date;
 
     /**
      * Crée le présenter en lisant les dépôt room et user. Et inisialise les utilisateur
@@ -42,14 +39,29 @@ public class MainPresenter {
         Objects.requireNonNull(userRepository);
         Objects.requireNonNull(calandarRepository);
 
-            createUserRoom(userRepository, roomRepository);
-            Set<Event> events = calandarRepository.readRepository();
+        createUserRoom(userRepository, roomRepository);
+        Set<Event> events = calandarRepository.readRepository();
+        allRoom.addToRoom(events);
 
-            allRoom.addToRoom(events);
+        this.date = LocalDate.now();
+        onEnter();
+    }
 
-        CalandarView calandarView = new CalandarView(mainView);
-        calandarView.createCalandar();
-        mainView.menu();
+    public boolean isChoiseRigh(int choix) {
+        return choix == 1;
+    }
+
+    public void gestionMenu(int choix) {
+        if (choix == 1) {
+            this.date = date.plusDays(1);
+            onEnter();
+        }
+    }
+
+    private void onEnter() {
+        CalandarView calandarView = new CalandarView(mainView, allRoom);
+        calandarView.createCalandar(this.date);
+        mainView.menu(this);
     }
 
 

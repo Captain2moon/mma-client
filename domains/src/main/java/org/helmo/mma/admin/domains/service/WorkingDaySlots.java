@@ -1,6 +1,5 @@
 package org.helmo.mma.admin.domains.service;
 
-import java.io.Serializable;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;

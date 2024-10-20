@@ -1,4 +1,4 @@
-package org.helmo.mma.admin.presentations.viewModel;
+package org.helmo.mma.admin.presentations.view.model;
 
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.service.DaySlots;
@@ -17,19 +17,17 @@ public class CalandarView {
     private final View mainView;
     private final Rooms allRoom;
 
-    public CalandarView(View mainView, Rooms allRoom, Rooms allRoom1) {
+    public CalandarView(View mainView, Rooms allRoom) {
         this.mainView = mainView;
-        this.allRoom = allRoom1;
+        this.allRoom = allRoom;
     }
 
-    public void createCalandar() {
+    public void createCalandar(LocalDate date) {
         DaySlots workingDaySlots = new WorkingDaySlots();
         workingDaySlots.createSlots(LocalTime.of(8,0), LocalTime.of(16,0));
 
         List<LocalTime> slots = workingDaySlots.getSlots();
         String[][] calandar = new String[1 + allRoom.getRoomsCount()][1 + slots.size()];
-
-        LocalDate date = LocalDate.now();
 
         mainView.show("Disponibilite du " + date);
 
