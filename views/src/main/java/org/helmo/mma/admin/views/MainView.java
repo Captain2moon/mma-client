@@ -44,7 +44,7 @@ public class MainView implements View {
             for (String calandareStr : row) {
                 System.out.print(calandareStr);
             }
-            System.out.println("|");
+            System.out.println("| ");
         }
     }
 }
