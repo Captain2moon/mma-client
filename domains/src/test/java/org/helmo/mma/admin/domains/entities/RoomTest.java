@@ -8,9 +8,12 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 public class RoomTest {
     @Mock
@@ -94,4 +97,33 @@ public class RoomTest {
 
         assertEquals(hashCodeExpected, hashCode);
     }
+
+    @Test
+    void givenEvent_whenCallAdd_thenAddEvent() {
+        Event event = new Event(id, new Matricule("Q230182"),
+                LocalDateTime.of(2024,10,20,18,0),
+                LocalDateTime.of(2024,10,20,20,0),
+                "Test",
+                "c'est un test");
+
+        Room spyRoom = spy(room);
+
+        spyRoom.add(event);
+
+        verify(spyRoom, times(1)).add(event);
+    }
+
+    @Test
+    void givenDateBeforeEvent_whenCallIsAvailable_thenReturnTrue() {
+        Event event = new Event(id, new Matricule("Q230182"),
+                LocalDateTime.of(2024,10,20,18,0),
+                LocalDateTime.of(2024,10,20,20,0),
+                "Test",
+                "c'est un test");
+
+        boolean isAvailabele = room.isAvailable( LocalDateTime.of(2024,10,20,17,0));
+
+        assertTrue(isAvailabele);
+    }
+
 }

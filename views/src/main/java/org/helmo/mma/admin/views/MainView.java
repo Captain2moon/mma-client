@@ -33,6 +33,15 @@ public class MainView implements View {
 
         return path;
     }
+
+    @Override
+    public void menu() {
+        System.out.println("MMA Admin");
+        System.out.println();
+        System.out.println("1. consulter les disponibilites pour la date du lendemain");
+
+    }
+
     @Override
     public void show(String message) {
         System.err.println(message);

@@ -1,5 +1,6 @@
 package org.helmo.mma.admin.infrastructures.repository;
 
+import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.FormatException;

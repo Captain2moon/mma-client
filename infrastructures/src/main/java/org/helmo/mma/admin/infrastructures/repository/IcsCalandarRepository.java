@@ -11,6 +11,7 @@ import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
+import org.helmo.mma.admin.domains.repository.CalandarRepository;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -22,7 +23,7 @@ import java.util.*;
 
 import static javax.swing.text.StyleConstants.getComponent;
 
-public class IcsCalandarRepository {
+public class IcsCalandarRepository implements CalandarRepository {
     private static final Logger LOGGER = LogManager.getLogger();
     private final Path path;
 
@@ -30,7 +31,8 @@ public class IcsCalandarRepository {
         this.path = path;
     }
 
-    public Set<Event> readFile() throws ReadFileException {
+    @Override
+    public Set<Event> readRepository() throws ReadFileException {
         Set<Event> events = new HashSet<>();
 
 

@@ -65,7 +65,7 @@ public class IcsCalandarRepositoryTests {
                 "Réunion kickoff pour l'AI"
                 );
 
-        Set<Event> events = calandarRepository.readFile();
+        Set<Event> events = calandarRepository.readRepository();
 
         LOGGER.debug(event);
         LOGGER.debug(events);

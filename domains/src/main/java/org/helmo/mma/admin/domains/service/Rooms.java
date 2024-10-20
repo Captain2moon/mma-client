@@ -1,10 +1,13 @@
 package org.helmo.mma.admin.domains.service;
 
 
+import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 
+import java.time.LocalDateTime;
 import java.util.Iterator;
+import java.util.Set;
 
 /**
  * Interface représentant tout les salles, elle donne des méthode qui permet de récuper
@@ -28,5 +31,9 @@ public interface Rooms {
     Room getRoom(IdRoom id);
 
     int getRoomsCount();
+
+    void addToRoom(Set<Event> events);
+
+    boolean isAvailable(LocalDateTime dateTime, IdRoom key);
 
 }

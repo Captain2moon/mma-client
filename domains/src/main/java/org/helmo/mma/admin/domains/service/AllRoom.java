@@ -1,8 +1,10 @@
 package org.helmo.mma.admin.domains.service;
 
+import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -29,6 +31,18 @@ public class AllRoom implements Rooms {
                         Room::getIdRoom,
                         room -> room
                 ));
+    }
+
+    @Override
+    public boolean isAvailable(LocalDateTime dateTime, IdRoom key) {
+        return getRoom(key).isAvailable(dateTime);
+    }
+
+    @Override
+    public void addToRoom(Set<Event> events) {
+        for (Event event : events) {
+            getRoom(event.idRoom()).add(event);
+        }
     }
 
     @Override

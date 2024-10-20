@@ -1,8 +1,13 @@
 package org.helmo.mma.admin.domains.entities;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 
-import java.util.Objects;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.*;
 
 /**
  * Représent une salle dans le systéme
@@ -15,9 +20,12 @@ import java.util.Objects;
  * @author Jason Engels
  */
 public class Room {
+    private static final Logger LOGGER = LogManager.getLogger();
+
     private final IdRoom idRoom;
     private final String name;
     private final int capacity;
+    private final Set<Event> events;
 
     /**
      * Crée une salle à partir de son id, nom et capacité
@@ -30,6 +38,7 @@ public class Room {
         this.idRoom = Objects.requireNonNull(idRoom);
         this.name = Objects.requireNonNull(name);
         this.capacity = capacity;
+        this.events = new HashSet<>();
     }
 
     public IdRoom getIdRoom() {
@@ -39,6 +48,27 @@ public class Room {
     public String getIdString() {
         return idRoom.getId();
     }
+
+    public void add(Event event) {
+        events.add(Objects.requireNonNull(event));
+    }
+
+    public boolean isAvailable(LocalDateTime dateTime) {
+        for (Event event : events) {
+            if (isBetween(dateTime, event)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static boolean isBetween(LocalDateTime dateTime, Event event) {
+        return (dateTime.equals(event.start()) || dateTime.equals(event.end())
+        || (dateTime.isAfter(event.start()) && dateTime.isBefore(event.end()))
+        );
+    }
+
 
     @Override
     public boolean equals(Object other) {
