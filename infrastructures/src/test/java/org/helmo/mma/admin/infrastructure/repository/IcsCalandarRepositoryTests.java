@@ -3,6 +3,7 @@ package org.helmo.mma.admin.infrastructure.repository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
+import org.helmo.mma.admin.domains.exception.CreateFileException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
@@ -37,7 +38,7 @@ public class IcsCalandarRepositoryTests {
     }
 
     @Test
-    void givenCorrectPath_whenCallReadEvent_thenAddEventInFile() throws ReadFileException, IOException {
+    void givenCorrectPath_whenCallReadEvent_thenAddEventInFile() throws ReadFileException, IOException, CreateFileException {
         IcsCalandarRepository calandarRepository = new IcsCalandarRepository(path);
         Files.write(path,
                 """

@@ -9,4 +9,15 @@ public record Event(IdRoom idRoom, Matricule matricule,
                     LocalDateTime start, LocalDateTime end,
                     String title, String summary) {
 
+    public Event(Reservation reservation) {
+        this(
+                reservation.idRoom(),
+                reservation.matricule(),
+                reservation.start(),
+                reservation.end(),
+                reservation.summary(),
+                reservation.summary()
+        );
+    }
+
 }

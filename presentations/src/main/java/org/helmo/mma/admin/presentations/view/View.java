@@ -22,8 +22,10 @@ public interface View {
 
     /**
      * le menu  à afficher
-     *
-     * @param presenter le presenter qui gére le choix
      */
-    void menu(MainPresenter presenter);
+    void menu();
+
+    void setPresenter(MainPresenter presenter);
+
+    String[] book();
 }

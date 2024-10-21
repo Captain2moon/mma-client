@@ -1,5 +1,7 @@
 package org.helmo.mma.admin.domains.entities;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 
 import java.time.LocalDateTime;
@@ -16,6 +18,8 @@ import java.util.*;
  * @author Jason Engels
  */
 public class Room {
+    private static final Logger LOGGER = LogManager.getLogger();
+
     private final IdRoom idRoom;
     private final String name;
     private final int capacity;
@@ -74,12 +78,15 @@ public class Room {
         return true;
     }
 
-    private static boolean isBetween(LocalDateTime dateTime, Event event) {
+    public boolean canOccupy (int capacity) {
+        return capacity <= this.capacity;
+    }
+
+    private boolean isBetween(LocalDateTime dateTime, Event event) {
         return (dateTime.equals(event.start()) || dateTime.equals(event.end())
         || (dateTime.isAfter(event.start()) && dateTime.isBefore(event.end()))
         );
     }
-
 
     @Override
     public boolean equals(Object other) {

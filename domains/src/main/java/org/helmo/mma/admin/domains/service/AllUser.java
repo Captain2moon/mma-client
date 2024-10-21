@@ -41,6 +41,11 @@ public class AllUser implements Users {
     }
 
     @Override
+    public boolean isKey (String matricule) {
+        return users.containsKey(new Matricule(matricule));
+    }
+
+    @Override
     public Iterator<Matricule> getKeys() {
         return users.keySet().iterator();
     }

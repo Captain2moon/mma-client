@@ -16,7 +16,7 @@ public interface Users {
      *
      * @return un iterator de matricule représent les clés de la map
      */
-    public Iterator<Matricule> getKeys();
+    Iterator<Matricule> getKeys();
 
     /**
      * Retourn l'utilisateur lié au matricule
@@ -24,5 +24,7 @@ public interface Users {
      * @param matricule le matricule de l'utilisateur
      * @return un utilisateur
      */
-    public User getUser(Matricule matricule);
+    User getUser(Matricule matricule);
+
+    boolean isKey (String matricule);
 }

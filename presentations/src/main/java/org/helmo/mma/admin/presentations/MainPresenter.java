@@ -1,6 +1,9 @@
 package org.helmo.mma.admin.presentations;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
+import org.helmo.mma.admin.domains.entities.Reservation;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
@@ -17,6 +20,8 @@ import java.util.*;
  * ou faire une demande de réservation
  */
 public class MainPresenter {
+    private static final Logger LOGGER = LogManager.getLogger();
+
     private final View mainView;
     private Rooms allRoom;
     private Users allUser;
@@ -32,7 +37,7 @@ public class MainPresenter {
      */
     public MainPresenter(View mainView,
                          RoomRepository roomRepository, UserRepository userRepository,
-                         calendarRepository calandarRepository) throws ReadFileException {
+                         CalendarRepository calandarRepository) throws ReadFileException {
 
         this.mainView = Objects.requireNonNull(mainView);
         Objects.requireNonNull(roomRepository);
@@ -44,6 +49,11 @@ public class MainPresenter {
         allRoom.addToRoom(events);
 
         this.date = LocalDate.now();
+        onEnter();
+    }
+
+    private void onEnter() {
+        mainView.setPresenter(this);
         calendarMenu();
     }
 
@@ -66,17 +76,41 @@ public class MainPresenter {
         if (choix == 1) {
             this.date = date.plusDays(1);
             calendarMenu();
+        } if (choix == 2) {
+            encoderReservation();
         }
     }
 
+    public void encoderReservation() {
+        String[] dataReservation = mainView.book();
+        Reservation reservation = new Reservation(dataReservation);
+        Request requestReservation = new ReservationRequest(dataReservation);
 
+        try {
+            if (requestReservation.canBook(reservation, allRoom)) {
+                Event event = new Event(reservation);
+                allRoom.addEventToRoom(event, reservation.idRoom());
+            }
+        } catch (IllegalArgumentException e) {
+            mainView.show(e.getMessage());
+        }
+
+    }
+
+    public boolean existMatricule (String matricule){
+        return allUser.isKey(matricule);
+    }
+
+    public boolean existIdRoom (String idRoom){
+        return allRoom.isKey(idRoom);
+    }
     /**
      * Crée le calendrier et affiche le menu
      */
     private void calendarMenu() {
         CalandarView calandarView = new CalandarView(mainView, allRoom);
         calandarView.createCalandar(this.date);
-        mainView.menu(this);
+        mainView.menu();
     }
 
 

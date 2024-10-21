@@ -22,6 +22,8 @@ public class MainView implements View {
     private static final Logger LOGGER = LogManager.getLogger();
     private static final Scanner SCANNER = new Scanner(System.in);
 
+    private MainPresenter presenter;
+
 
     /**
      * Vérifier lors du lancement si les arguments de lancement sont correct.
@@ -41,14 +43,19 @@ public class MainView implements View {
 
         if (!path.toFile().exists()) {
             LOGGER.warn("Path " + pathStr + " does not exist");
-            throw new IllegalArgumentException(pathStr + " does not exist");
+            throw new IllegalArgumentException("argument requis dir manquant ou incorrect");
         }
 
         return path;
     }
 
     @Override
-    public void menu(MainPresenter presenter) {
+    public void setPresenter(MainPresenter presenter) {
+        this.presenter = presenter;
+    }
+
+    @Override
+    public void menu() {
         System.out.println();
         System.out.println("MMA Admin");
         System.out.println();
@@ -57,13 +64,14 @@ public class MainView implements View {
         System.out.println();
         System.out.println("Quels option voulez-vous activez: ");
 
-        int choix = isRightChoix(presenter);
+        int choix = isRightChoix();
+        SCANNER.nextLine();
         System.out.println();
 
         presenter.gestionMenu(choix);
     }
 
-    private static int isRightChoix(MainPresenter presenter) {
+    private int isRightChoix() {
         int choix = SCANNER.nextInt();
 
         while (!presenter.isChoiseRigh(choix)) {
@@ -86,5 +94,49 @@ public class MainView implements View {
             }
             System.out.println("| ");
         }
+    }
+
+    @Override
+    public String[] book() {
+        String[] data = new String[6];
+
+        checkExistUserRoom(data);
+
+        data[2] = addDate("Indiquer la date et heure de debut (yyyy-mm-ddThh:mm): ");
+        data[3] = addDate("Indiquer la date et heure de fin (yyyy-mm-ddThh:mm): ");
+
+        System.out.println("Indiquer la description: ");
+        data[4] = SCANNER.nextLine();
+        System.out.println("Indiquer la nombre de personne: ");
+        data[5] = SCANNER.nextLine();
+
+        return data;
+    }
+
+    private void checkExistUserRoom(String[] data) {
+        System.out.println("Indiquer la salle: ");
+        data[0] = SCANNER.nextLine();
+        while (!presenter.existIdRoom(data[0])) {
+            System.out.println("Salle inconnu: ");
+            data[0] = SCANNER.nextLine();
+        };
+
+        System.out.println("Indiquer la user: ");
+        data[1] = SCANNER.nextLine();
+
+        while (!presenter.existMatricule(data[1])) {
+            System.out.println("user inconnu: ");
+            data[1] = SCANNER.nextLine();
+        };
+    }
+
+    private String addDate(String message) {
+        String date;
+        do {
+            System.out.println(message);
+            date = SCANNER.nextLine();
+        } while (!date.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$"));
+
+        return date;
     }
 }

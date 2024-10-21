@@ -56,4 +56,13 @@ public class AllUserTests {
 
         assertEquals(user1, result);
     }
+
+    @Test
+    void givenExistMatricul_whenCallIsKey_thenReturnTrue() {
+        AllUser users = new AllUser(user);
+
+        boolean result = users.isKey("Q230182");
+
+        assertTrue(result);
+    }
 }

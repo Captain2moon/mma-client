@@ -11,7 +11,7 @@ import java.util.Set;
  * @author Jason Engels
  * @version 1.0
  */
-public interface calendarRepository {
+public interface CalendarRepository {
     /**
      * Lis les évenements d'un calendrier
      *
@@ -19,4 +19,6 @@ public interface calendarRepository {
      * @throws ReadFileException lancé s'il y a une erreur dans la lecture
      */
     Set<Event> readRepository() throws ReadFileException;
+
+    void writeRepository();
 }

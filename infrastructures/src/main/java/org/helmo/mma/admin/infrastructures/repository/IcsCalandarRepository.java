@@ -5,18 +5,24 @@ import net.fortuna.ical4j.data.ParserException;
 import net.fortuna.ical4j.model.*;
 import net.fortuna.ical4j.model.Calendar;
 import net.fortuna.ical4j.model.component.CalendarComponent;
+import net.fortuna.ical4j.model.property.ProdId;
+import net.fortuna.ical4j.model.property.immutable.ImmutableMethod;
+import net.fortuna.ical4j.model.property.immutable.ImmutableVersion;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
+import org.helmo.mma.admin.domains.exception.CreateFileException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
-import org.helmo.mma.admin.domains.repository.calendarRepository;
+import org.helmo.mma.admin.domains.repository.CalendarRepository;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -27,17 +33,43 @@ import java.util.*;
  * @author Jason Engels
  * @version 1.0
  */
-public class IcsCalandarRepository implements calendarRepository {
+public class IcsCalandarRepository implements CalendarRepository {
     private static final Logger LOGGER = LogManager.getLogger();
     private final Path path;
+    private Calendar calendar;
 
     /**
      * Inisialiser un IcsCalandareRepository
      *
      * @param path le path du fichier
      */
-    public IcsCalandarRepository(Path path) {
+    public IcsCalandarRepository(Path path) throws CreateFileException {
         this.path = path;
+
+        if (!Files.exists(path)) {
+            try {
+                Files.createFile(path);
+            } catch (IOException e) {
+                throw new CreateFileException("Erreur dans la création du fichier", e.getCause());
+            }
+        }
+        createCalendar();
+    }
+
+    private void createCalendar() {
+        this.calendar = new Calendar();
+        calendar.add(new ProdId("-//MMA//Calendar App//FR"));
+        calendar.add(ImmutableVersion.VERSION_2_0);
+
+        LOGGER.debug(calendar.toString());
+    }
+
+    public void writeRepository() {
+        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardOpenOption.WRITE)) {
+            writer.write(calendar.toString());
+        } catch (IOException e) {
+            LOGGER.error(e);
+        }
     }
 
     @Override
@@ -63,6 +95,10 @@ public class IcsCalandarRepository implements calendarRepository {
         }
 
         return events;
+    }
+
+    public void writeEvent(Event event) throws CreateFileException {
+
     }
 
     private Event createEvent(CalendarComponent vEvent) {

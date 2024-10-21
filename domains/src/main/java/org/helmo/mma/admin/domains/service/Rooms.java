@@ -4,6 +4,7 @@ package org.helmo.mma.admin.domains.service;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
+import org.helmo.mma.admin.domains.objet_value.Matricule;
 
 import java.time.LocalDateTime;
 import java.util.Iterator;
@@ -44,6 +45,8 @@ public interface Rooms {
      */
     void addToRoom(Set<Event> events);
 
+    void addEventToRoom(Event event, IdRoom key);
+
     /**
      * Vérifie que la salle est libre à l'heure indiquer
      *
@@ -52,5 +55,7 @@ public interface Rooms {
      * @return true si la salle est libre à l'heure indiquer
      */
     boolean isAvailable(LocalDateTime dateTime, IdRoom key);
+
+    boolean isKey (String idRoom);
 
 }

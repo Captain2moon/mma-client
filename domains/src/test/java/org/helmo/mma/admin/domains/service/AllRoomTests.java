@@ -2,6 +2,7 @@ package org.helmo.mma.admin.domains.service;
 
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
+import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -53,5 +54,14 @@ public class AllRoomTests {
         Room result = users.getRoom(idRoom);
 
         assertEquals(room1, result);
+    }
+
+    @Test
+    void givenExistIdRoom_whenCallIsKey_thenReturnTrue() {
+        AllRoom room = new AllRoom(rooms);
+
+        boolean result = room.isKey("LC1");
+
+        assertTrue(result);
     }
 }
