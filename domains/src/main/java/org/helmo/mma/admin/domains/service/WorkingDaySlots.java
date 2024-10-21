@@ -5,9 +5,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Classe qui crée de slots de 30 minutes entre deux date
+ *
+ * @author Jason Engels
+ * @version 1.0
+ */
 public class WorkingDaySlots implements DaySlots {
     private final List<LocalTime> slots;
 
+    /**
+     * Inisialise une instance de WorkingDaySlots
+     */
     public WorkingDaySlots() {
         slots = new ArrayList<>();
     }

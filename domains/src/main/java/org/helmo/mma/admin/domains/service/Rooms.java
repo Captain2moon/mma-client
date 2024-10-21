@@ -30,10 +30,27 @@ public interface Rooms {
      */
     Room getRoom(IdRoom id);
 
+    /**
+     * retourne le nombre de room
+     *
+     * @return le nombre de room
+     */
     int getRoomsCount();
 
+    /**
+     * Ajoute un évenements à une salle
+     *
+     * @param events l'évenement à ajouter
+     */
     void addToRoom(Set<Event> events);
 
+    /**
+     * Vérifie que la salle est libre à l'heure indiquer
+     *
+     * @param dateTime l'heure à vérifier
+     * @param key l'id de la salle
+     * @return true si la salle est libre à l'heure indiquer
+     */
     boolean isAvailable(LocalDateTime dateTime, IdRoom key);
 
 }

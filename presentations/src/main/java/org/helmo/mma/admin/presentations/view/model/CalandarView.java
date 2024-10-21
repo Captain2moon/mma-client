@@ -13,15 +13,32 @@ import java.time.format.DateTimeFormatter;
 import java.util.Iterator;
 import java.util.List;
 
+/**
+ * Crée le calendrier qui sera afficher par la vue
+ *
+ * @author Jason Engels
+ * @version 1.0
+ */
 public class CalandarView {
     private final View mainView;
     private final Rooms allRoom;
 
+    /**
+     * Inisialise le calandarView
+     *
+     * @param mainView la view qui affichera le calendrier
+     * @param allRoom l'ensemble des salles
+     */
     public CalandarView(View mainView, Rooms allRoom) {
         this.mainView = mainView;
         this.allRoom = allRoom;
     }
 
+    /**
+     * Crée le calendrier à partir d'une date
+     *
+     * @param date la date du calendrier à afficher
+     */
     public void createCalandar(LocalDate date) {
         DaySlots workingDaySlots = new WorkingDaySlots();
         workingDaySlots.createSlots(LocalTime.of(8,0), LocalTime.of(16,0));
@@ -47,7 +64,7 @@ public class CalandarView {
             int slot = 1;
             for (LocalTime time : slots) {
                 calandar[salle][slot] = String.format("| %s ",
-                        allRoom.isAvailable(LocalDateTime.of(date, time), key) ? "   " : " ❌ ");
+                        allRoom.isAvailable(LocalDateTime.of(date, time), key) ? "   " : " X ");
                 ++slot;
             }
             ++salle;

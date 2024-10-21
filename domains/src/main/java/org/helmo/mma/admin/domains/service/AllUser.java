@@ -31,6 +31,11 @@ public class AllUser implements Users {
                 ));
     }
 
+    /**
+     * Retourne le nombre d'utilisateur dans le systéme
+     *
+     * @return le nombre d'utilisateur
+     */
     public int getUserCount() {
         return users.size();
     }

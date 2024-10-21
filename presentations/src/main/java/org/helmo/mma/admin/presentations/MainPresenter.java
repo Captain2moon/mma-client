@@ -32,7 +32,7 @@ public class MainPresenter {
      */
     public MainPresenter(View mainView,
                          RoomRepository roomRepository, UserRepository userRepository,
-                         CalandarRepository calandarRepository) throws ReadFileException {
+                         calendarRepository calandarRepository) throws ReadFileException {
 
         this.mainView = Objects.requireNonNull(mainView);
         Objects.requireNonNull(roomRepository);
@@ -44,21 +44,36 @@ public class MainPresenter {
         allRoom.addToRoom(events);
 
         this.date = LocalDate.now();
-        onEnter();
+        calendarMenu();
     }
 
+    /**
+     * Vérifie que le choix de l'utilisateur est correct
+     *
+     * @param choix le choix de l'utilisateur
+     * @return true si le choix est égal à une valeur autorisé
+     */
     public boolean isChoiseRigh(int choix) {
-        return choix == 1;
+        return choix == 1 || choix == 2;
     }
 
+    /**
+     * Gére le menu en fonction du choix de l'utilisateur
+     *
+     * @param choix le choix de l'utilisateur
+     */
     public void gestionMenu(int choix) {
         if (choix == 1) {
             this.date = date.plusDays(1);
-            onEnter();
+            calendarMenu();
         }
     }
 
-    private void onEnter() {
+
+    /**
+     * Crée le calendrier et affiche le menu
+     */
+    private void calendarMenu() {
         CalandarView calandarView = new CalandarView(mainView, allRoom);
         calandarView.createCalandar(this.date);
         mainView.menu(this);

@@ -11,7 +11,7 @@ import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
-import org.helmo.mma.admin.domains.repository.CalandarRepository;
+import org.helmo.mma.admin.domains.repository.calendarRepository;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -21,12 +21,21 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-import static javax.swing.text.StyleConstants.getComponent;
-
-public class IcsCalandarRepository implements CalandarRepository {
+/**
+ * Classe qui gére le fichier ics du calendrier
+ *
+ * @author Jason Engels
+ * @version 1.0
+ */
+public class IcsCalandarRepository implements calendarRepository {
     private static final Logger LOGGER = LogManager.getLogger();
     private final Path path;
 
+    /**
+     * Inisialiser un IcsCalandareRepository
+     *
+     * @param path le path du fichier
+     */
     public IcsCalandarRepository(Path path) {
         this.path = path;
     }

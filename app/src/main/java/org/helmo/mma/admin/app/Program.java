@@ -2,9 +2,9 @@ package org.helmo.mma.admin.app;
 
 import joptsimple.OptionException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
-import org.helmo.mma.admin.domains.repository.CalandarRepository;
 import org.helmo.mma.admin.domains.repository.RoomRepository;
 import org.helmo.mma.admin.domains.repository.UserRepository;
+import org.helmo.mma.admin.domains.repository.calendarRepository;
 import org.helmo.mma.admin.infrastructures.repository.CsvRoomRepository;
 import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
 import org.helmo.mma.admin.infrastructures.repository.IcsCalandarRepository;
@@ -22,7 +22,7 @@ public class Program {
             Path path = mainView.checkArgument(args);
             RoomRepository roomRepository = new CsvRoomRepository(path.resolve("room.csv"));
             UserRepository userRepository = new CsvUserRepository(path.resolve("user.csv"));
-            CalandarRepository icsCalandarRepository =
+            calendarRepository icsCalandarRepository =
                     new IcsCalandarRepository(path.resolve("calendar.ics"));
 
             new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository);
