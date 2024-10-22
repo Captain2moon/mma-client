@@ -1,6 +1,7 @@
 package org.helmo.mma.admin.domains.repository;
 
 import org.helmo.mma.admin.domains.entities.Event;
+import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 
 import java.util.Set;
@@ -21,4 +22,6 @@ public interface CalendarRepository {
     Set<Event> readRepository() throws ReadFileException;
 
     void writeRepository();
+
+    void addEvent(Event event, String username, String email);
 }

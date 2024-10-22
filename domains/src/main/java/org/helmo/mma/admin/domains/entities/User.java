@@ -37,6 +37,14 @@ public class User {
         return matricule;
     }
 
+    public String  getEmail() {
+        return email.getUserEmail();
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
     @Override
     public boolean equals(Object other) {
        return this == other || other instanceof User that

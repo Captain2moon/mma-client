@@ -64,7 +64,7 @@ public class MainPresenter {
      * @return true si le choix est égal à une valeur autorisé
      */
     public boolean isChoiseRigh(int choix) {
-        return choix == 1 || choix == 2;
+        return choix >= 1 && choix <= 3;
     }
 
     /**
@@ -73,11 +73,13 @@ public class MainPresenter {
      * @param choix le choix de l'utilisateur
      */
     public void gestionMenu(int choix) {
-        if (choix == 1) {
-            this.date = date.plusDays(1);
-            calendarMenu();
-        } if (choix == 2) {
-            encoderReservation();
+        switch (choix) {
+            case 1 -> {
+                mainView.setPresenter(this);
+                calendarMenu();
+            }
+            case 2 -> encoderReservation();
+            default -> exit();
         }
     }
 
@@ -120,5 +122,9 @@ public class MainPresenter {
 
         this.allUser = new AllUser(userSet);
         this.allRoom = new AllRoom(roomSet);
+    }
+
+    private void exit() {
+        mainView.show("En revoir");
     }
 }

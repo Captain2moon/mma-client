@@ -20,4 +20,8 @@ public record Event(IdRoom idRoom, Matricule matricule,
         );
     }
 
+    public String getUid(String date) {
+        return String.format("%s-%s-%s", idRoom().getId(), date , matricule().getUserMatricule());
+    }
+
 }

@@ -47,7 +47,7 @@ public class IcsCalandarRepositoryTests {
                 PRODID:-//Example Corp//Calendar App//EN
                 BEGIN:VEVENT
                 UID:lc1-20240912T122300Z-P070039
-                ORGANIZED:CN=Jason Engels:MAILTO:j.engels@helmo.be
+                ORGANIZED;CN=Jason Engels:MAILTO:j.engels@helmo.be
                 DTSTAMP:20240912T122300Z
                 DTSTART:20240915T090000Z
                 DTEND:20240915T100000Z

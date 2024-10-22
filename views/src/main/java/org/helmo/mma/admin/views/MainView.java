@@ -56,13 +56,17 @@ public class MainView implements View {
 
     @Override
     public void menu() {
-        System.out.println();
-        System.out.println("MMA Admin");
-        System.out.println();
-        System.out.println("1. consulter les disponibilites pour la date du lendemain");
-        System.out.println("2. quitter");
-        System.out.println();
-        System.out.println("Quels option voulez-vous activez: ");
+        System.out.println(
+                """
+                
+                MMA Admin
+                
+                1. consulter les disponibilites pour la date du lendemain
+                2. Ajouter un evenement
+                3. Quitter
+                
+                Quels option voulez-vous activez: 
+                """);
 
         int choix = isRightChoix();
         SCANNER.nextLine();
