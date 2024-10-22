@@ -9,6 +9,8 @@ import net.fortuna.ical4j.model.property.Organizer;
 import net.fortuna.ical4j.model.property.ProdId;
 import net.fortuna.ical4j.model.property.Uid;
 import net.fortuna.ical4j.model.property.immutable.ImmutableVersion;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
 
 import java.io.BufferedReader;
@@ -18,6 +20,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class IcsEventService {
+    private static final Logger LOGGER = LogManager.getLogger();
 
     public void addEvent(Event event, String  username, String email) {
 //       String evenName = event.summary();
@@ -28,7 +31,7 @@ public class IcsEventService {
         meeting.add(getUid(event));
         meeting.add(booker);
 
-        System.out.println(meeting);
+        LOGGER.debug(meeting);
 
     }
 
