@@ -3,7 +3,6 @@ package org.helmo.mma.admin.domains.service;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
-import org.helmo.mma.admin.domains.objet_value.Matricule;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -51,7 +50,7 @@ public class AllRoom implements Rooms {
     }
 
     @Override
-    public void addToRoom(Set<Event> events) {
+    public void initEventToRoom(Set<Event> events) {
         for (Event event : events) {
             getRoom(event.idRoom()).add(event);
         }

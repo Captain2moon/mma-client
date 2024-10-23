@@ -8,6 +8,7 @@ import org.helmo.mma.admin.domains.objet_value.Matricule;
 
 import java.time.LocalDateTime;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -43,8 +44,14 @@ public interface Rooms {
      *
      * @param events l'évenement à ajouter
      */
-    void addToRoom(Set<Event> events);
+    void initEventToRoom(Set<Event> events);
 
+    /**
+     * Ajoute un évenement à la salle
+     *
+     * @param event l'evenement à ajouter
+     * @param key l'id de la salle
+     */
     void addEventToRoom(Event event, IdRoom key);
 
     /**
@@ -56,6 +63,12 @@ public interface Rooms {
      */
     boolean isAvailable(LocalDateTime dateTime, IdRoom key);
 
+    /**
+     * Vérifie si l'id existe
+     *
+     * @param idRoom id de la salle
+     * @return true si l'id existe
+     */
     boolean isKey (String idRoom);
 
 }

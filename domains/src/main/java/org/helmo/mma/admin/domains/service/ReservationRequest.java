@@ -9,14 +9,21 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
-import java.util.Objects;
 
+/**
+ * Classe qui gére les requêts de reservation. En verifiant si tout les donnée sont valable
+ */
 public class ReservationRequest implements Request{
-    private IdRoom idRoom;
-    private LocalDate date;
-    private LocalTime startTime;
-    private LocalTime endTime;
+    private final IdRoom idRoom;
+    private final LocalDate date;
+    private final LocalTime startTime;
+    private final LocalTime endTime;
 
+    /**
+     * Constructeur qui initialise les donnée à vérifier (la salle et les date)
+     *
+     * @param data les donnée d'un réservation
+     */
     public ReservationRequest(String... data) {
         this.idRoom = new IdRoom(data[0]);
 
@@ -33,13 +40,6 @@ public class ReservationRequest implements Request{
         this.endTime = end;
     }
 
-    private String getDate(String data) {
-        return data.split("T")[0];
-    }
-
-    private String getTime(String data) {
-        return data.split("T")[1];
-    }
 
     @Override
     public boolean canBook(Reservation reservation, Rooms rooms) {
@@ -59,5 +59,13 @@ public class ReservationRequest implements Request{
        }
 
        return true;
+    }
+
+    private String getDate(String data) {
+        return data.split("T")[0];
+    }
+
+    private String getTime(String data) {
+        return data.split("T")[1];
     }
 }

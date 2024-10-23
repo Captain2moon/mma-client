@@ -4,6 +4,7 @@ import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 
 import java.util.Iterator;
+import java.util.List;
 
 /**
  * Interface représentant tout les utilisateurs, elle donne des méthode qui permet de récuper
@@ -26,5 +27,13 @@ public interface Users {
      */
     User getUser(Matricule matricule);
 
+    /**
+     * Vérifie si le matricule existe
+     *
+     * @param matricule matricule de l'utilisateur
+     * @return true si le matricule existe
+     */
     boolean isKey (String matricule);
+
+    List<String> dataUser(Matricule matricule);
 }

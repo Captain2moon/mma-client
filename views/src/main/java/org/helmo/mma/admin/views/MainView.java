@@ -1,6 +1,3 @@
-/*
- * This source file is an example
- */
 package org.helmo.mma.admin.views;
 
 import joptsimple.OptionParser;
@@ -119,19 +116,19 @@ public class MainView implements View {
 
     private void checkExistUserRoom(String[] data) {
         System.out.println("Indiquer la salle: ");
-        data[0] = SCANNER.nextLine();
-        while (!presenter.existIdRoom(data[0])) {
+        data[0] = SCANNER.nextLine().toUpperCase();
+        while (!data[0].matches("^[A-Z]{2}\\d$") || !presenter.existIdRoom(data[0])) {
             System.out.println("Salle inconnu: ");
-            data[0] = SCANNER.nextLine();
-        };
+            data[0] = SCANNER.nextLine().toUpperCase();
+        }
 
         System.out.println("Indiquer la user: ");
-        data[1] = SCANNER.nextLine();
+        data[1] = SCANNER.nextLine().toUpperCase();
 
-        while (!presenter.existMatricule(data[1])) {
+        while (!data[1].matches("^[A-Z]\\d{6}$") || !presenter.existMatricule(data[1])) {
             System.out.println("user inconnu: ");
-            data[1] = SCANNER.nextLine();
-        };
+            data[1] = SCANNER.nextLine().toUpperCase();
+        }
     }
 
     private String addDate(String message) {

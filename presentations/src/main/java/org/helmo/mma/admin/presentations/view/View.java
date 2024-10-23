@@ -25,7 +25,17 @@ public interface View {
      */
     void menu();
 
+    /**
+     * Inisialiser le presenter dans la view
+     *
+     * @param presenter le presenter
+     */
     void setPresenter(MainPresenter presenter);
 
+    /**
+     * menu de reservatrion
+     *
+     * @return les données de reservation
+     */
     String[] book();
 }

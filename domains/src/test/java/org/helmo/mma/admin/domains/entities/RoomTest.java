@@ -19,9 +19,6 @@ public class RoomTest {
     @Mock
     private IdRoom id;
 
-    private String name;
-    private int capacity;
-
     private Room room;
 
     @BeforeEach
@@ -120,10 +117,28 @@ public class RoomTest {
                 LocalDateTime.of(2024,10,20,20,0),
                 "Test",
                 "c'est un test");
+        room.add(event);
 
         boolean isAvailabele = room.isAvailable( LocalDateTime.of(2024,10,20,17,0));
 
         assertTrue(isAvailabele);
+    }
+
+    @Test
+    void givenCorrectId_whenCallGetId_thenReturnStringIdRoom() {
+        when(id.getId()).thenReturn("LC1");
+
+        String idRoom = room.getIdString();
+
+        verify(id, times(1)).getId();
+        assertEquals(idRoom, "LC1");
+    }
+
+    @Test
+    void givenSmallUserThenRoom_thenCallcanOccupy_thenReturnTrue() {
+        boolean result = room.canOccupy(7);
+
+        assertTrue(result);
     }
 
 }

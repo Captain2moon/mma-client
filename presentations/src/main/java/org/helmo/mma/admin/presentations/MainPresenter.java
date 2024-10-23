@@ -6,6 +6,7 @@ import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Reservation;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.exception.FormatException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.view.model.CalandarView;
@@ -23,30 +24,32 @@ public class MainPresenter {
     private static final Logger LOGGER = LogManager.getLogger();
 
     private final View mainView;
+    private final CalendarRepository calendarRepository;
+
+    private LocalDate date;
     private Rooms allRoom;
     private Users allUser;
-    private LocalDate date;
+
 
     /**
      * Crée le présenter en lisant les dépôt room et user. Et inisialise les utilisateur
      * et les room
      *
-     * @param mainView la view principale de l'affichage
+     * @param mainView       la view principale de l'affichage
      * @param roomRepository le dépot des room
      * @param userRepository dépot des users
      */
-    public MainPresenter(View mainView,
-                         RoomRepository roomRepository, UserRepository userRepository,
+    public MainPresenter(View mainView, RoomRepository roomRepository, UserRepository userRepository,
                          CalendarRepository calandarRepository) throws ReadFileException {
 
         this.mainView = Objects.requireNonNull(mainView);
         Objects.requireNonNull(roomRepository);
         Objects.requireNonNull(userRepository);
-        Objects.requireNonNull(calandarRepository);
+        this.calendarRepository = Objects.requireNonNull(calandarRepository);
 
         createUserRoom(userRepository, roomRepository);
         Set<Event> events = calandarRepository.readRepository();
-        allRoom.addToRoom(events);
+        allRoom.initEventToRoom(events);
 
         this.date = LocalDate.now();
         onEnter();
@@ -75,7 +78,7 @@ public class MainPresenter {
     public void gestionMenu(int choix) {
         switch (choix) {
             case 1 -> {
-                mainView.setPresenter(this);
+                this.date = date.plusDays(1);
                 calendarMenu();
             }
             case 2 -> encoderReservation();
@@ -83,6 +86,9 @@ public class MainPresenter {
         }
     }
 
+    /**
+     * Encode une reservation
+     */
     public void encoderReservation() {
         String[] dataReservation = mainView.book();
         Reservation reservation = new Reservation(dataReservation);
@@ -92,20 +98,44 @@ public class MainPresenter {
             if (requestReservation.canBook(reservation, allRoom)) {
                 Event event = new Event(reservation);
                 allRoom.addEventToRoom(event, reservation.idRoom());
+                List<String> dataUser = allUser.dataUser(event.matricule());
+                calendarRepository.addEvent(event, dataUser.getFirst(), dataUser.getLast());
+
+                mainView.show("""
+                        Réservation encodée
+                        Tableau a jour
+                        Calendar.ics a jour
+                        2
+                        
+                        """);
             }
         } catch (IllegalArgumentException e) {
             mainView.show(e.getMessage());
+        } finally {
+            calendarMenu();
         }
 
     }
 
-    public boolean existMatricule (String matricule){
+    /**
+     * Vérifie si le matricule exist
+     *
+     * @param matricule le matricule de l'utilisateu
+     * @returnr true si le matricule existe
+     */
+    public boolean existMatricule(String matricule) {
         return allUser.isKey(matricule);
     }
 
-    public boolean existIdRoom (String idRoom){
+    /**
+     * Vérifie si l'id exist
+     *
+     * @returnr true si le matricule existe
+     */
+    public boolean existIdRoom(String idRoom) {
         return allRoom.isKey(idRoom);
     }
+
     /**
      * Crée le calendrier et affiche le menu
      */
@@ -116,7 +146,7 @@ public class MainPresenter {
     }
 
 
-    private void createUserRoom( UserRepository userRepository, RoomRepository roomRepository) throws ReadFileException {
+    private void createUserRoom(UserRepository userRepository, RoomRepository roomRepository) throws ReadFileException {
         Set<Room> roomSet = roomRepository.readFile();
         Set<User> userSet = userRepository.readFile();
 

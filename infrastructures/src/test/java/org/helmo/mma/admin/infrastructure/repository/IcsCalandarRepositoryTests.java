@@ -46,9 +46,9 @@ public class IcsCalandarRepositoryTests {
                 VERSION:2.0
                 PRODID:-//Example Corp//Calendar App//EN
                 BEGIN:VEVENT
+                DTSTAMP:20240912T122300Z
                 UID:lc1-20240912T122300Z-P070039
                 ORGANIZED;CN=Jason Engels:MAILTO:j.engels@helmo.be
-                DTSTAMP:20240912T122300Z
                 DTSTART:20240915T090000Z
                 DTEND:20240915T100000Z
                 SUMMARY: Réunion kickoff pour l'AI

@@ -78,6 +78,12 @@ public class Room {
         return true;
     }
 
+    /**
+     * Vérifie si la salle est assez grand pour être occuper par le nombre de personne
+     *
+     * @param capacity la capacité que on veux occuper
+     * @return true si la salle est assez grand
+     */
     public boolean canOccupy (int capacity) {
         return capacity <= this.capacity;
     }

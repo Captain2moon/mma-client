@@ -31,15 +31,6 @@ public class AllUser implements Users {
                 ));
     }
 
-    /**
-     * Retourne le nombre d'utilisateur dans le systéme
-     *
-     * @return le nombre d'utilisateur
-     */
-    public int getUserCount() {
-        return users.size();
-    }
-
     @Override
     public boolean isKey (String matricule) {
         return users.containsKey(new Matricule(matricule));
@@ -53,5 +44,17 @@ public class AllUser implements Users {
     @Override
     public User getUser(Matricule matricule) {
         return users.get(matricule);
+    }
+
+    @Override
+    public  List<String> dataUser(Matricule matricule) {
+        List<String> dataUser = new ArrayList<>();
+
+        User user = users.get(matricule);
+
+        dataUser.add(user.getFullName());
+        dataUser.add(user.getEmail());
+
+        return dataUser;
     }
 }

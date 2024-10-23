@@ -8,6 +8,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class UserTest {
@@ -21,7 +22,6 @@ public class UserTest {
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-
         when(matricule.getUserMatricule()).thenReturn("M123456");
         when(email.getUserEmail()).thenReturn("u.user@helmo.be");
 
@@ -66,7 +66,7 @@ public class UserTest {
 
     @Test
     void givenRightParameter_whenCallEqualsForDifferentObject_thenReturnFalse() {
-        String userStr = "Matricule: M123456, Email: u.user@helmo.be, Nom: User User)";
+        String userStr = "User(Matricule: M123456, Email: u.user@helmo.be, Nom: User)";
 
         boolean result = userStr.equals(user);
 
@@ -97,5 +97,22 @@ public class UserTest {
         int hashCode = user.hashCode();
 
         assertEquals(hashCodeExpected, hashCode);
+    }
+
+    @Test
+    void givenRightEmail_whenCallGetEmail_thenReturnStringEmail() {
+        String emailStr = user.getEmail();
+
+        verify(email).getUserEmail();
+        assertEquals(emailStr, "u.user@helmo.be");
+    }
+
+    @Test
+    void whenCallGetFullname_thenReturnUserFullname() {
+        String fullname = "User User";
+
+        String result = user.getFullName();
+
+        assertEquals(fullname, result);
     }
 }
