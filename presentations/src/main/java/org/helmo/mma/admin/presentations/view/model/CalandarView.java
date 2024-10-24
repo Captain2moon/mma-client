@@ -1,5 +1,7 @@
 package org.helmo.mma.admin.presentations.view.model;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 
 import java.time.LocalDate;
@@ -17,11 +19,13 @@ import java.util.List;
  * @version 1.0
  */
 public class CalandarView {
+    private static final Logger LOGGER = LogManager.getLogger();
+
     private String[][] calandar;
 
-    public void createCalendar(String[][] calendar, List<LocalTime> slots, boolean[][] occupySlots, List<String> idRoom ) {
+    public void createCalendar(String[][] calendar, List<LocalTime> slots, boolean[][] slotOccupied, List<String> idRoom ) {
         this.calandar = calendar;
-        createCorpCalandar(slots, occupySlots, idRoom);
+        createCorpCalandar(slotOccupied, idRoom);
         createEnteteCalandar(slots);
     }
 
@@ -29,16 +33,18 @@ public class CalandarView {
         return Arrays.copyOf(calandar, calandar.length);
     }
 
-    private void createCorpCalandar(List<LocalTime> slots, boolean[][] occupySlots, List<String> idRoom) {
-        int salle = 1;
-        ;
-        for (boolean occupy : occupySlots[salle]) {
-            calandar[salle][0] = "|  " + idRoom.get(salle - 1) + "  ";
-            for (int slot = 1 ; slot < calandar[salle].length; slot++) {
-                calandar[salle][slot] = String.format("| %s ", occupy ? "   " : " X ");
+    private void createCorpCalandar(boolean[][] slotOccupied, List<String> idRoom) {
+        LOGGER.debug(idRoom.toString());
+
+        for (int salle = 1; salle <= idRoom.size(); salle++) {
+            for (boolean occupy : slotOccupied[salle]) {
+                calandar[salle][0] = "|  " + idRoom.get(salle - 1) + "  ";
+                for (int slot = 1 ; slot < calandar[salle].length; slot++) {
+                    calandar[salle][slot] = String.format("| %s ", occupy ? "   " : " X ");
+                }
             }
-            ++salle;
         }
+
     }
 
     private void createEnteteCalandar(List<LocalTime> slots) {

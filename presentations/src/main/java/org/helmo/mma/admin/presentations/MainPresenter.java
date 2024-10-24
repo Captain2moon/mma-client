@@ -78,7 +78,7 @@ public class MainPresenter {
         switch (choix) {
             case 1 -> {
                 this.date = LocalDate.parse(mainView.choixDate());
-                calendarMenu();
+                createCalandar();
             }
             case 2 -> {
                 encoderReservation();
@@ -115,7 +115,7 @@ public class MainPresenter {
         } catch (IllegalArgumentException | IllegalTimeException e) {
             mainView.show(e.getMessage());
         } finally {
-            calendarMenu();
+            createCalandar();
         }
 
     }
@@ -142,7 +142,6 @@ public class MainPresenter {
     /**
      * Crée le calendrier à partir d'une date
      *
-     * @param date la date du calendrier à afficher
      */
     public void createCalandar() {
         CalandarView calandarView = new CalandarView();
@@ -151,27 +150,28 @@ public class MainPresenter {
 
         List<LocalTime> slots = workingDaySlots.getSlots();
         String[][] calendar = new String[1 + allRoom.getRoomsCount()][1 + slots.size()];
-        boolean[][] slotsOccupiedByRoom = new boolean[allRoom.getRoomsCount()][1 + slots.size()];
+        boolean[][] slotOccupied = new boolean[allRoom.getRoomsCount()][slots.size()];
         List<String> keys = new ArrayList<>();
 
         mainView.show("Disponibilite du " + date);
 
-        int lig = 0;
-        int col = 0;
+        int salle = 0;
         for (Iterator<IdRoom> it = allRoom.getKeys(); it.hasNext(); ) {
             IdRoom key = it.next();
-            keys.add(key.toString());
+            keys.add(key.getId());
+
+            int slot = 0;
             for (LocalTime time : slots) {
-                slotsOccupiedByRoom[lig][col] = allRoom.isAvailable(LocalDateTime.of(date, time), key);
-                ++col;
+                slotOccupied[salle][slot] = allRoom.isAvailable(LocalDateTime.of(date, time), key);
+                ++slot;
             }
-            ++lig;
+            ++salle;
         }
 
-        calandarView.createCalendar(calendar, slots, slotsOccupiedByRoom, keys);
+        calandarView.createCalendar(calendar, slots, slotOccupied, keys);
         mainView.showCalandare(calandarView);
+        mainView.menu();
     }
-
 
     private void createUserRoom(UserRepository userRepository, RoomRepository roomRepository) throws ReadFileException {
         Set<Room> roomSet = roomRepository.readFile();
