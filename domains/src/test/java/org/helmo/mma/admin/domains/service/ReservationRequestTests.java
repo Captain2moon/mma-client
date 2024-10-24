@@ -26,8 +26,8 @@ public class ReservationRequestTests {
         this.data = new String[]{
                 "LC2",
                 "Q230182",
-                LocalDateTime.now().plusHours(1).toString(),
-                LocalDateTime.now().plusHours(2).toString(),
+                LocalDateTime.now().plusHours(14).toString(),
+                LocalDateTime.now().plusHours(15).toString(),
                 "C'est un test",
                 "4"
         };

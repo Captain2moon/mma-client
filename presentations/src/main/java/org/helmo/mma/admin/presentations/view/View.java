@@ -1,7 +1,7 @@
 package org.helmo.mma.admin.presentations.view;
 
 import org.helmo.mma.admin.presentations.MainPresenter;
-import org.helmo.mma.admin.presentations.view.model.CalandarView;
+import org.helmo.mma.admin.presentations.view.model.CalendarViewModel;
 
 /**
  * Interface qui permet d'afficher des éléments
@@ -19,7 +19,7 @@ public interface View {
      *
      * @param calandare le calendrier à afficher
      */
-    void showCalandare(CalandarView calandare);
+    void showCalandare(CalendarViewModel calandare);
 
     /**
      * le menu  à afficher

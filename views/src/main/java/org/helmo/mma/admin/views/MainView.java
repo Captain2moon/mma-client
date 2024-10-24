@@ -7,7 +7,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.presentations.view.View;
-import org.helmo.mma.admin.presentations.view.model.CalandarView;
+import org.helmo.mma.admin.presentations.view.model.CalendarViewModel;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -47,6 +47,23 @@ public class MainView implements View {
         return path;
     }
 
+    public String[] encoderReservationRecherche() {
+        String[] data = new String[3];
+
+        data[0] = choixDate();
+        do {
+            System.out.println("Quels est l'id de la salle: ");
+            data[1] = SCANNER.nextLine();
+        } while (!data[1].matches("^[A-Z]{2}\\d$") || !presenter.existIdRoom(data[1]));
+
+        do {
+            System.out.println("Quels est l'heure de la reservation (exemple: 8:00 ou 8:30): ");
+            data[2] = SCANNER.nextLine();
+        } while (data[2].matches("^(?:[01]\\d|2[0-3]):(?:00|30)$"));
+
+        return data;
+    }
+
     @Override
     public void setPresenter(MainPresenter presenter) {
         this.presenter = presenter;
@@ -59,9 +76,10 @@ public class MainView implements View {
                 
                 MMA Admin
                 
-                1. consulter les disponibilites pour la date du lendemain
+                1. Afficher la réservation d'une date donnée
                 2. Ajouter un evenement
-                3. Quitter
+                3. Rechercher une reservation
+                4. Quitter
                 
                 Quels option voulez-vous activez: 
                 """);
@@ -73,24 +91,14 @@ public class MainView implements View {
         presenter.gestionMenu(choix);
     }
 
-    private int isRightChoix() {
-        int choix = SCANNER.nextInt();
-
-        while (!presenter.isChoiseRigh(choix)) {
-            System.out.println("Veuillez-reintroduire votre choix: ");
-            choix = SCANNER.nextInt();
-        }
-        return choix;
-    }
-
     @Override
     public void show(String message) {
         System.err.println(message);
     }
 
     @Override
-    public void showCalandare(CalandarView calandare) {
-        String[][] tabCalendar = calandare.getCalandar();
+    public void showCalandare(CalendarViewModel calandare) {
+        String[][] tabCalendar = calandare.getCalendar();
 
         for (String[] row : tabCalendar) {
             for (String calandareStr : row) {
@@ -153,5 +161,16 @@ public class MainView implements View {
         } while (!date.matches("^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):([0-5]\\d)$"));
 
         return date;
+    }
+
+
+    private int isRightChoix() {
+        int choix = SCANNER.nextInt();
+
+        while (!presenter.isChoiseRigh(choix)) {
+            System.out.println("Veuillez-reintroduire votre choix: ");
+            choix = SCANNER.nextInt();
+        }
+        return choix;
     }
 }

@@ -16,8 +16,10 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.Set;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
@@ -45,6 +47,7 @@ public class MainPresenterTest {
         when(mockUserRepository.readFile()).thenReturn(Set.of(
                 new User(new Matricule("A123456"), new Email("j.engels@helmo.be"), "Jason Engels")
         ));
+        when(mockCalendarRepository.readRepository()).thenReturn(Collections.emptySet());
 
         this.presenter = new MainPresenter(
                 mockView, mockRoomRepository, mockUserRepository, mockCalendarRepository);
@@ -90,8 +93,8 @@ public class MainPresenterTest {
     }
 
     @Test
-    void givenChoixEgal3_whenCallGestionMenu_thenExit() throws Exception {
-        int choix = 3;
+    void givenChoixEgal4_whenCallGestionMenu_thenExit() throws Exception {
+        int choix = 4;
 
         presenter.gestionMenu(choix);
 
@@ -114,5 +117,25 @@ public class MainPresenterTest {
         boolean result = presenter.existIdRoom(matricule);
 
         assertTrue(result);
+    }
+
+    // Test incorrect
+
+    @Test
+    void givenChoix5_whenCallIsChoiceRight_thenReturnFalse() throws Exception {
+        int choix = 5;
+
+        boolean result = presenter.isChoiseRigh(choix);
+
+        assertFalse(result);
+    }
+
+    @Test
+    void givenChoix0_whenCallIsChoiceRight_thenReturnFalse() throws Exception {
+        int choix = 0;
+
+        boolean result = presenter.isChoiseRigh(choix);
+
+        assertFalse(result);
     }
 }

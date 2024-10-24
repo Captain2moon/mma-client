@@ -2,15 +2,15 @@ package org.helmo.mma.admin.domains.service;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Reservation;
-import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.exception.IllegalTimeException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
+import org.helmo.mma.admin.domains.repository.CalendarRepository;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -36,19 +36,23 @@ public class ReservationRequest implements Request{
 
         LocalTime start = LocalTime.parse(getTime(data[2]));
         LocalTime end = LocalTime.parse(getTime(data[3]));
-        checkDate(start, end, data[2]);
+
+        checkDate(data[2]);
+        checkTime(start, end);
 
         this.startTime = start;
         this.endTime = end;
     }
 
-    private void checkDate(LocalTime start, LocalTime end, String date) {
+    private void checkDate(String date) {
         LocalDateTime localDate = LocalDateTime.parse(date);
 
         if (localDate.isBefore(LocalDateTime.now())) {
             throw new IllegalTimeException("Tu ne peux pas reserver dans le passe");
         }
+    }
 
+    private static void checkTime(LocalTime start, LocalTime end) {
         if (start.equals(end)) {
             throw new IllegalTimeException("Tu dois au moins reserver pour 30 minutes");
         }
@@ -77,6 +81,28 @@ public class ReservationRequest implements Request{
        }
 
        return true;
+    }
+
+    @Override
+    public String encodeReservation(String[] dataReservation, Rooms allRoom, Users allUser, CalendarRepository calendarRepository) {
+        Reservation reservation = new Reservation(dataReservation);
+        if (canBook(reservation, allRoom)) {
+            Event event = new Event(reservation);
+            allRoom.addEventToRoom(event, idRoom);
+            List<String> dataUser = allUser.dataUser(event.matricule());
+            calendarRepository.addEvent(event, dataUser.getFirst(), dataUser.getLast());
+
+            return  """
+                    
+                    Réservation encodée
+                    Tableau a jour
+                    Calendar.ics a jour
+                    2
+                    
+                    """;
+        } else {
+            throw new IllegalArgumentException("Erreur dans l'encodage de l'event");
+        }
     }
 
     private String getDate(String data) {

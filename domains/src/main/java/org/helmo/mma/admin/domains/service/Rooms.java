@@ -6,7 +6,9 @@ import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
@@ -72,5 +74,7 @@ public interface Rooms {
     boolean isKey (String idRoom);
 
     boolean canOccupy(int capacity, IdRoom room);
+
+    String[][] initSlotsCalendar(List<LocalTime> slots,List<String> keys, LocalDate date);
 
 }

@@ -6,7 +6,9 @@ import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -79,5 +81,25 @@ public class AllRoom implements Rooms {
     @Override
     public boolean canOccupy(int capacity, IdRoom room) {
         return getRoom(room).canOccupy(capacity);
+    }
+
+    @Override
+    public String[][] initSlotsCalendar(List<LocalTime> slots,List<String> keys, LocalDate date) {
+        String[][] slotOccupied = new String[getRoomsCount()][slots.size()];
+
+        int salle = 0;
+        for (Iterator<IdRoom> it = getKeys(); it.hasNext(); ) {
+            IdRoom key = it.next();
+            keys.add(key.getId());
+
+            int slot = 0;
+            for (LocalTime time : slots) {
+                slotOccupied[salle][slot] = String.format("| %s ", isAvailable(LocalDateTime.of(date, time), key) ? "   " : " X ");
+                ++slot;
+            }
+            ++salle;
+        }
+
+        return slotOccupied;
     }
 }

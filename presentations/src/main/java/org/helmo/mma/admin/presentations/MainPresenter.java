@@ -1,22 +1,16 @@
 package org.helmo.mma.admin.presentations;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
-import org.helmo.mma.admin.domains.entities.Reservation;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.IllegalTimeException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
-import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.domains.repository.*;
-import org.helmo.mma.admin.presentations.view.model.CalandarView;
+import org.helmo.mma.admin.presentations.view.model.CalendarViewModel;
 
-import java.lang.reflect.Array;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
 
@@ -25,8 +19,6 @@ import java.util.*;
  * ou faire une demande de réservation
  */
 public class MainPresenter {
-    private static final Logger LOGGER = LogManager.getLogger();
-
     private final View mainView;
     private final CalendarRepository calendarRepository;
 
@@ -66,7 +58,7 @@ public class MainPresenter {
      * @return true si le choix est égal à une valeur autorisé
      */
     public boolean isChoiseRigh(int choix) {
-        return choix >= 1 && choix <= 3;
+        return choix >= 1 && choix <= 4;
     }
 
     /**
@@ -83,41 +75,12 @@ public class MainPresenter {
             case 2 -> {
                 encoderReservation();
             }
-            case 3 -> exit();
+            case 3 -> {
+                searchReservation();
+            }
+            case 4 -> exit();
             default -> throw new IllegalStateException("Unexpected value: " + choix);
         }
-    }
-
-    /**
-     * Encode une reservation
-     */
-    public void encoderReservation() {
-        try {
-            String[] dataReservation = mainView.book();
-            Reservation reservation = new Reservation(dataReservation);
-            Request requestReservation = new ReservationRequest(dataReservation);
-            if (requestReservation.canBook(reservation, allRoom)) {
-                Event event = new Event(reservation);
-                allRoom.addEventToRoom(event, reservation.idRoom());
-                List<String> dataUser = allUser.dataUser(event.matricule());
-                calendarRepository.addEvent(event, dataUser.getFirst(), dataUser.getLast());
-
-                mainView.show(
-                        """
-                        
-                        Réservation encodée
-                        Tableau a jour
-                        Calendar.ics a jour
-                        2
-                        
-                        """);
-            }
-        } catch (IllegalArgumentException | IllegalTimeException e) {
-            mainView.show(e.getMessage());
-        } finally {
-            createCalandar();
-        }
-
     }
 
     /**
@@ -139,36 +102,24 @@ public class MainPresenter {
         return allRoom.isKey(idRoom);
     }
 
-    /**
-     * Crée le calendrier à partir d'une date
-     *
-     */
-    public void createCalandar() {
-        CalandarView calandarView = new CalandarView();
+    private void searchReservation() {
+
+    }
+
+
+    private void createCalandar() {
+        CalendarViewModel calandarView = new CalendarViewModel();
+        List<String> keys = new ArrayList<>();
         DaySlots workingDaySlots = new WorkingDaySlots();
         workingDaySlots.createSlots(LocalTime.of(8,0), LocalTime.of(16,0));
 
         List<LocalTime> slots = workingDaySlots.getSlots();
-        String[][] calendar = new String[1 + allRoom.getRoomsCount()][1 + slots.size()];
-        boolean[][] slotOccupied = new boolean[allRoom.getRoomsCount()][slots.size()];
-        List<String> keys = new ArrayList<>();
 
         mainView.show("Disponibilite du " + date);
 
-        int salle = 0;
-        for (Iterator<IdRoom> it = allRoom.getKeys(); it.hasNext(); ) {
-            IdRoom key = it.next();
-            keys.add(key.getId());
+        String[][] slotOccupied = allRoom.initSlotsCalendar(slots, keys, date);
 
-            int slot = 0;
-            for (LocalTime time : slots) {
-                slotOccupied[salle][slot] = allRoom.isAvailable(LocalDateTime.of(date, time), key);
-                ++slot;
-            }
-            ++salle;
-        }
-
-        calandarView.createCalendar(calendar, slots, slotOccupied, keys);
+        calandarView.createCalendar(slots, slotOccupied, keys);
         mainView.showCalandare(calandarView);
         mainView.menu();
     }
@@ -188,6 +139,22 @@ public class MainPresenter {
     private void onEnter() {
         mainView.setPresenter(this);
         createCalandar();
+    }
+
+
+    private void encoderReservation() {
+        try {
+            String[] dataReservation = mainView.book();
+            Request requestReservation = new ReservationRequest(dataReservation);
+            String message = requestReservation.encodeReservation(dataReservation, allRoom, allUser, calendarRepository);
+
+            mainView.show(message);
+        } catch (IllegalArgumentException | IllegalTimeException e) {
+            mainView.show(e.getMessage());
+        } finally {
+            createCalandar();
+        }
+
     }
 
 
