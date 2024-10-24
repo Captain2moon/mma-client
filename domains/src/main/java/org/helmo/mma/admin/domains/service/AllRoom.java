@@ -1,5 +1,7 @@
 package org.helmo.mma.admin.domains.service;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
@@ -16,6 +18,8 @@ import java.util.stream.Collectors;
  * @version 1.0
  */
 public class AllRoom implements Rooms {
+    private static final Logger LOGGER = LogManager.getLogger();
+
     private final Map<IdRoom, Room> rooms;
 
     /**
@@ -36,6 +40,7 @@ public class AllRoom implements Rooms {
     @Override
     public void addEventToRoom(Event event, IdRoom key) {
         Objects.requireNonNull(event);
+
         getRoom(key).add(event);
     }
 
@@ -69,5 +74,10 @@ public class AllRoom implements Rooms {
     @Override
     public Room getRoom(IdRoom id) {
         return rooms.get(id);
+    }
+
+    @Override
+    public boolean canOccupy(int capacity, IdRoom room) {
+        return getRoom(room).canOccupy(capacity);
     }
 }

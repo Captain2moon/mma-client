@@ -1,5 +1,7 @@
 package org.helmo.mma.admin.domains.service;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Reservation;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.exception.IllegalTimeException;
@@ -8,12 +10,15 @@ import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.Iterator;
 import java.util.List;
 
 /**
  * Classe qui gére les requêts de reservation. En verifiant si tout les donnée sont valable
  */
 public class ReservationRequest implements Request{
+    private static final Logger LOGGER = LogManager.getLogger();
+
     private final IdRoom idRoom;
     private final LocalDate date;
     private final LocalTime startTime;
@@ -31,30 +36,43 @@ public class ReservationRequest implements Request{
 
         LocalTime start = LocalTime.parse(getTime(data[2]));
         LocalTime end = LocalTime.parse(getTime(data[3]));
-
-        if (start.isBefore(LocalTime.of(8,0)) || end.isAfter(LocalTime.of(18,0))) {
-            throw new IllegalTimeException("L'heure de début et/ou de fin sont hors de la période d'école");
-        }
+        checkDate(start, end, data[2]);
 
         this.startTime = start;
         this.endTime = end;
     }
 
+    private void checkDate(LocalTime start, LocalTime end, String date) {
+        LocalDateTime localDate = LocalDateTime.parse(date);
+
+        if (localDate.isBefore(LocalDateTime.now())) {
+            throw new IllegalTimeException("Tu ne peux pas reserver dans le passe");
+        }
+
+        if (start.equals(end)) {
+            throw new IllegalTimeException("Tu dois au moins reserver pour 30 minutes");
+        }
+
+
+        if (start.isBefore(LocalTime.of(8,0)) || end.isAfter(LocalTime.of(18,0))) {
+            throw new IllegalTimeException("L'heure de début et/ou de fin sont hors de la période d'école");
+        }
+    }
+
 
     @Override
     public boolean canBook(Reservation reservation, Rooms rooms) {
-       Room room = rooms.getRoom(idRoom);
        WorkingDaySlots slots = new WorkingDaySlots();
        slots.createSlots(startTime, endTime);
        List<LocalTime> slotsList = slots.getSlots();
 
-       if (!room.canOccupy(reservation.count())) {
+       if (!rooms.canOccupy(reservation.count(), reservation.idRoom())) {
            throw new IllegalArgumentException("Capacite insuffisante");
        }
 
        for (LocalTime time : slotsList) {
-           if (!room.isAvailable(LocalDateTime.of(date, time))) {
-               return false;
+           if (!rooms.isAvailable(LocalDateTime.of(date, time), reservation.idRoom())) {
+               throw new IllegalTimeException("L'heure est deja occuper");
            }
        }
 

@@ -7,6 +7,7 @@ import org.helmo.mma.admin.domains.entities.Reservation;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.FormatException;
+import org.helmo.mma.admin.domains.exception.IllegalTimeException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.view.model.CalandarView;
@@ -55,11 +56,6 @@ public class MainPresenter {
         onEnter();
     }
 
-    private void onEnter() {
-        mainView.setPresenter(this);
-        calendarMenu();
-    }
-
     /**
      * Vérifie que le choix de l'utilisateur est correct
      *
@@ -78,11 +74,14 @@ public class MainPresenter {
     public void gestionMenu(int choix) {
         switch (choix) {
             case 1 -> {
-                this.date = date.plusDays(1);
+                this.date = LocalDate.parse(mainView.choixDate());
                 calendarMenu();
             }
-            case 2 -> encoderReservation();
-            default -> exit();
+            case 2 -> {
+                encoderReservation();
+            }
+            case 3 -> exit();
+            default -> throw new IllegalStateException("Unexpected value: " + choix);
         }
     }
 
@@ -90,18 +89,19 @@ public class MainPresenter {
      * Encode une reservation
      */
     public void encoderReservation() {
-        String[] dataReservation = mainView.book();
-        Reservation reservation = new Reservation(dataReservation);
-        Request requestReservation = new ReservationRequest(dataReservation);
-
         try {
+            String[] dataReservation = mainView.book();
+            Reservation reservation = new Reservation(dataReservation);
+            Request requestReservation = new ReservationRequest(dataReservation);
             if (requestReservation.canBook(reservation, allRoom)) {
                 Event event = new Event(reservation);
                 allRoom.addEventToRoom(event, reservation.idRoom());
                 List<String> dataUser = allUser.dataUser(event.matricule());
                 calendarRepository.addEvent(event, dataUser.getFirst(), dataUser.getLast());
 
-                mainView.show("""
+                mainView.show(
+                        """
+                        
                         Réservation encodée
                         Tableau a jour
                         Calendar.ics a jour
@@ -109,7 +109,7 @@ public class MainPresenter {
                         
                         """);
             }
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | IllegalTimeException e) {
             mainView.show(e.getMessage());
         } finally {
             calendarMenu();
@@ -121,7 +121,7 @@ public class MainPresenter {
      * Vérifie si le matricule exist
      *
      * @param matricule le matricule de l'utilisateu
-     * @returnr true si le matricule existe
+     * @return true si le matricule existe
      */
     public boolean existMatricule(String matricule) {
         return allUser.isKey(matricule);
@@ -130,7 +130,7 @@ public class MainPresenter {
     /**
      * Vérifie si l'id exist
      *
-     * @returnr true si le matricule existe
+     * @return true si le matricule existe
      */
     public boolean existIdRoom(String idRoom) {
         return allRoom.isKey(idRoom);
@@ -157,4 +157,11 @@ public class MainPresenter {
     private void exit() {
         mainView.show("En revoir");
     }
+
+    private void onEnter() {
+        mainView.setPresenter(this);
+        calendarMenu();
+    }
+
+
 }

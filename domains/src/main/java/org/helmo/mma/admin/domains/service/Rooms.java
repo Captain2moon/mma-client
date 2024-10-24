@@ -71,4 +71,6 @@ public interface Rooms {
      */
     boolean isKey (String idRoom);
 
+    boolean canOccupy(int capacity, IdRoom room);
+
 }

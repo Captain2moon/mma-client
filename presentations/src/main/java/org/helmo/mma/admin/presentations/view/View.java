@@ -38,4 +38,6 @@ public interface View {
      * @return les données de reservation
      */
     String[] book();
+
+    String choixDate();
 }

@@ -114,6 +114,17 @@ public class MainView implements View {
         return data;
     }
 
+    @Override
+    public String choixDate() {
+        String date;
+        do {
+            System.out.println("Indiquer la date (yyyy-mm-dd): ");
+            date = SCANNER.nextLine();
+        } while (!date.matches("^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"));
+
+        return date;
+    }
+
     private void checkExistUserRoom(String[] data) {
         System.out.println("Indiquer la salle: ");
         data[0] = SCANNER.nextLine().toUpperCase();
@@ -136,7 +147,7 @@ public class MainView implements View {
         do {
             System.out.println(message);
             date = SCANNER.nextLine();
-        } while (!date.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$"));
+        } while (!date.matches("^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):([0-5]\\d)$"));
 
         return date;
     }
