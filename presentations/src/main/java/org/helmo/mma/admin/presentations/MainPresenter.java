@@ -6,15 +6,18 @@ import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Reservation;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
-import org.helmo.mma.admin.domains.exception.FormatException;
 import org.helmo.mma.admin.domains.exception.IllegalTimeException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.service.*;
-import org.helmo.mma.admin.presentations.view.model.CalandarView;
 import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.domains.repository.*;
+import org.helmo.mma.admin.presentations.view.model.CalandarView;
 
+import java.lang.reflect.Array;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.*;
 
 /**
@@ -137,12 +140,36 @@ public class MainPresenter {
     }
 
     /**
-     * Crée le calendrier et affiche le menu
+     * Crée le calendrier à partir d'une date
+     *
+     * @param date la date du calendrier à afficher
      */
-    private void calendarMenu() {
-        CalandarView calandarView = new CalandarView(mainView, allRoom);
-        calandarView.createCalandar(this.date);
-        mainView.menu();
+    public void createCalandar() {
+        CalandarView calandarView = new CalandarView();
+        DaySlots workingDaySlots = new WorkingDaySlots();
+        workingDaySlots.createSlots(LocalTime.of(8,0), LocalTime.of(16,0));
+
+        List<LocalTime> slots = workingDaySlots.getSlots();
+        String[][] calendar = new String[1 + allRoom.getRoomsCount()][1 + slots.size()];
+        boolean[][] slotsOccupiedByRoom = new boolean[allRoom.getRoomsCount()][1 + slots.size()];
+        List<String> keys = new ArrayList<>();
+
+        mainView.show("Disponibilite du " + date);
+
+        int lig = 0;
+        int col = 0;
+        for (Iterator<IdRoom> it = allRoom.getKeys(); it.hasNext(); ) {
+            IdRoom key = it.next();
+            keys.add(key.toString());
+            for (LocalTime time : slots) {
+                slotsOccupiedByRoom[lig][col] = allRoom.isAvailable(LocalDateTime.of(date, time), key);
+                ++col;
+            }
+            ++lig;
+        }
+
+        calandarView.createCalendar(calendar, slots, slotsOccupiedByRoom, keys);
+        mainView.showCalandare(calandarView);
     }
 
 
@@ -160,7 +187,7 @@ public class MainPresenter {
 
     private void onEnter() {
         mainView.setPresenter(this);
-        calendarMenu();
+        createCalandar();
     }
 
 

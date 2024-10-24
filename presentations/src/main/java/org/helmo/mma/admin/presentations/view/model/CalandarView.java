@@ -1,15 +1,12 @@
 package org.helmo.mma.admin.presentations.view.model;
 
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
-import org.helmo.mma.admin.domains.service.DaySlots;
-import org.helmo.mma.admin.domains.service.Rooms;
-import org.helmo.mma.admin.domains.service.WorkingDaySlots;
-import org.helmo.mma.admin.presentations.view.View;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
@@ -20,58 +17,31 @@ import java.util.List;
  * @version 1.0
  */
 public class CalandarView {
-    private final View mainView;
-    private final Rooms allRoom;
+    private String[][] calandar;
 
-    /**
-     * Inisialise le calandarView
-     *
-     * @param mainView la view qui affichera le calendrier
-     * @param allRoom l'ensemble des salles
-     */
-    public CalandarView(View mainView, Rooms allRoom) {
-        this.mainView = mainView;
-        this.allRoom = allRoom;
+    public void createCalendar(String[][] calendar, List<LocalTime> slots, boolean[][] occupySlots, List<String> idRoom ) {
+        this.calandar = calendar;
+        createCorpCalandar(slots, occupySlots, idRoom);
+        createEnteteCalandar(slots);
     }
 
-    /**
-     * Crée le calendrier à partir d'une date
-     *
-     * @param date la date du calendrier à afficher
-     */
-    public void createCalandar(LocalDate date) {
-        DaySlots workingDaySlots = new WorkingDaySlots();
-        workingDaySlots.createSlots(LocalTime.of(8,0), LocalTime.of(16,0));
-
-        List<LocalTime> slots = workingDaySlots.getSlots();
-        String[][] calandar = new String[1 + allRoom.getRoomsCount()][1 + slots.size()];
-
-        mainView.show("Disponibilite du " + date);
-
-        createEnteteCalandar(calandar, slots);
-        createCorpCalandar(calandar, slots, date);
-        mainView.showCalandare(calandar);
+    public String[][] getCalandar() {
+        return Arrays.copyOf(calandar, calandar.length);
     }
 
-
-
-    private void createCorpCalandar(String[][] calandar, List<LocalTime> slots, LocalDate date) {
+    private void createCorpCalandar(List<LocalTime> slots, boolean[][] occupySlots, List<String> idRoom) {
         int salle = 1;
         ;
-        for (Iterator<IdRoom> it = allRoom.getKeys(); it.hasNext(); ) {
-            IdRoom key = it.next();
-            calandar[salle][0] = "|  " + allRoom.getRoom(key).getIdString() + "  ";
-            int slot = 1;
-            for (LocalTime time : slots) {
-                calandar[salle][slot] = String.format("| %s ",
-                        allRoom.isAvailable(LocalDateTime.of(date, time), key) ? "   " : " X ");
-                ++slot;
+        for (boolean occupy : occupySlots[salle]) {
+            calandar[salle][0] = "|  " + idRoom.get(salle - 1) + "  ";
+            for (int slot = 1 ; slot < calandar[salle].length; slot++) {
+                calandar[salle][slot] = String.format("| %s ", occupy ? "   " : " X ");
             }
             ++salle;
         }
     }
 
-    private void createEnteteCalandar(String[][] calandar, List<LocalTime> slots) {
+    private void createEnteteCalandar(List<LocalTime> slots) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH");
         calandar[0][0] = "| salle ";
         int slot = 1;

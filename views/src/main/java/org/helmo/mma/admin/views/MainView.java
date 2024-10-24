@@ -7,6 +7,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.presentations.view.View;
+import org.helmo.mma.admin.presentations.view.model.CalandarView;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -88,8 +89,10 @@ public class MainView implements View {
     }
 
     @Override
-    public void showCalandare(String[][] calandare) {
-        for (String[] row : calandare) {
+    public void showCalandare(CalandarView calandare) {
+        String[][] tabCalendar = calandare.getCalandar();
+
+        for (String[] row : tabCalendar) {
             for (String calandareStr : row) {
                 System.out.print(calandareStr);
             }
