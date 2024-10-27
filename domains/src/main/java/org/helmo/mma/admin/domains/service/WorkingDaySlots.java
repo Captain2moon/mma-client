@@ -4,6 +4,8 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Classe qui crée de slots de 30 minutes entre deux date
@@ -26,13 +28,9 @@ public class WorkingDaySlots implements DaySlots {
         Objects.requireNonNull(start);
         Objects.requireNonNull(end);
 
-        LocalTime time = start;
-        slots.add(time);
-
-        while (time.isBefore(end)) {
-            time = time.plusMinutes(30);
-            slots.add(time);
-        }
+        slots.addAll(Stream
+                .iterate(start, time -> !time.isAfter(end), time -> time.plusMinutes(30))
+                .toList());
     }
 
     @Override

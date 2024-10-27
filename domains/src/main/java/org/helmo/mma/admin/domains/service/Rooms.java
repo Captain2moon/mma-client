@@ -73,8 +73,34 @@ public interface Rooms {
      */
     boolean isKey (String idRoom);
 
+    /**
+     * Vérifie que la salle est assez grand pour acceuiller le nombre de personne
+     *
+     * @param capacity le nombre de personne
+     * @param room l'id de la salle
+     * @return true si la salle est assez grande
+     */
     boolean canOccupy(int capacity, IdRoom room);
 
+    /**
+     * crée un tableau à deux dimension des salle occuper pour le slot time 1 ligne par salle et une colonne
+     * par slot de 30 minutes. chaque case sera composé soit de " " si libre, " X " si occuper
+     *
+     * @param slots les slots de 3 minutes
+     * @param keys la list de idRoom
+     * @param date la date du tableau
+     * @return un string de symbole " " ou " X "
+     */
     String[][] initSlotsCalendar(List<LocalTime> slots,List<String> keys, LocalDate date);
+
+    /**
+     * Récuper l'évent à partir du tableau de donnée composé du matricule, de la date et de l'heure
+     *
+     * @param data les donnée de recherche
+     * @param allUser tout les users
+     * @return un string correspondant à l'event (la salle, la date et heure de débus et de fin et
+     * le responsable
+     */
+    String getEvent(String[] data, Users allUser);
 
 }

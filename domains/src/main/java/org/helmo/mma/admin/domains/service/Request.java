@@ -8,13 +8,15 @@ import org.helmo.mma.admin.domains.repository.CalendarRepository;
  */
 public interface Request {
     /**
-     * Vérifie si on peux reserver. si la salle est assez grand et libre
+     * Encode une donnée à partir de donnée fournit par l'utilisateur. Et si on peux l'enregistre, il l'ajout au room
+     * correspondant et au dépot calendrier
      *
-     * @param reservation la réservation à vérifie
-     * @param rooms la piece de la réservation
-     * @return true si on peux reserver. Salle libre et assez grand
+     * @param dataReservation le donnée de réservation (idRoom, matricule, date de début et de fin, la déscribtion,
+     *                        le nombre de personne
+     * @param allRoom l'ensemble de piece
+     * @param allUser l'ensemble de utilisateur
+     * @param calendarRepository le dépos du calendrier
+     * @return un String étant les message afficher si l'encodage est correct
      */
-    boolean canBook(Reservation reservation, Rooms rooms);
-
     String encodeReservation(String[] dataReservation, Rooms allRoom, Users allUser, CalendarRepository calendarRepository);
 }

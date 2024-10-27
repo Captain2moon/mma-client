@@ -26,21 +26,12 @@ public class ReservationRequestTests {
         this.data = new String[]{
                 "LC2",
                 "Q230182",
-                LocalDateTime.now().plusHours(14).toString(),
-                LocalDateTime.now().plusHours(15).toString(),
+                LocalDateTime.of(2030,10,5,10,0).toString(),
+                LocalDateTime.of(2030,10,5,12,0).toString(),
                 "C'est un test",
                 "4"
         };
 
         this.request = new ReservationRequest(data);
-    }
-
-    @Test
-    void givenReservationNoOccupy_whenCallCanBook_thenReturnTrue() {
-        Reservation reservation = new Reservation(data);
-
-        boolean result = request.canBook(reservation, allRoom);
-
-        assertTrue(result);
     }
 }

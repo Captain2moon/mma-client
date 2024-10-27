@@ -5,6 +5,7 @@ import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.IllegalTimeException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.domains.repository.*;
@@ -77,6 +78,7 @@ public class MainPresenter {
             }
             case 3 -> {
                 searchReservation();
+                createCalandar();
             }
             case 4 -> exit();
             default -> throw new IllegalStateException("Unexpected value: " + choix);
@@ -103,7 +105,9 @@ public class MainPresenter {
     }
 
     private void searchReservation() {
+        String[] data = mainView.encoderReservationRecherche();
 
+        mainView.show(allRoom.getEvent(data, allUser));
     }
 
 
@@ -111,7 +115,7 @@ public class MainPresenter {
         CalendarViewModel calandarView = new CalendarViewModel();
         List<String> keys = new ArrayList<>();
         DaySlots workingDaySlots = new WorkingDaySlots();
-        workingDaySlots.createSlots(LocalTime.of(8,0), LocalTime.of(16,0));
+        workingDaySlots.createSlots(LocalTime.of(8,0), LocalTime.of(17,0));
 
         List<LocalTime> slots = workingDaySlots.getSlots();
 

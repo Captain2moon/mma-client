@@ -3,8 +3,13 @@ package org.helmo.mma.admin.domains.entities;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
+import org.helmo.mma.admin.domains.service.Users;
 
+import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 /**
@@ -52,6 +57,10 @@ public class Room {
         return idRoom.getId();
     }
 
+    public int getCapacity() {
+        return capacity;
+    }
+
     /**
      * Ajout un évenement à la salle
      *
@@ -88,10 +97,103 @@ public class Room {
         return capacity <= this.capacity;
     }
 
-    private boolean isBetween(LocalDateTime dateTime, Event event) {
-        return (dateTime.equals(event.start()) || dateTime.equals(event.end())
-        || (dateTime.isAfter(event.start()) && dateTime.isBefore(event.end()))
+    /**
+     * Vérifie si un évent est occuper par la salle en fonction de la date et de l'heure
+     *
+     * @param data les données de recherche contient l'idRoom, la date et l'heure
+     * @param allUser l'ensemble des users
+     * @return un string composée de la salle et de sa capacité, de la date et de l'heure de débus et de fin, de la
+     * déscription et du responsable avec son matricule et son email
+     */
+    public String getEvent (String[] data, Users allUser) {
+        IdRoom idRoomEvent = new IdRoom(data[1]);
+        LocalDate date = LocalDate.parse(data[0]);
+        LocalTime time = LocalTime.parse(data[2]);
+
+        LocalDateTime dateTime = LocalDateTime.of(date, time);
+
+        for (Event event : events) {
+            if (event.idRoom().equals(idRoomEvent) && event.isBetweenButNotEnd(dateTime)) {
+                return createMessageReservation(event, allUser);
+            }
+        }
+
+        return "aucun correspondance trouvee\n";
+    }
+
+    public List<LocalTime[]> getPeriode(int duration, LocalDate date) {
+        List<LocalTime[]> periodes = new ArrayList<>();
+        Duration minDuration  = Duration.ofHours(duration);
+
+        LocalTime startTime = LocalTime.of(8,0);
+        LocalTime  endTime = LocalTime.of(17,0);
+
+        LocalTime currentStartTime = startTime;
+
+        while (currentStartTime.isBefore(endTime) ||
+                currentStartTime.plus(minDuration).equals(endTime)) {
+            for (int additionalHours = 0; currentStartTime.plusHours(minDuration.toHours() + additionalHours).isBefore(endTime) ||
+                    currentStartTime.plusHours(minDuration.toHours() + additionalHours).equals(endTime);
+                 additionalHours++) {
+
+                Duration currentDuration = minDuration.plusHours(additionalHours);
+                if (isAvailableByDuration(currentStartTime, currentDuration, date)) {
+                    LocalTime currentEndTime = currentStartTime.plus(currentDuration);
+                    periodes.add(new LocalTime[]{currentStartTime, currentEndTime});
+                }
+            }
+
+            currentStartTime = currentStartTime.plusHours(1);
+        }
+
+        return periodes;
+    }
+
+    private boolean isAvailableByDuration(LocalTime startTime, Duration duration, LocalDate date) {
+        LocalTime currentEndTime = startTime.plus(duration);
+
+        for (Event event : events) {
+            if (isBetweenForTwoTime(startTime, date, event, currentEndTime)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static boolean isBetweenForTwoTime(LocalTime startTime, LocalDate date, Event event, LocalTime currentEndTime) {
+        return event.isBetween(LocalDateTime.of(date, startTime)) ||
+                event.isBetween(LocalDateTime.of(date, currentEndTime)) ||
+                (event.start().isBefore(LocalDateTime.of(date, currentEndTime)) &&
+                        event.end().isAfter(LocalDateTime.of(date, startTime))
+                );
+    }
+
+    private String createMessageReservation(Event event, Users allUser) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh 'h' mm");
+        User user = allUser.getUser(event.matricule());
+
+        return
+        """
+        Salle : %s (Cap. %d)
+        %s, de %s a %s
+        Description : %s
+        Responsable : %s (%s, %s)
+        """.formatted(
+                name,
+                capacity,
+                event.start().toLocalDate().toString(),
+                event.start().format(formatter),
+                event.end().format(formatter),
+                event.summary(),
+                user.getFullName(),
+                user.getMatricule().getUserMatricule(),
+                user.getEmail()
         );
+    }
+
+    private boolean isBetween(LocalDateTime dateTime, Event event) {
+        return event.isBetween(dateTime);
     }
 
     @Override

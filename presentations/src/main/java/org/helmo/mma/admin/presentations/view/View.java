@@ -41,4 +41,6 @@ public interface View {
     String[] book();
 
     String choixDate();
+
+    String[] encoderReservationRecherche();
 }

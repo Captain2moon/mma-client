@@ -58,9 +58,7 @@ public class AllRoom implements Rooms {
 
     @Override
     public void initEventToRoom(Set<Event> events) {
-        for (Event event : events) {
-            getRoom(event.idRoom()).add(event);
-        }
+        events.forEach(event -> getRoom(event.idRoom()).add(event));
     }
 
     @Override
@@ -101,5 +99,12 @@ public class AllRoom implements Rooms {
         }
 
         return slotOccupied;
+    }
+
+    @Override
+    public String getEvent(String[] data, Users allUser) {
+        Room room = getRoom(new IdRoom(data[1]));
+
+        return room.getEvent(data, allUser);
     }
 }

@@ -23,7 +23,7 @@ public record Event(IdRoom idRoom, Matricule matricule,
     /**
      * Crée un évent à partir d'un réservation
      *
-     * @param reservation
+     * @param reservation la réservation à encodé
      */
     public Event(Reservation reservation) {
         this(
@@ -36,4 +36,26 @@ public record Event(IdRoom idRoom, Matricule matricule,
         );
     }
 
+    /**
+     * Vérifie si la date et heure se trouve entre la date heure de début et de fin ou égale à un des deux
+     *
+     * @param dateTime la date heure à vérifier
+     * @return true si la date est compris entre start et end ou égal à une des deux
+     */
+    public boolean isBetween(LocalDateTime dateTime) {
+        return (dateTime.equals(start()) || dateTime.equals(end())
+                || (dateTime.isAfter(start()) && dateTime.isBefore(end()))
+        );
+    }
+
+    /**
+     * Vérifie si la date et heure se trouve entre la date heure de début et de fin ou égale à un l'heure de départ
+     * mais plus petit que l'heure de fin
+     *
+     * @param dateTime la date heure à vérifier
+     * @return true si la date est compris entre start et end ou égal à l'heure de départ
+     */
+    public boolean isBetweenButNotEnd(LocalDateTime dateTime) {
+        return (dateTime.equals(start()) || (dateTime.isAfter(start()) && dateTime.isBefore(end())));
+    }
 }

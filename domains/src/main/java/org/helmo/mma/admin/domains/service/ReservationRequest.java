@@ -44,44 +44,6 @@ public class ReservationRequest implements Request{
         this.endTime = end;
     }
 
-    private void checkDate(String date) {
-        LocalDateTime localDate = LocalDateTime.parse(date);
-
-        if (localDate.isBefore(LocalDateTime.now())) {
-            throw new IllegalTimeException("Tu ne peux pas reserver dans le passe");
-        }
-    }
-
-    private static void checkTime(LocalTime start, LocalTime end) {
-        if (start.equals(end)) {
-            throw new IllegalTimeException("Tu dois au moins reserver pour 30 minutes");
-        }
-
-
-        if (start.isBefore(LocalTime.of(8,0)) || end.isAfter(LocalTime.of(18,0))) {
-            throw new IllegalTimeException("L'heure de début et/ou de fin sont hors de la période d'école");
-        }
-    }
-
-
-    @Override
-    public boolean canBook(Reservation reservation, Rooms rooms) {
-       WorkingDaySlots slots = new WorkingDaySlots();
-       slots.createSlots(startTime, endTime);
-       List<LocalTime> slotsList = slots.getSlots();
-
-       if (!rooms.canOccupy(reservation.count(), reservation.idRoom())) {
-           throw new IllegalArgumentException("Capacite insuffisante");
-       }
-
-       for (LocalTime time : slotsList) {
-           if (!rooms.isAvailable(LocalDateTime.of(date, time), reservation.idRoom())) {
-               throw new IllegalTimeException("L'heure est deja occuper");
-           }
-       }
-
-       return true;
-    }
 
     @Override
     public String encodeReservation(String[] dataReservation, Rooms allRoom, Users allUser, CalendarRepository calendarRepository) {
@@ -105,11 +67,49 @@ public class ReservationRequest implements Request{
         }
     }
 
+    private boolean canBook(Reservation reservation, Rooms rooms) {
+        WorkingDaySlots slots = new WorkingDaySlots();
+        slots.createSlots(startTime, endTime);
+        List<LocalTime> slotsList = slots.getSlots();
+
+        if (!rooms.canOccupy(reservation.count(), reservation.idRoom())) {
+            throw new IllegalArgumentException("Capacite insuffisante");
+        }
+
+        for (LocalTime time : slotsList) {
+            if (!rooms.isAvailable(LocalDateTime.of(date, time), reservation.idRoom())) {
+                throw new IllegalTimeException("L'heure est deja occuper");
+            }
+        }
+
+        return true;
+    }
+
     private String getDate(String data) {
         return data.split("T")[0];
     }
 
     private String getTime(String data) {
         return data.split("T")[1];
+    }
+
+
+    private void checkDate(String date) {
+        LocalDateTime localDate = LocalDateTime.parse(date);
+
+        if (localDate.isBefore(LocalDateTime.now())) {
+            throw new IllegalTimeException("Tu ne peux pas reserver dans le passe");
+        }
+    }
+
+    private static void checkTime(LocalTime start, LocalTime end) {
+        if (start.equals(end)) {
+            throw new IllegalTimeException("Tu dois au moins reserver pour 30 minutes");
+        }
+
+
+        if (start.isBefore(LocalTime.of(8,0)) || end.isAfter(LocalTime.of(18,0))) {
+            throw new IllegalTimeException("L'heure de début et/ou de fin sont hors de la période d'école");
+        }
     }
 }

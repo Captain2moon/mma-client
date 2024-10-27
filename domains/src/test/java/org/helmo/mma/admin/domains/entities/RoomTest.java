@@ -8,8 +8,12 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -139,6 +143,32 @@ public class RoomTest {
         boolean result = room.canOccupy(7);
 
         assertTrue(result);
+    }
+
+    @Test
+    void givenNoEvent_whenCallGetPeriodeFor6_thenReturnfourPeriodes() {
+        List<LocalTime[]> periodes;
+
+        periodes = room.getPeriode(6, LocalDate.now());
+
+        assertEquals(10, periodes.size());
+    }
+
+    @Test
+    void givenEvent9h10h_whenCallGetPeriodeFor6_thenReturnOnePeriodes() {
+        room.add(new Event(
+                new IdRoom("LC1"),
+                new Matricule("Q230182"),
+                LocalDateTime.of(LocalDate.now(), LocalTime.of(9,0)),
+                LocalDateTime.of(LocalDate.now(), LocalTime.of(10,0)),
+                "c'est un test",
+                "c'est un test"
+        ));
+        List<LocalTime[]> periodes;
+
+        periodes = room.getPeriode(6, LocalDate.now());
+
+        assertEquals(1, periodes.size());
     }
 
 }

@@ -47,19 +47,20 @@ public class MainView implements View {
         return path;
     }
 
+    @Override
     public String[] encoderReservationRecherche() {
         String[] data = new String[3];
 
         data[0] = choixDate();
         do {
             System.out.println("Quels est l'id de la salle: ");
-            data[1] = SCANNER.nextLine();
+            data[1] = SCANNER.nextLine().toUpperCase();
         } while (!data[1].matches("^[A-Z]{2}\\d$") || !presenter.existIdRoom(data[1]));
 
         do {
             System.out.println("Quels est l'heure de la reservation (exemple: 8:00 ou 8:30): ");
             data[2] = SCANNER.nextLine();
-        } while (data[2].matches("^(?:[01]\\d|2[0-3]):(?:00|30)$"));
+        } while (!data[2].matches("^(?:[01]\\d|2[0-3]):(?:00|30)$"));
 
         return data;
     }
@@ -76,12 +77,13 @@ public class MainView implements View {
                 
                 MMA Admin
                 
-                1. Afficher la réservation d'une date donnée
+                1. Afficher la reservation d'une date donnee
                 2. Ajouter un evenement
                 3. Rechercher une reservation
                 4. Quitter
                 
                 Quels option voulez-vous activez: 
+                
                 """);
 
         int choix = isRightChoix();
