@@ -117,9 +117,9 @@ public class MainView implements View {
                 MMA Admin
                 
                 1. Afficher la reservation d'une date donnee
-                2. Réserver
+                2. Reserver
                 3. Rechercher une reservation
-                4. Rechercher une reservation
+                4. Trouver une potentiel reservation
                 5. Quitter
                 
                 Quels option voulez-vous activez: 
