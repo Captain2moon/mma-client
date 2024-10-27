@@ -12,22 +12,16 @@ public class ReservationAction implements MenuAction {
     private final ReservationService reservationService;
     private final CalendarRepository calendarRepository;
     private final MainPresenter mainPresenter;
-    private final View mainView;
 
-    public ReservationAction(ReservationService reservation, CalendarRepository calendarRepository, MainPresenter mainPresenter, View mainView) {
+    public ReservationAction(ReservationService reservation, CalendarRepository calendarRepository, MainPresenter mainPresenter) {
         this.reservationService = reservation;
         this.calendarRepository = calendarRepository;
         this.mainPresenter = mainPresenter;
-        this.mainView = mainView;
     }
 
 
     @Override
     public void execute() {
-        try {
-            reservationService.encoderReservation(calendarRepository, mainPresenter);
-        } catch (IllegalArgumentException | IllegalTimeException e) {
-            mainView.show(e.getMessage());
-        }
+        reservationService.encoderReservation(calendarRepository, mainPresenter);
     }
 }

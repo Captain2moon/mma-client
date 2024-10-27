@@ -107,4 +107,5 @@ public class AllRoom implements Rooms {
 
         return room.getEvent(data, allUser);
     }
+
 }

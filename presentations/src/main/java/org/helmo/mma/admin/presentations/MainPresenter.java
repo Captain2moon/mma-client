@@ -125,7 +125,7 @@ public class MainPresenter {
 
     private void initMenu() {
         menuActions.put(1, new ChooseDateAction(this, mainView));
-        menuActions.put(2, new ReservationAction(reservationService, calendarRepository, this, mainView));
+        menuActions.put(2, new ReservationAction(reservationService, calendarRepository, this));
         menuActions.put(3, new SearchReservationAction(reservationService, this));
         menuActions.put(4, new SearchReservationPotentielAction(reservationService, this));
         menuActions.put(5, new ExitAction(mainView));

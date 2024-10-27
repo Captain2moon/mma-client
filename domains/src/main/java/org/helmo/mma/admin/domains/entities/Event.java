@@ -43,10 +43,12 @@ public record Event(IdRoom idRoom, Matricule matricule,
      * @return true si la date est compris entre start et end ou égal à une des deux
      */
     public boolean isBetween(LocalDateTime dateTime) {
-        return (dateTime.equals(start())
-                || (dateTime.isAfter(start()) && dateTime.isBefore(end()))
+        return (dateTime.equals(start()))
+                || (dateTime.isAfter(start()) && dateTime.isBefore(end())
         );
     }
+
+
 
     /**
      * Vérifie si la date et heure se trouve entre la date heure de début et de fin ou égale à un l'heure de départ

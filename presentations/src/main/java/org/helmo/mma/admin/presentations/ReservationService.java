@@ -36,14 +36,17 @@ public class ReservationService {
      * @throws IllegalArgumentException lancé si un donné est incorrect
      * @throws IllegalTimeException lancé si une erreur est détecter au niveau des heures
      */
-    public void encoderReservation(CalendarRepository calendarRepository, MainPresenter presenter) throws IllegalArgumentException, IllegalTimeException {
+    public void encoderReservation(CalendarRepository calendarRepository, MainPresenter presenter){
         try {
             String[] dataReservation = mainView.book();
             Request requestReservation = new ReservationRequest(dataReservation);
             String message = requestReservation.encodeReservation(dataReservation, allRoom, allUser, calendarRepository);
 
             mainView.show(message);
-        } finally {
+        }  catch (IllegalTimeException | IllegalArgumentException e) {
+            mainView.show(e.getMessage());
+        }
+        finally {
             presenter.createCalandar();
         }
     }

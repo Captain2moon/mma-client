@@ -211,4 +211,5 @@ public class Room {
         return String.format("Room(IdRoom: %s, Name: %s, Capacity: %d)",
                 idRoom.getId(), name, capacity);
     }
+
 }
