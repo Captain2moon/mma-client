@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Représent une salle dans le systéme
@@ -121,52 +122,50 @@ public class Room {
         return "aucun correspondance trouvee\n";
     }
 
+    /**
+     * Retourne les périodes libres d'évent pour le salle selon une durré minimal
+     *
+     * @param duration la durée minimal que dois faire la période
+     * @param date la date où on crée la période
+     * @return un list de deux LocaTime (start et end)
+     */
     public List<LocalTime[]> getPeriode(int duration, LocalDate date) {
         List<LocalTime[]> periodes = new ArrayList<>();
-        Duration minDuration  = Duration.ofHours(duration);
+        Duration minDuration = Duration.ofHours(duration);
 
-        LocalTime startTime = LocalTime.of(8,0);
-        LocalTime  endTime = LocalTime.of(17,0);
+        LocalTime startTime = LocalTime.of(8, 0);
+        LocalTime endTime = LocalTime.of(17, 0);
 
-        LocalTime currentStartTime = startTime;
+        List<Event> sortedEvents = sortedEvent(date);
 
-        while (currentStartTime.isBefore(endTime) ||
-                currentStartTime.plus(minDuration).equals(endTime)) {
-            for (int additionalHours = 0; currentStartTime.plusHours(minDuration.toHours() + additionalHours).isBefore(endTime) ||
-                    currentStartTime.plusHours(minDuration.toHours() + additionalHours).equals(endTime);
-                 additionalHours++) {
-
-                Duration currentDuration = minDuration.plusHours(additionalHours);
-                if (isAvailableByDuration(currentStartTime, currentDuration, date)) {
-                    LocalTime currentEndTime = currentStartTime.plus(currentDuration);
-                    periodes.add(new LocalTime[]{currentStartTime, currentEndTime});
-                }
-            }
-
-            currentStartTime = currentStartTime.plusHours(1);
-        }
+        createPeriode(startTime, sortedEvents, minDuration, periodes, endTime);
 
         return periodes;
     }
 
-    private boolean isAvailableByDuration(LocalTime startTime, Duration duration, LocalDate date) {
-        LocalTime currentEndTime = startTime.plus(duration);
+    private void createPeriode(LocalTime startTime, List<Event> sortedEvents, Duration minDuration, List<LocalTime[]> periodes, LocalTime endTime) {
+        LocalTime currentStartTime = startTime;
 
-        for (Event event : events) {
-            if (isBetweenForTwoTime(startTime, date, event, currentEndTime)) {
-                return false;
+        for (Event event : sortedEvents) {
+            LocalTime eventStartTime = event.start().toLocalTime();
+
+            if (Duration.between(currentStartTime, eventStartTime).compareTo(minDuration) >= 0) {
+                periodes.add(new LocalTime[]{currentStartTime, eventStartTime});
             }
+
+            currentStartTime = event.end().toLocalTime();
         }
 
-        return true;
+        if (Duration.between(currentStartTime, endTime).compareTo(minDuration) >= 0) {
+            periodes.add(new LocalTime[]{currentStartTime, endTime});
+        }
     }
 
-    private static boolean isBetweenForTwoTime(LocalTime startTime, LocalDate date, Event event, LocalTime currentEndTime) {
-        return event.isBetween(LocalDateTime.of(date, startTime)) ||
-                event.isBetween(LocalDateTime.of(date, currentEndTime)) ||
-                (event.start().isBefore(LocalDateTime.of(date, currentEndTime)) &&
-                        event.end().isAfter(LocalDateTime.of(date, startTime))
-                );
+    private List<Event> sortedEvent(LocalDate date) {
+        return events.stream()
+                .filter(event -> event.start().toLocalDate().equals(date))
+                .sorted(Comparator.comparing(Event::start))
+                .toList();
     }
 
     private String createMessageReservation(Event event, Users allUser) {

@@ -2,6 +2,7 @@ package org.helmo.mma.admin.presentations.view;
 
 import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.presentations.view.model.CalendarViewModel;
+import org.helmo.mma.admin.presentations.view.model.ProposalReservation;
 
 /**
  * Interface qui permet d'afficher des éléments
@@ -43,4 +44,8 @@ public interface View {
     String choixDate();
 
     String[] encoderReservationRecherche();
+
+    String[] encodeDatePotentialReservation();
+
+    void showTableurReservation(ProposalReservation proposalReservation);
 }

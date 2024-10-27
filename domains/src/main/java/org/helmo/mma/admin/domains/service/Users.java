@@ -35,5 +35,11 @@ public interface Users {
      */
     boolean isKey (String matricule);
 
+    /**
+     * Retourne un liste de donnée de l'utilisateur (nom et email)
+     *
+     * @param matricule le matricule de l'utilisateur
+     * @return un tableau de string composé du nom et email
+     */
     List<String> dataUser(Matricule matricule);
 }

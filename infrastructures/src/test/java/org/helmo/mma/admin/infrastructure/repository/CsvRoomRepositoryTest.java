@@ -7,6 +7,7 @@ import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.infrastructures.repository.CsvRoomRepository;
 import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CsvRoomRepositoryTest {
     String path;
@@ -53,5 +55,48 @@ public class CsvRoomRepositoryTest {
 
         assertEquals(rooms, csRooms);
         assertEquals(3, csRooms.size());
+    }
+
+    @Test
+    public void givenIncorrect_whenCallReadFile_thenReturnReadFileException() throws IOException {
+        CsvRoomRepository repository = new CsvRoomRepository(Path.of(path));
+        String content = "RoomID;RoomName;Capacity\n" +
+                "R1;Room A;invalidNumber\n";
+        Files.writeString(Path.of(path), content);
+
+        assertThrows(ReadFileException.class, repository::readFile,
+                "Une ReadFileException devrait être levée en cas de FormatException dans createUser");
+    }
+
+    @Test
+    public void givenEmptyFile_whenCallReadFile_thenNoReturnRoom() throws Exception {
+        CsvRoomRepository repository = new CsvRoomRepository(Path.of(path));
+
+       Set<Room> rooms = repository.readFile();
+
+       assertEquals(0, rooms.size());
+    }
+
+
+    @Test
+    void givenNullLigneAfterOneLine_whenCallReadFile_thenNoReturnOnRoom() throws Exception {
+        Files.write(Path.of(path),
+                """
+                Identifiant;Nom;Capacité
+                LC1;Learning Center 1;20
+
+                LB1;Learning box 1;5
+                """.getBytes());
+        CsvRoomRepository repository = new CsvRoomRepository(Path.of(path));
+
+
+        Set<Room> rooms = repository.readFile();
+
+        assertEquals(1, rooms.size());
+    }
+
+    @AfterEach
+    public void tearDown() throws IOException {
+        Files.deleteIfExists(Path.of(path));
     }
 }

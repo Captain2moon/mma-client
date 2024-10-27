@@ -8,6 +8,7 @@ import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.presentations.view.model.CalendarViewModel;
+import org.helmo.mma.admin.presentations.view.model.ProposalReservation;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -48,6 +49,44 @@ public class MainView implements View {
     }
 
     @Override
+    public void showTableurReservation(ProposalReservation proposalReservation) {
+        System.out.println(proposalReservation.getFormattedTable());
+    }
+
+    @Override
+    public String[] encodeDatePotentialReservation() {
+        String[] datePotentialReservation = new String[3];
+
+        datePotentialReservation[0] = choixDate();
+
+        System.out.println("Indiquer le nombre de personne: ");
+        datePotentialReservation[1] = SCANNER.nextLine();
+        checkCountPeople(datePotentialReservation);
+
+        System.out.println("Indiquer la durée: ");
+        datePotentialReservation[2] = SCANNER.nextLine();
+        checkDuration(datePotentialReservation);
+
+        return datePotentialReservation;
+    }
+
+    private static void checkDuration(String[] datePotentialReservation) {
+        while (Integer.parseInt(datePotentialReservation[1]) < 0) {
+            SCANNER.nextLine();
+            System.out.println("La durée doit être positive ! Indiquer la durée: ");
+            datePotentialReservation[2] = SCANNER.nextLine();
+        }
+    }
+
+    private void checkCountPeople(String[] datePotentialReservation) {
+        while (Integer.parseInt(datePotentialReservation[1]) < 0) {
+            SCANNER.nextLine();
+            System.out.println("Le nombre de personne doit être positive ! Indiquer le nombre de personne: ");
+            datePotentialReservation[1] = SCANNER.nextLine();
+        }
+    }
+
+    @Override
     public String[] encoderReservationRecherche() {
         String[] data = new String[3];
 
@@ -78,9 +117,10 @@ public class MainView implements View {
                 MMA Admin
                 
                 1. Afficher la reservation d'une date donnee
-                2. Ajouter un evenement
+                2. Réserver
                 3. Rechercher une reservation
-                4. Quitter
+                4. Rechercher une reservation
+                5. Quitter
                 
                 Quels option voulez-vous activez: 
                 

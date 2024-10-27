@@ -93,8 +93,23 @@ public class MainPresenterTest {
     }
 
     @Test
-    void givenChoixEgal4_whenCallGestionMenu_thenExit() throws Exception {
+    void givenChoixEgal4_whenCallGestionMenu_thenSearchPotentialoReservation() throws Exception {
         int choix = 4;
+        String[] mockReservationData = {
+                "2024-10-28",
+                "16",
+                "6"
+        };
+        when(mockView.encodeDatePotentialReservation()).thenReturn(mockReservationData);
+
+        presenter.gestionMenu(choix);
+
+        verify(mockView, times(2)).show(anyString());
+    }
+
+    @Test
+    void givenChoixEgal5_whenCallGestionMenu_thenExit() throws Exception {
+        int choix = 5;
 
         presenter.gestionMenu(choix);
 
@@ -122,8 +137,8 @@ public class MainPresenterTest {
     // Test incorrect
 
     @Test
-    void givenChoix5_whenCallIsChoiceRight_thenReturnFalse() throws Exception {
-        int choix = 5;
+    void givenChoix6_whenCallIsChoiceRight_thenReturnFalse() throws Exception {
+        int choix = 6;
 
         boolean result = presenter.isChoiseRigh(choix);
 

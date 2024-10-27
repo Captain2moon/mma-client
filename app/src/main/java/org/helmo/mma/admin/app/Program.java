@@ -28,7 +28,7 @@ public class Program {
             new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository);
         } catch (OptionException  e) {
             mainView.show("argument requis dir manquant ou incorrect");
-        } catch (IllegalArgumentException | CreateFileException | ReadFileException e) {
+        } catch (IllegalArgumentException | CreateFileException | ReadFileException | IllegalStateException e) {
             mainView.show(e.getMessage());
         }
     }

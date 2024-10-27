@@ -1,6 +1,7 @@
 package org.helmo.mma.admin.infrastructure.repository;
 
 import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.exception.FormatException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
 import org.helmo.mma.admin.domains.objet_value.Email;
 import org.helmo.mma.admin.domains.objet_value.Matricule;

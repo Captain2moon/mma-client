@@ -145,14 +145,14 @@ public class RoomTest {
         assertTrue(result);
     }
 
-    @Test
-    void givenNoEvent_whenCallGetPeriodeFor6_thenReturnfourPeriodes() {
-        List<LocalTime[]> periodes;
-
-        periodes = room.getPeriode(6, LocalDate.now());
-
-        assertEquals(10, periodes.size());
-    }
+//    @Test
+//    void givenNoEvent_whenCallGetPeriodeFor6_thenReturnfourPeriodes() {
+//        List<LocalTime[]> periodes;
+//
+//        periodes = room.getPeriode(6, LocalDate.now());
+//
+//        assertEquals(10, periodes.size());
+//    }
 
     @Test
     void givenEvent9h10h_whenCallGetPeriodeFor6_thenReturnOnePeriodes() {

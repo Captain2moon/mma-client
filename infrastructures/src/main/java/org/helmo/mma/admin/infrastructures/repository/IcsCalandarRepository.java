@@ -7,6 +7,7 @@ import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.exception.CreateFileException;
 import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
 import org.helmo.mma.admin.infrastructures.repository.service.IcsEventService;
 
@@ -61,7 +62,8 @@ public class IcsCalandarRepository implements CalendarRepository {
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
             writer.write(calendar.toString());
         } catch (IOException e) {
-            LOGGER.error(e);
+            LOGGER.error("Erreur da l'écriture du fichier");
+            throw new WriteFileException("Erreur da l'écriture du fichier");
         }
     }
 
