@@ -24,7 +24,7 @@ import java.util.*;
  * @author Jason Engels
  * @version 1.0
  */
-public class IcsCalandarRepository implements CalendarRepository {
+public class IcsCalendarRepository implements CalendarRepository {
     private static final Logger LOGGER = LogManager.getLogger();
     private final Path path;
     private Calendar calendar;
@@ -35,7 +35,7 @@ public class IcsCalandarRepository implements CalendarRepository {
      *
      * @param path le path du fichier
      */
-    public IcsCalandarRepository(Path path) throws CreateFileException, ReadFileException {
+    public IcsCalendarRepository(Path path) throws CreateFileException, ReadFileException {
         this.path = path;
         this.icsEventService = new IcsEventService();
 
