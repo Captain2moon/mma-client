@@ -53,7 +53,7 @@ public class CsvRoomRepository implements RoomRepository {
         Set<Room> roomsCsv = new HashSet<>();
 
         try (BufferedReader reader = Files.newBufferedReader(path)) {
-            createUser(reader, roomsCsv);
+            createRoom(reader, roomsCsv);
         } catch (IOException | FormatException e) {
             throw new ReadFileException("Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause());
         }
@@ -61,7 +61,7 @@ public class CsvRoomRepository implements RoomRepository {
         return roomsCsv;
     }
 
-    private void createUser(BufferedReader reader, Set<Room> roomsCsv) throws IOException {
+    private void createRoom(BufferedReader reader, Set<Room> roomsCsv) throws IOException {
         String line;
 
         reader.readLine();
