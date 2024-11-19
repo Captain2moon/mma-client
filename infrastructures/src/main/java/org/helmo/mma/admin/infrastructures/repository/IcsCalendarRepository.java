@@ -6,7 +6,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.exception.CreateFileException;
-import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
 import org.helmo.mma.admin.infrastructures.repository.service.IcsEventService;
@@ -35,7 +35,7 @@ public class IcsCalendarRepository implements CalendarRepository {
      *
      * @param path le path du fichier
      */
-    public IcsCalendarRepository(Path path) throws CreateFileException, ReadFileException {
+    public IcsCalendarRepository(Path path) throws CreateFileException, ReadException {
         this.path = path;
         this.icsEventService = new IcsEventService();
 
@@ -68,14 +68,14 @@ public class IcsCalendarRepository implements CalendarRepository {
     }
 
     @Override
-    public Set<Event> readRepository() throws ReadFileException {
+    public Set<Event> readRepository() throws ReadException {
         Set<Event> events = new HashSet<>();
 
 
         try (BufferedReader fileCalandar = Files.newBufferedReader(path)){
                 icsEventService.extractEventFile(fileCalandar, events);
         } catch (IOException | ParserException e) {
-            throw new ReadFileException(
+            throw new ReadException(
                     "Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause()
             );
         }
@@ -83,13 +83,13 @@ public class IcsCalendarRepository implements CalendarRepository {
         return events;
     }
 
-    private void readCalendar() throws ReadFileException {
+    private void readCalendar() throws ReadException {
         try (BufferedReader fileCalandar = Files.newBufferedReader(path)) {
             if (fileCalandar.ready()) {
                 this.calendar = this.icsEventService.initCalandar(fileCalandar);
             }
         } catch (IOException | ParserException e) {
-            throw new ReadFileException(
+            throw new ReadException(
                     "Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause()
             );
         }

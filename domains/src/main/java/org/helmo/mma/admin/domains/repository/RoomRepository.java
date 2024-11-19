@@ -1,7 +1,7 @@
 package org.helmo.mma.admin.domains.repository;
 
 import org.helmo.mma.admin.domains.entities.Room;
-import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.exception.ReadException;
 
 import java.util.Set;
 
@@ -17,7 +17,7 @@ public interface RoomRepository {
      * Lit les donnée et le retourne sous forme du set de {@link Room}
      *
      * @return un set de {@link Room}
-     * @throws ReadFileException une exception lancé lors d'un {@link java.io.IOException}
+     * @throws ReadException une exception lancé lors d'un {@link java.io.IOException}
      */
-    Set<Room> readFile() throws ReadFileException;
+    Set<Room> readFile() throws ReadException;
 }

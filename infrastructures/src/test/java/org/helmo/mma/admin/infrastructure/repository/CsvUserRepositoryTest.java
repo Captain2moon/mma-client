@@ -1,8 +1,7 @@
 package org.helmo.mma.admin.infrastructure.repository;
 
 import org.helmo.mma.admin.domains.entities.User;
-import org.helmo.mma.admin.domains.exception.FormatException;
-import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.objet_value.Email;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
@@ -36,7 +35,7 @@ public class CsvUserRepositoryTest {
     }
 
     @Test
-    public void givenFileExists_whenCallReadFile_thenListOfUsers() throws IOException, ReadFileException {
+    public void givenFileExists_whenCallReadFile_thenListOfUsers() throws IOException, ReadException {
 
         Files.write(Path.of(path),
                 """
@@ -54,7 +53,7 @@ public class CsvUserRepositoryTest {
     }
 
     @Test
-    void givenFileExistsButEmpty_whenCallReadFile_thenListEmptyList() throws IOException, ReadFileException {
+    void givenFileExistsButEmpty_whenCallReadFile_thenListEmptyList() throws IOException, ReadException {
 
         Files.write(Path.of(path), "Matricule;Email;Nom".getBytes());
         CsvUserRepository repository = new CsvUserRepository(Path.of(path));
@@ -68,7 +67,7 @@ public class CsvUserRepositoryTest {
     void givenNoFile_whenCallReadFile_thenIOException()  {
         CsvUserRepository repository = new CsvUserRepository(Path.of("src/test/resources/Users.csv"));
 
-        assertThrows(ReadFileException.class, () -> repository.readFile());
+        assertThrows(ReadException.class, () -> repository.readFile());
     }
 
     @Test

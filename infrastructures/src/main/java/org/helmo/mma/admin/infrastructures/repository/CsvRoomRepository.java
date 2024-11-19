@@ -3,7 +3,7 @@ package org.helmo.mma.admin.infrastructures.repository;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.FormatException;
-import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.repository.RoomRepository;
 
@@ -45,17 +45,17 @@ public class CsvRoomRepository implements RoomRepository {
      *     nom et capacité), et crée des objets {@link Room} correspondant
      * </P>
      *
-     * @throws ReadFileException un exception lancé si une IOException est lancé
+     * @throws ReadException un exception lancé si une IOException est lancé
      * @return une liste de {@link User}  représentant les utilisateurs lus à partir du fichier CSV.
      */
     @Override
-    public Set<Room> readFile() throws ReadFileException {
+    public Set<Room> readFile() throws ReadException {
         Set<Room> roomsCsv = new HashSet<>();
 
         try (BufferedReader reader = Files.newBufferedReader(path)) {
             createRoom(reader, roomsCsv);
         } catch (IOException | FormatException e) {
-            throw new ReadFileException("Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause());
+            throw new ReadException("Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause());
         }
 
         return roomsCsv;

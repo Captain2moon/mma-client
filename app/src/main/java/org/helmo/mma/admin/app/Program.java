@@ -2,7 +2,7 @@ package org.helmo.mma.admin.app;
 
 import joptsimple.OptionException;
 import org.helmo.mma.admin.domains.exception.CreateFileException;
-import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.repository.RoomRepository;
 import org.helmo.mma.admin.domains.repository.UserRepository;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
@@ -19,15 +19,16 @@ public class Program {
     public static void main(String[] args) {
         MainView mainView = new MainView();
         try {
-            Path path = mainView.checkArgument(args);
+            String pathStr = mainView.checkArgument(args);
+            Path path = Path.of(pathStr);
             RoomRepository roomRepository = new CsvRoomRepository(path.resolve("room.csv"));
             UserRepository userRepository = new CsvUserRepository(path.resolve("user.csv"));
             CalendarRepository icsCalandarRepository =  new IcsCalendarRepository(path.resolve("calendar.ics"));
 
             new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository);
-        } catch (OptionException  e) {
+        } catch (OptionException |NullPointerException e) {
             mainView.show("argument requis dir manquant ou incorrect");
-        } catch (IllegalArgumentException | CreateFileException | ReadFileException | IllegalStateException e) {
+        } catch (IllegalArgumentException | CreateFileException | ReadException | IllegalStateException e) {
             mainView.show(e.getMessage());
         }
     }

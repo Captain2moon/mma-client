@@ -3,7 +3,7 @@ package org.helmo.mma.admin.presentations;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
-import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.menu.*;
 import org.helmo.mma.admin.presentations.view.View;
@@ -36,7 +36,7 @@ public class MainPresenter {
      * @param userRepository dépot des users
      */
     public MainPresenter(View mainView, RoomRepository roomRepository, UserRepository userRepository,
-                         CalendarRepository calandarRepository) throws ReadFileException {
+                         CalendarRepository calandarRepository) throws ReadException {
 
         this.mainView = Objects.requireNonNull(mainView);
         Objects.requireNonNull(roomRepository);
@@ -109,7 +109,7 @@ public class MainPresenter {
         calandarService.createCalandar(mainView, date, allRoom);
     }
 
-    private void createUserRoom(UserRepository userRepository, RoomRepository roomRepository) throws ReadFileException {
+    private void createUserRoom(UserRepository userRepository, RoomRepository roomRepository) throws ReadException {
         Set<Room> roomSet = roomRepository.readFile();
         Set<User> userSet = userRepository.readFile();
 

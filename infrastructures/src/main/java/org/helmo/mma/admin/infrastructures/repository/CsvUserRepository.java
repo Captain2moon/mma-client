@@ -4,7 +4,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.FormatException;
-import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.objet_value.Email;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.domains.repository.UserRepository;
@@ -48,17 +48,17 @@ public class CsvUserRepository implements UserRepository {
      *     email et nom complet), et crée des objets {@link User} correspondant
      * </P>
      *
-     * @throws ReadFileException un exception lancé si une IOException est lancé
+     * @throws ReadException un exception lancé si une IOException est lancé
      * @return une liste de {@link User}  représentant les utilisateurs lus à partir du fichier CSV.
      */
     @Override
-    public Set<User> readFile() throws ReadFileException {
+    public Set<User> readFile() throws ReadException {
         Set<User> usersCsv = new HashSet<>();
 
         try (BufferedReader reader = Files.newBufferedReader(path)) {
             createUser(reader, usersCsv);
         } catch (IOException | FormatException e) {
-            throw new ReadFileException("Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause());
+            throw new ReadException("Erreur dans la lecture de fichier ou le fichier n'existe pas", e.getCause());
         }
 
         return usersCsv;

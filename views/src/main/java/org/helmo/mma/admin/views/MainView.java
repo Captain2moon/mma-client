@@ -3,6 +3,7 @@ package org.helmo.mma.admin.views;
 import joptsimple.OptionParser;
 import joptsimple.OptionSet;
 import joptsimple.OptionException;
+import joptsimple.OptionSpec;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.presentations.MainPresenter;
@@ -12,6 +13,7 @@ import org.helmo.mma.admin.presentations.view.model.ProposalReservation;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -33,19 +35,34 @@ public class MainView implements View {
      * @throws OptionException lancé si le premier argument est incorrect ou pas présent (-d)
      * @throws IllegalArgumentException lancé si le seconde argument est incorrect ou pas présent (path)
      */
-    public Path checkArgument(String[] args) throws OptionException, IllegalArgumentException {
-        OptionParser parser = new OptionParser("d:");
+    public String checkArgument(String[] args) throws OptionException, IllegalArgumentException {
+        OptionParser parser = new OptionParser();
+        parser.acceptsAll(List.of("d", "directory")).withOptionalArg();
+        parser.acceptsAll(List.of("db", "database")).withOptionalArg();
         OptionSet options = parser.parse(args);
 
-        String pathStr = (String) options.valueOf("d");
-        Path path = Paths.get(pathStr);
+        String pathStr = "";
 
-        if (!path.toFile().exists()) {
-            LOGGER.warn("Path " + pathStr + " does not exist");
-            throw new IllegalArgumentException("argument requis dir manquant ou incorrect");
+        if (options.has("d") || options.has("directory")) {
+            pathStr = options.has("d") ?
+                    (String) options.valueOf("d") : (String) options.valueOf("directory");
+            Path path = Paths.get(pathStr);
+
+            if (!path.toFile().exists()) {
+                LOGGER.warn("Path " + pathStr + " does not exist");
+                throw new IllegalArgumentException("argument requis dir manquant ou incorrect");
+            }
+        } else {
+            pathStr = options.has("db") ? (String) options.valueOf("db")
+                    : (String) options.valueOf("database");
+
+            if (!pathStr.matches("Q230182@192.168.132.200:13306;user=[a-z]\\d{6};pwd=\\d{4}")) {
+                System.out.println("L'url est incorrect (Q230182@192.168.132.200:13306;user=matricule;pwd=les 4 dernier lettre du matricule");
+            }
+
         }
 
-        return path;
+        return pathStr;
     }
 
     @Override

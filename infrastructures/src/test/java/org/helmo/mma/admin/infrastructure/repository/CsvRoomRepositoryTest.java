@@ -2,11 +2,9 @@ package org.helmo.mma.admin.infrastructure.repository;
 
 
 import org.helmo.mma.admin.domains.entities.Room;
-import org.helmo.mma.admin.domains.entities.User;
-import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.infrastructures.repository.CsvRoomRepository;
-import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,9 +12,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -40,7 +36,7 @@ public class CsvRoomRepositoryTest {
     }
 
     @Test
-    public void givenFileExists_whenCallReadFile_thenListOfRooms() throws ReadFileException, IOException {
+    public void givenFileExists_whenCallReadFile_thenListOfRooms() throws ReadException, IOException {
 
         Files.write(Path.of(path),
                 """
@@ -64,8 +60,8 @@ public class CsvRoomRepositoryTest {
                 "R1;Room A;invalidNumber\n";
         Files.writeString(Path.of(path), content);
 
-        assertThrows(ReadFileException.class, repository::readFile,
-                "Une ReadFileException devrait être levée en cas de FormatException dans createUser");
+        assertThrows(ReadException.class, repository::readFile,
+                "Une ReadException devrait être levée en cas de FormatException dans createUser");
     }
 
     @Test

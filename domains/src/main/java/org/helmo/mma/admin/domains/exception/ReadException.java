@@ -17,14 +17,14 @@ package org.helmo.mma.admin.domains.exception;
  * @version 1.0
  * @author Jason Engels
  */
-public class ReadFileException extends Exception {
+public class ReadException extends Exception {
     /**
      * Lance un exception de lecture
      *
      * @param message Le message d'erreur détaillant la cause de l'exception.
      * @param cause est l'exception qui provoque cette exception
      */
-    public ReadFileException(String message, Throwable cause) {
+    public ReadException(String message, Throwable cause) {
         super(message, cause);
     }
 }

@@ -2,7 +2,7 @@ package org.helmo.mma.admin.infrastructure.repository;
 
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.exception.CreateFileException;
-import org.helmo.mma.admin.domains.exception.ReadFileException;
+import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.infrastructures.repository.IcsCalendarRepository;
@@ -98,17 +98,17 @@ public class IcsCalendarRepositoryTests {
     }
 
     @Test
-    void givenIncorrectDataInFile_whenCallConstruct_thenReturnParseException() throws IOException, CreateFileException, ReadFileException {
+    void givenIncorrectDataInFile_whenCallConstruct_thenReturnParseException() throws IOException, CreateFileException, ReadException {
         Files.write(path, "Invalid ICS data".getBytes());
 
-        assertThrows(ReadFileException.class, calandarRepository::readRepository);
+        assertThrows(ReadException.class, calandarRepository::readRepository);
     }
 
     @Test
-    void givenIncorrectDataInExistFile_whenCallConstruct_thenReturnParseException() throws IOException, CreateFileException, ReadFileException {
+    void givenIncorrectDataInExistFile_whenCallConstruct_thenReturnParseException() throws IOException, CreateFileException, ReadException {
         Files.write(path, "Invalid ICS data".getBytes());
 
-        assertThrows(ReadFileException.class, () -> {
+        assertThrows(ReadException.class, () -> {
             new IcsCalendarRepository(path);
         });
     }
