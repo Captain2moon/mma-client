@@ -19,7 +19,7 @@ public class UserDaoJDBC implements UserDao {
     private final Connection connection;
 
     /**
-     * Constructs a UserDaoJDBC instance with the specified database connection.
+     * Constructs a UserDaoJDBC instance with the specified datab   ase connection.
      *
      * @param connection the database connection to be used by this DAO
      */

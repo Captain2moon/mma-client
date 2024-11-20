@@ -10,6 +10,9 @@ import java.util.Set;
  * Data Access Object (DAO) interface for managing User entities.
  * Provider methods to interface with the data source to perform
  * operation related to user objects.
+ *
+ * @author Jason Engels
+ * @version 1.0
  */
 public interface UserDao {
 

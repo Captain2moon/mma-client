@@ -9,7 +9,7 @@ import java.sql.SQLException;
 import java.util.Set;
 
 public class SqlUserRepository implements UserRepository {
-    private SqlDataStorage storage;
+    private final SqlDataStorage storage;
 
     public SqlUserRepository(SqlDataStorage storage) {
         this.storage = storage;
