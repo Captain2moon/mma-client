@@ -14,10 +14,22 @@ import java.sql.SQLException;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Implementation of the {@link RoomRepository} interface using JDBC to interact with a database.
+ * <p>
+ * The {@code RoomDaoJDBC} class manages access to room data in the database, enabling
+ * the retrieval of room details.
+ * </p>
+ */
 public class RoomDaoJDBC implements RoomRepository {
     private final Connection connection;
     private final Logger LOOGER = LogManager.getLogger();
 
+    /**
+     * Constructs a new {@code RoomDaoJDBC} instance with the specified database connection.
+     *
+     * @param connection the {@link Connection} to the database.
+     */
     public RoomDaoJDBC(Connection connection) {
         this.connection = connection;
     }

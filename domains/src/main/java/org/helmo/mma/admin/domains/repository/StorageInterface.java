@@ -1,5 +1,7 @@
 package org.helmo.mma.admin.domains.repository;
 
+import org.helmo.mma.admin.domains.exception.DataBaseException;
+
 /**
  * The {@code StorageInterface} defines the methods for interacting with storage systems
  * to manage data access and transactional operations. Implementations of this interface
@@ -13,19 +15,19 @@ public interface StorageInterface {
      * This method should be called before executing a series of operations
      * that need to be executed as a single unit of work.
      */
-    void beginTransaction();
+    void beginTransaction() throws DataBaseException;
 
     /**
      * Commits the current transaction, saving all changes made during the transaction
      * to the storage system. This method should be called after successfully executing
      * all operations within the transaction.
      */
-    void commitTransaction();
+    void commitTransaction() throws DataBaseException;
 
     /**
      * Rolls back the current transaction, undoing all changes made during the transaction.
      * This method should be called if an error occurs or if the operations within the
      * transaction cannot be completed successfully.
      */
-    void rollbackTransaction();
+    void rollbackTransaction() throws DataBaseException;
 }

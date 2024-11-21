@@ -2,6 +2,7 @@ package org.helmo.mma.admin.domains.service;
 
 import org.helmo.mma.admin.domains.entities.Reservation;
 import org.helmo.mma.admin.domains.entities.Room;
+import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
@@ -48,7 +49,7 @@ public class ReservationRequestTests {
     }
 
     @Test
-    void givenValideReservation_whenCallEncodeReservation_thenReturnMessage() {
+    void givenValideReservation_whenCallEncodeReservation_thenReturnMessage() throws WriteFileException {
         String result = """
                 
                 Réservation encodée

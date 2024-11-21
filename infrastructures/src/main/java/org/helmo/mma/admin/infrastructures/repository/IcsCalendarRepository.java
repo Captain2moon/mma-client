@@ -44,7 +44,7 @@ public class IcsCalendarRepository implements CalendarRepository {
                 Files.createFile(path);
                 this.calendar = icsEventService.createCalendar();
                 writeRepository();
-            } catch (IOException e) {
+            } catch (IOException | WriteFileException e) {
                 throw new CreateFileException("Erreur dans la création du fichier", e.getCause());
             }
         } else {
@@ -53,12 +53,12 @@ public class IcsCalendarRepository implements CalendarRepository {
     }
 
     @Override
-    public void addEvent(Event event, String username, String email) {
+    public void addEvent(Event event, String username, String email) throws WriteFileException {
         this.calendar.add(this.icsEventService.addEvent(event, username, email));
         writeRepository();
     }
 
-    private void writeRepository() {
+    private void writeRepository() throws WriteFileException {
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
             writer.write(calendar.toString());
         } catch (IOException e) {

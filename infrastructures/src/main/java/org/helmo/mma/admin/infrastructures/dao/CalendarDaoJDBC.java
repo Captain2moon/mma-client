@@ -16,10 +16,22 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Implementation of the {@link CalendarRepository} interface using JDBC to interact with a database.
+ * <p>
+ * The {@code CalendarDaoJDBC} class manages access to reservation data in the database, enabling
+ * the retrieval of events and their associated details.
+ * </p>
+ */
 public class CalendarDaoJDBC implements CalendarRepository {
     private final Connection connection;
     private final Logger LOOGER = LogManager.getLogger();
 
+    /**
+     * Constructs a new {@code CalendarDaoJDBC} instance with the specified database connection.
+     *
+     * @param connection the {@link Connection} to the database.
+     */
     public CalendarDaoJDBC(Connection connection) {
         this.connection = connection;
     }

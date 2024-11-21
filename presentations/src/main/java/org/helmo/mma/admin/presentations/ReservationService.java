@@ -1,6 +1,7 @@
 package org.helmo.mma.admin.presentations;
 
 import org.helmo.mma.admin.domains.exception.IllegalTimeException;
+import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
 import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.view.View;
@@ -43,7 +44,7 @@ public class ReservationService {
             String message = requestReservation.encodeReservation(dataReservation, allRoom, allUser, calendarRepository);
 
             mainView.show(message);
-        }  catch (IllegalTimeException | IllegalArgumentException e) {
+        }  catch (IllegalTimeException | IllegalArgumentException | WriteFileException e) {
             mainView.show(e.getMessage());
         }
         finally {

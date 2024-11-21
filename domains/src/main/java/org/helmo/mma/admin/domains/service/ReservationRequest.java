@@ -5,6 +5,7 @@ import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Reservation;
 import org.helmo.mma.admin.domains.exception.IllegalTimeException;
+import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
 
@@ -46,7 +47,7 @@ public class ReservationRequest implements Request{
 
 
     @Override
-    public String encodeReservation(String[] dataReservation, Rooms allRoom, Users allUser, CalendarRepository calendarRepository) {
+    public String encodeReservation(String[] dataReservation, Rooms allRoom, Users allUser, CalendarRepository calendarRepository) throws WriteFileException {
         Reservation reservation = new Reservation(dataReservation);
         if (canBook(reservation, allRoom)) {
             Event event = new Event(reservation);

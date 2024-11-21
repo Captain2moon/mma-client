@@ -26,7 +26,7 @@ public class SqlDataStorage implements StorageInterface {
 
 
     @Override
-    public void beginTransaction() {
+    public void beginTransaction() throws DataBaseException {
         try {
             connection.setAutoCommit(false);
         } catch (SQLException e) {
@@ -35,7 +35,7 @@ public class SqlDataStorage implements StorageInterface {
     }
 
     @Override
-    public void commitTransaction() {
+    public void commitTransaction() throws DataBaseException {
         try {
             connection.commit();
             connection.setAutoCommit(true);
@@ -45,7 +45,7 @@ public class SqlDataStorage implements StorageInterface {
     }
 
     @Override
-    public void rollbackTransaction() {
+    public void rollbackTransaction() throws DataBaseException {
         try {
             connection.rollback();
             connection.setAutoCommit(true);
