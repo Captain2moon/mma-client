@@ -47,7 +47,7 @@ public class CsvRoomRepositoryTest {
                 """.getBytes());
         CsvRoomRepository repository = new CsvRoomRepository(Path.of(path));
 
-        Set<Room> csRooms = repository.readFile();
+        Set<Room> csRooms = repository.read();
 
         assertEquals(rooms, csRooms);
         assertEquals(3, csRooms.size());
@@ -60,7 +60,7 @@ public class CsvRoomRepositoryTest {
                 "R1;Room A;invalidNumber\n";
         Files.writeString(Path.of(path), content);
 
-        assertThrows(ReadException.class, repository::readFile,
+        assertThrows(ReadException.class, repository::read,
                 "Une ReadException devrait être levée en cas de FormatException dans createUser");
     }
 
@@ -68,7 +68,7 @@ public class CsvRoomRepositoryTest {
     public void givenEmptyFile_whenCallReadFile_thenNoReturnRoom() throws Exception {
         CsvRoomRepository repository = new CsvRoomRepository(Path.of(path));
 
-       Set<Room> rooms = repository.readFile();
+       Set<Room> rooms = repository.read();
 
        assertEquals(0, rooms.size());
     }
@@ -86,7 +86,7 @@ public class CsvRoomRepositoryTest {
         CsvRoomRepository repository = new CsvRoomRepository(Path.of(path));
 
 
-        Set<Room> rooms = repository.readFile();
+        Set<Room> rooms = repository.read();
 
         assertEquals(1, rooms.size());
     }

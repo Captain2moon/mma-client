@@ -18,7 +18,7 @@ public interface CalendarRepository {
      * @return une collections d'évenement
      * @throws ReadException lancé s'il y a une erreur dans la lecture
      */
-    Set<Event> readRepository() throws ReadException;
+    Set<Event> read() throws ReadException;
 
     /**
      * Ajoute un évenement dans le repository

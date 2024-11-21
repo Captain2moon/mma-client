@@ -3,7 +3,6 @@ package org.helmo.mma.admin.views;
 import joptsimple.OptionParser;
 import joptsimple.OptionSet;
 import joptsimple.OptionException;
-import joptsimple.OptionSpec;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.presentations.MainPresenter;
@@ -35,34 +34,47 @@ public class MainView implements View {
      * @throws OptionException lancé si le premier argument est incorrect ou pas présent (-d)
      * @throws IllegalArgumentException lancé si le seconde argument est incorrect ou pas présent (path)
      */
-    public String checkArgument(String[] args) throws OptionException, IllegalArgumentException {
+    public String[] checkArgument(String[] args) throws OptionException, IllegalArgumentException {
         OptionParser parser = new OptionParser();
         parser.acceptsAll(List.of("d", "directory")).withOptionalArg();
         parser.acceptsAll(List.of("db", "database")).withOptionalArg();
         OptionSet options = parser.parse(args);
 
-        String pathStr = "";
+        String[] pathStr = new String[2];
+
 
         if (options.has("d") || options.has("directory")) {
-            pathStr = options.has("d") ?
-                    (String) options.valueOf("d") : (String) options.valueOf("directory");
-            Path path = Paths.get(pathStr);
-
-            if (!path.toFile().exists()) {
-                LOGGER.warn("Path " + pathStr + " does not exist");
-                throw new IllegalArgumentException("argument requis dir manquant ou incorrect");
-            }
+            checkPath(pathStr, options);
         } else {
-            pathStr = options.has("db") ? (String) options.valueOf("db")
-                    : (String) options.valueOf("database");
-
-            if (!pathStr.matches("Q230182@192.168.132.200:13306;user=[a-z]\\d{6};pwd=\\d{4}")) {
-                System.out.println("L'url est incorrect (Q230182@192.168.132.200:13306;user=matricule;pwd=les 4 dernier lettre du matricule");
-            }
-
+            checkUrl(pathStr, options);
         }
 
         return pathStr;
+    }
+
+    private void checkUrl(String[] pathStr, OptionSet options) {
+        String url = options.has("db") ? (String) options.valueOf("db")
+                : (String) options.valueOf("database");
+
+        if (!url.matches("([a-z]\\d{6}):192.168.132.200:13306;user=\\1;pwd=\\d{4}")) {
+            LOGGER.error("L'url est incorrect (q230182:192.168.132.200:13306;user=matricule;pwd=les 4 dernier lettre du matricule)");
+            throw new IllegalArgumentException("argument requis dir manquant ou incorrect");
+        }
+        pathStr[0] = "BD";
+        pathStr[1] = url;
+    }
+
+    private void checkPath(String[] pathStr, OptionSet options) {
+        String pathFile = options.has("d") ?
+                (String) options.valueOf("d") : (String) options.valueOf("directory");
+        Path path = Paths.get(pathFile);
+
+        if (!path.toFile().exists()) {
+            LOGGER.error("Path " + pathStr + " does not exist");
+            throw new IllegalArgumentException("argument requis dir manquant ou incorrect");
+        }
+        pathStr[0] = "Fichier";
+        pathStr[1] = pathFile;
     }
 
     @Override

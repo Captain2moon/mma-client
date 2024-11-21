@@ -6,6 +6,9 @@ import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.repository.RoomRepository;
 import org.helmo.mma.admin.domains.repository.UserRepository;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
+import org.helmo.mma.admin.infrastructures.dao.CalendarDaoJDBC;
+import org.helmo.mma.admin.infrastructures.dao.RoomDaoJDBC;
+import org.helmo.mma.admin.infrastructures.dao.UserDaoJDBC;
 import org.helmo.mma.admin.infrastructures.repository.CsvRoomRepository;
 import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
 import org.helmo.mma.admin.infrastructures.repository.IcsCalendarRepository;
@@ -13,23 +16,53 @@ import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.views.MainView;
 
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 
 
 public class Program {
     public static void main(String[] args) {
         MainView mainView = new MainView();
         try {
-            String pathStr = mainView.checkArgument(args);
-            Path path = Path.of(pathStr);
-            RoomRepository roomRepository = new CsvRoomRepository(path.resolve("room.csv"));
-            UserRepository userRepository = new CsvUserRepository(path.resolve("user.csv"));
-            CalendarRepository icsCalandarRepository =  new IcsCalendarRepository(path.resolve("calendar.ics"));
-
-            new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository);
+            String[] pathStr = mainView.checkArgument(args);
+            if (pathStr[0].equals("Fichier")) {
+                createAppForFile(pathStr, mainView);
+            } else if (pathStr[0].equals("BD")) {
+                createAppForBd(pathStr, mainView);
+            }
         } catch (OptionException |NullPointerException e) {
             mainView.show("argument requis dir manquant ou incorrect");
-        } catch (IllegalArgumentException | CreateFileException | ReadException | IllegalStateException e) {
+        } catch (IllegalArgumentException | CreateFileException | ReadException | IllegalStateException | SQLException e) {
             mainView.show(e.getMessage());
         }
+    }
+
+    private static void createAppForBd(String[] pathStr, MainView mainView) throws SQLException, ReadException {
+        String url = pathStr[1];
+        String[] itemConnection = url.split(";");
+        String[] urlElements = itemConnection[0].split(":");
+
+        String urlBd = "jdbc:mysql://" + urlElements[1] + ":" + urlElements[2] + "/" + urlElements[0].toUpperCase();
+        String matricule = itemConnection[1].split("=")[1].toUpperCase();
+        String mdp = itemConnection[2].split("=")[1];
+
+        if (!mdp.equals(matricule.substring(3))) {
+            mainView.show("Mot de passe incorrect");
+        } else {
+            Connection connection = DriverManager.getConnection(urlBd, matricule, mdp);
+            RoomRepository roomRepository = new RoomDaoJDBC(connection);
+            UserRepository userRepository = new UserDaoJDBC(connection);
+            CalendarRepository calendarRepository = new CalendarDaoJDBC(connection);
+            new MainPresenter(mainView, roomRepository, userRepository, calendarRepository);
+        }
+    }
+
+    private static void createAppForFile(String[] pathStr, MainView mainView) throws CreateFileException, ReadException {
+        Path path = Path.of(pathStr[1]);
+        RoomRepository roomRepository = new CsvRoomRepository(path.resolve("room.csv"));
+        UserRepository userRepository = new CsvUserRepository(path.resolve("user.csv"));
+        CalendarRepository icsCalandarRepository =  new IcsCalendarRepository(path.resolve("calendar.ics"));
+        new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository);
     }
 }

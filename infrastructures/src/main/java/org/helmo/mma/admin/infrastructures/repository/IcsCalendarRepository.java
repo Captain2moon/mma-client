@@ -68,7 +68,7 @@ public class IcsCalendarRepository implements CalendarRepository {
     }
 
     @Override
-    public Set<Event> readRepository() throws ReadException {
+    public Set<Event> read() throws ReadException {
         Set<Event> events = new HashSet<>();
 
 

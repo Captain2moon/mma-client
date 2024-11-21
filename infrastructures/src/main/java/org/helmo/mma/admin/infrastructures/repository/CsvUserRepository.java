@@ -52,7 +52,7 @@ public class CsvUserRepository implements UserRepository {
      * @return une liste de {@link User}  représentant les utilisateurs lus à partir du fichier CSV.
      */
     @Override
-    public Set<User> readFile() throws ReadException {
+    public Set<User> read() throws ReadException {
         Set<User> usersCsv = new HashSet<>();
 
         try (BufferedReader reader = Files.newBufferedReader(path)) {

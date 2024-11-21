@@ -44,7 +44,7 @@ public class MainPresenter {
         this.calendarRepository = Objects.requireNonNull(calandarRepository);
 
         createUserRoom(userRepository, roomRepository);
-        Set<Event> events = calandarRepository.readRepository();
+        Set<Event> events = calandarRepository.read();
         allRoom.initEventToRoom(events);
 
         this.date = LocalDate.now();
@@ -110,8 +110,8 @@ public class MainPresenter {
     }
 
     private void createUserRoom(UserRepository userRepository, RoomRepository roomRepository) throws ReadException {
-        Set<Room> roomSet = roomRepository.readFile();
-        Set<User> userSet = userRepository.readFile();
+        Set<Room> roomSet = roomRepository.read();
+        Set<User> userSet = userRepository.read();
 
         this.allUser = new AllUser(userSet);
         this.allRoom = new AllRoom(roomSet);

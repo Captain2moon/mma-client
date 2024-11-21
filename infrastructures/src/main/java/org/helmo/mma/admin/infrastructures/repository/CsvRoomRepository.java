@@ -49,7 +49,7 @@ public class CsvRoomRepository implements RoomRepository {
      * @return une liste de {@link User}  représentant les utilisateurs lus à partir du fichier CSV.
      */
     @Override
-    public Set<Room> readFile() throws ReadException {
+    public Set<Room> read() throws ReadException {
         Set<Room> roomsCsv = new HashSet<>();
 
         try (BufferedReader reader = Files.newBufferedReader(path)) {

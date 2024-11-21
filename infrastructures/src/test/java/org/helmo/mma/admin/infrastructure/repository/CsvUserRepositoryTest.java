@@ -46,7 +46,7 @@ public class CsvUserRepositoryTest {
                 """.getBytes());
         CsvUserRepository repository = new CsvUserRepository(Path.of(path));
 
-        Set<User> csvUser = repository.readFile();
+        Set<User> csvUser = repository.read();
 
         assertEquals(users, csvUser);
         assertEquals(3, csvUser.size());
@@ -58,7 +58,7 @@ public class CsvUserRepositoryTest {
         Files.write(Path.of(path), "Matricule;Email;Nom".getBytes());
         CsvUserRepository repository = new CsvUserRepository(Path.of(path));
 
-        Set<User> csvUser = repository.readFile();
+        Set<User> csvUser = repository.read();
 
         assertEquals(0, csvUser.size());
     }
@@ -67,7 +67,7 @@ public class CsvUserRepositoryTest {
     void givenNoFile_whenCallReadFile_thenIOException()  {
         CsvUserRepository repository = new CsvUserRepository(Path.of("src/test/resources/Users.csv"));
 
-        assertThrows(ReadException.class, () -> repository.readFile());
+        assertThrows(ReadException.class, () -> repository.read());
     }
 
     @Test

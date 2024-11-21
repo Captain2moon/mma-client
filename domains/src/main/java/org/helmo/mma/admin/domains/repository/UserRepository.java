@@ -20,5 +20,5 @@ public interface UserRepository {
      * @return un set de {@link Room}
      * @throws ReadException une exception lancé lors d'un {@link java.io.IOException}
      */
-    Set<User> readFile() throws ReadException;
+    Set<User> read() throws ReadException;
 }

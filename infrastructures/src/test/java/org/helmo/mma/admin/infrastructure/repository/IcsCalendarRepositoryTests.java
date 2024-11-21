@@ -42,7 +42,7 @@ public class IcsCalendarRepositoryTests {
                 "Réunion kickoff pour l'AI"
                 );
 
-        Set<Event> events = calandarRepository.readRepository();
+        Set<Event> events = calandarRepository.read();
 
         assertEquals(1, events.size());
         assertTrue(events.contains(event));
@@ -62,7 +62,7 @@ public class IcsCalendarRepositoryTests {
                 "Réunion kickoff pour l'AI"
         );
 
-        Set<Event> events = newCalandarRepository.readRepository();
+        Set<Event> events = newCalandarRepository.read();
 
         assertEquals(1, events.size());
         assertTrue(events.contains(event));
@@ -80,7 +80,7 @@ public class IcsCalendarRepositoryTests {
         );
 
         calandarRepository.addEvent(event, "Jason Engels", "j.engels@helmo.be");
-        Set<Event> events = calandarRepository.readRepository();
+        Set<Event> events = calandarRepository.read();
 
         assertEquals(1, events.size());
         for (Event e : events) {
@@ -101,7 +101,7 @@ public class IcsCalendarRepositoryTests {
     void givenIncorrectDataInFile_whenCallConstruct_thenReturnParseException() throws IOException, CreateFileException, ReadException {
         Files.write(path, "Invalid ICS data".getBytes());
 
-        assertThrows(ReadException.class, calandarRepository::readRepository);
+        assertThrows(ReadException.class, calandarRepository::read);
     }
 
     @Test

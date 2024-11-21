@@ -1,8 +1,7 @@
 package org.helmo.mma.admin.infrastructures.storage;
 
 import org.helmo.mma.admin.domains.exception.DataBaseException;
-import org.helmo.mma.admin.infrastructures.dao.UserDao;
-import org.helmo.mma.admin.infrastructures.dao.UserDaoJDBC;
+import org.helmo.mma.admin.domains.repository.StorageInterface;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -14,7 +13,6 @@ import java.sql.SQLException;
  */
 public class SqlDataStorage implements StorageInterface {
     private final Connection connection;
-    private final UserDao userDao;
 
     /**
      * Constructs a new {@code SqlDataStorage} instance with the given SQL connection.
@@ -24,13 +22,8 @@ public class SqlDataStorage implements StorageInterface {
      */
     public SqlDataStorage(Connection connection) {
         this.connection = connection;
-        this.userDao = new UserDaoJDBC(connection);
     }
 
-    @Override
-    public UserDao getUserDao() {
-        return userDao;
-    }
 
     @Override
     public void beginTransaction() {

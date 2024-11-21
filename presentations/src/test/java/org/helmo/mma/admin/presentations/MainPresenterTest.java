@@ -41,13 +41,13 @@ public class MainPresenterTest {
     public void setUp() throws Exception {
         MockitoAnnotations.openMocks(this);
 
-        when(mockRoomRepository.readFile()).thenReturn(Set.of(
+        when(mockRoomRepository.read()).thenReturn(Set.of(
                 new Room(new IdRoom("LC1"), "Learning Center 1", 20)
         ));
-        when(mockUserRepository.readFile()).thenReturn(Set.of(
+        when(mockUserRepository.read()).thenReturn(Set.of(
                 new User(new Matricule("A123456"), new Email("j.engels@helmo.be"), "Jason Engels")
         ));
-        when(mockCalendarRepository.readRepository()).thenReturn(Collections.emptySet());
+        when(mockCalendarRepository.read()).thenReturn(Collections.emptySet());
 
         this.presenter = new MainPresenter(
                 mockView, mockRoomRepository, mockUserRepository, mockCalendarRepository);

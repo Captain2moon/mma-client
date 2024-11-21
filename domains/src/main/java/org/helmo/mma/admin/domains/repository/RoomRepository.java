@@ -19,5 +19,5 @@ public interface RoomRepository {
      * @return un set de {@link Room}
      * @throws ReadException une exception lancé lors d'un {@link java.io.IOException}
      */
-    Set<Room> readFile() throws ReadException;
+    Set<Room> read() throws ReadException;
 }
