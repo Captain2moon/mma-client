@@ -1,13 +1,19 @@
 package org.helmo.mma.admin.presentations;
 
 import org.helmo.mma.admin.domains.exception.IllegalTimeException;
+import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
+import org.helmo.mma.admin.domains.repository.ServiceRepository;
 import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.presentations.view.model.ProposalReservation;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Service qui gére les réservation et leur requête
@@ -37,17 +43,23 @@ public class ReservationService {
      * @throws IllegalArgumentException lancé si un donné est incorrect
      * @throws IllegalTimeException lancé si une erreur est détecter au niveau des heures
      */
-    public void encoderReservation(CalendarRepository calendarRepository, MainPresenter presenter){
+    public void encoderReservation(CalendarRepository calendarRepository, MainPresenter presenter, List<String> services){
         try {
-            String[] dataReservation = mainView.book();
+            List<String> numByService = new ArrayList<>();
+            int i = 1;
+            for (var service : services) {
+                numByService.add(i + ". " + service);
+                ++i;
+            }
+
+            String[] dataReservation = mainView.book(numByService);
             Request requestReservation = new ReservationRequest(dataReservation);
             String message = requestReservation.encodeReservation(dataReservation, allRoom, allUser, calendarRepository);
 
             mainView.show(message);
         }  catch (IllegalTimeException | IllegalArgumentException | WriteFileException e) {
             mainView.show(e.getMessage());
-        }
-        finally {
+        } finally {
             presenter.createCalandar();
         }
     }

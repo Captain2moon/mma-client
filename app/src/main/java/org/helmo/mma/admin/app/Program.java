@@ -4,10 +4,12 @@ import joptsimple.OptionException;
 import org.helmo.mma.admin.domains.exception.CreateFileException;
 import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.repository.RoomRepository;
+import org.helmo.mma.admin.domains.repository.ServiceRepository;
 import org.helmo.mma.admin.domains.repository.UserRepository;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
 import org.helmo.mma.admin.infrastructures.dao.CalendarDaoJDBC;
 import org.helmo.mma.admin.infrastructures.dao.RoomDaoJDBC;
+import org.helmo.mma.admin.infrastructures.dao.ServiceDaoJDBC;
 import org.helmo.mma.admin.infrastructures.dao.UserDaoJDBC;
 import org.helmo.mma.admin.infrastructures.repository.CsvRoomRepository;
 import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
@@ -54,7 +56,8 @@ public class Program {
             RoomRepository roomRepository = new RoomDaoJDBC(connection);
             UserRepository userRepository = new UserDaoJDBC(connection);
             CalendarRepository calendarRepository = new CalendarDaoJDBC(connection);
-            new MainPresenter(mainView, roomRepository, userRepository, calendarRepository);
+            ServiceRepository serviceRepository = new ServiceDaoJDBC(connection);
+            new MainPresenter(mainView, roomRepository, userRepository, calendarRepository, serviceRepository);
         }
     }
 
@@ -63,6 +66,7 @@ public class Program {
         RoomRepository roomRepository = new CsvRoomRepository(path.resolve("room.csv"));
         UserRepository userRepository = new CsvUserRepository(path.resolve("user.csv"));
         CalendarRepository icsCalandarRepository =  new IcsCalendarRepository(path.resolve("calendar.ics"));
-        new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository);
+        ServiceRepository noServiceForFile = null; // Pour l'instant aucun service est obligatoire pour les fichier.
+        new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository, noServiceForFile);
     }
 }

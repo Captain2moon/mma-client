@@ -14,7 +14,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Scanner;
-
 /**
  * View principale de l'application qui affiche des élements en console
  */
@@ -180,7 +179,7 @@ public class MainView implements View {
     }
 
     @Override
-    public String[] book() {
+    public String[] book(List<String> listService) {
         String[] data = new String[6];
 
         checkExistUserRoom(data);
@@ -192,6 +191,13 @@ public class MainView implements View {
         data[4] = SCANNER.nextLine();
         System.out.println("Indiquer la nombre de personne: ");
         data[5] = SCANNER.nextLine();
+
+        if (!listService.isEmpty()) {
+            System.out.println("Voulez vous un service: ");
+            for (var service : listService) {
+                System.out.println(service);
+            }
+        }
 
         return data;
     }

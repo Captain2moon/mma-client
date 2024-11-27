@@ -30,7 +30,8 @@ public class CalandarService {
 
         List<LocalTime> slots = workingDaySlots.getSlots();
 
-        mainView.show("Disponibilite du " + date);
+        mainView.show("\nDisponibilite du " + date);
+        mainView.show("");
 
         String[][] slotOccupied = allRoom.initSlotsCalendar(slots, keys, date);
 

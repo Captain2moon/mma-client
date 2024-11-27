@@ -2,6 +2,9 @@ package org.helmo.mma.admin.domains.repository;
 
 import org.helmo.mma.admin.domains.exception.ReadException;
 
+import java.util.List;
+import java.util.Set;
+
 /**
  * Repository interface for accessing service data.
  * <p>
@@ -23,4 +26,6 @@ public interface ServiceRepository {
      * @throws ReadException if an error occurs while reading from the data source.
      */
     int readByName(String name) throws ReadException;
+
+    List<String> readAll() throws ReadException;
 }

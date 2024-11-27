@@ -36,20 +36,23 @@ public class MainPresenter {
      * @param userRepository dépot des users
      */
     public MainPresenter(View mainView, RoomRepository roomRepository, UserRepository userRepository,
-                         CalendarRepository calandarRepository) throws ReadException {
+                         CalendarRepository calandarRepository, ServiceRepository serviceRepository) throws ReadException {
 
         this.mainView = Objects.requireNonNull(mainView);
+        this.calendarRepository = Objects.requireNonNull(calandarRepository);
         Objects.requireNonNull(roomRepository);
         Objects.requireNonNull(userRepository);
-        this.calendarRepository = Objects.requireNonNull(calandarRepository);
 
         createUserRoom(userRepository, roomRepository);
         Set<Event> events = calandarRepository.read();
+        List<String> service = serviceRepository == null ? Collections.emptyList() : serviceRepository.readAll();
+
+
         allRoom.initEventToRoom(events);
 
         this.date = LocalDate.now();
         reservationService = new ReservationService(mainView, allRoom, allUser);
-        initMenu();
+        initMenu(service);
         onEnter();
     }
 
@@ -123,9 +126,9 @@ public class MainPresenter {
     }
 
 
-    private void initMenu() {
+    private void initMenu(List<String> service) {
         menuActions.put(1, new ChooseDateAction(this, mainView));
-        menuActions.put(2, new ReservationAction(reservationService, calendarRepository, this));
+        menuActions.put(2, new ReservationAction(reservationService, calendarRepository, service,  this));
         menuActions.put(3, new SearchReservationAction(reservationService, this));
         menuActions.put(4, new SearchReservationPotentielAction(reservationService, this));
         menuActions.put(5, new ExitAction(mainView));

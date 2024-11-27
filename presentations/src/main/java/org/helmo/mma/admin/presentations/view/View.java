@@ -4,6 +4,8 @@ import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.presentations.view.model.CalendarViewModel;
 import org.helmo.mma.admin.presentations.view.model.ProposalReservation;
 
+import java.util.List;
+
 /**
  * Interface defining the contract for displaying elements in the application.
  * <p>
@@ -44,7 +46,7 @@ public interface View {
      *
      * @return an array of strings containing reservation data entered by the user.
      */
-    String[] book();
+    String[] book(List<String> service);
 
     /**
      * Prompts the user to select a date.

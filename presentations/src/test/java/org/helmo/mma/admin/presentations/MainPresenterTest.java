@@ -7,6 +7,7 @@ import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
 import org.helmo.mma.admin.domains.repository.RoomRepository;
+import org.helmo.mma.admin.domains.repository.ServiceRepository;
 import org.helmo.mma.admin.domains.repository.UserRepository;
 import org.helmo.mma.admin.domains.service.Request;
 import org.helmo.mma.admin.presentations.view.View;
@@ -16,7 +17,9 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -32,6 +35,8 @@ public class MainPresenterTest {
     private RoomRepository mockRoomRepository;
     @Mock
     private UserRepository mockUserRepository;
+    @Mock
+    private ServiceRepository mockServiceRepository;
     @Mock
     private Request request;
 
@@ -50,7 +55,7 @@ public class MainPresenterTest {
         when(mockCalendarRepository.read()).thenReturn(Collections.emptySet());
 
         this.presenter = new MainPresenter(
-                mockView, mockRoomRepository, mockUserRepository, mockCalendarRepository);
+                mockView, mockRoomRepository, mockUserRepository, mockCalendarRepository, mockServiceRepository);
     }
 
     @Test
@@ -84,12 +89,13 @@ public class MainPresenterTest {
                 "c'est un test",
                 "4"
         };
-        when(mockView.book()).thenReturn(mockReservationData);
+
+        when(mockView.book(anyList())).thenReturn(mockReservationData);
 
         presenter.gestionMenu(choix);
 
-        verify(mockView, times(1)).book();
-        verify(mockView, times(3)).show(anyString());
+        verify(mockView, times(1)).book(anyList());
+        verify(mockView, times(5)).show(anyString());
     }
 
     @Test
@@ -104,7 +110,7 @@ public class MainPresenterTest {
 
         presenter.gestionMenu(choix);
 
-        verify(mockView, times(2)).show(anyString());
+        verify(mockView, times(4)).show(anyString());
     }
 
     @Test
@@ -113,7 +119,7 @@ public class MainPresenterTest {
 
         presenter.gestionMenu(choix);
 
-        verify(mockView, times(2)).show(anyString());
+        verify(mockView, times(3)).show(anyString());
     }
 
     @Test
