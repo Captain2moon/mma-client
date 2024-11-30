@@ -4,21 +4,24 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Reservation;
+import org.helmo.mma.admin.domains.exception.DataBaseException;
 import org.helmo.mma.admin.domains.exception.IllegalTimeException;
 import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
+import org.helmo.mma.admin.domains.repository.SqlDataStorage;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Classe qui gére les requêts de reservation. En verifiant si tout les donnée sont valable
  */
 public class ReservationRequest implements Request{
-    private static final Logger LOGGER = LogManager.getLogger();
+    private static final int START_POSITION_SERVICE = 6;
 
     private final IdRoom idRoom;
     private final LocalDate date;
@@ -45,15 +48,16 @@ public class ReservationRequest implements Request{
         this.endTime = end;
     }
 
-
+    //todo: modifer l'entré sqlDataStorage
     @Override
-    public String encodeReservation(String[] dataReservation, Rooms allRoom, Users allUser, CalendarRepository calendarRepository) throws WriteFileException {
+    public String encodeReservation(String[] dataReservation, Rooms allRoom, Users allUser,
+                                    CalendarRepository calendarRepository, SqlDataStorage dataStorage) throws WriteFileException, DataBaseException {
         Reservation reservation = new Reservation(dataReservation);
         if (canBook(reservation, allRoom)) {
             Event event = new Event(reservation);
             allRoom.addEventToRoom(event, idRoom);
             List<String> dataUser = allUser.dataUser(event.matricule());
-            calendarRepository.addEvent(event, dataUser.getFirst(), dataUser.getLast());
+            encodeReservation(dataReservation, calendarRepository, dataStorage, event, dataUser);
 
             return  """
                     
@@ -65,6 +69,19 @@ public class ReservationRequest implements Request{
                     """;
         } else {
             throw new IllegalArgumentException("Erreur dans l'encodage de l'event");
+        }
+    }
+
+    private void encodeReservation(String[] dataReservation, CalendarRepository calendarRepository, SqlDataStorage dataStorage, Event event, List<String> dataUser) throws WriteFileException, DataBaseException {
+        if (dataReservation.length == START_POSITION_SERVICE) { // pour les fichier et si on à pas de service lors d'une ecriture en bd
+            calendarRepository.addEvent(event, dataUser.getFirst(), dataUser.getLast());
+        } else {
+           ReservationService reservationService = new ReservationService(dataStorage);
+           List<Integer> services = new ArrayList<>();
+           for (int i = START_POSITION_SERVICE; i < dataReservation.length; i++) {
+               services.add(Integer.parseInt(dataReservation[i]));
+           }
+           reservationService.addReservation(event, services);
         }
     }
 

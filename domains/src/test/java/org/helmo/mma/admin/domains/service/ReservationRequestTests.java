@@ -6,6 +6,7 @@ import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
+import org.helmo.mma.admin.domains.repository.SqlDataStorage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -49,7 +50,7 @@ public class ReservationRequestTests {
     }
 
     @Test
-    void givenValideReservation_whenCallEncodeReservation_thenReturnMessage() throws WriteFileException {
+    void givenValideReservation_whenCallEncodeReservation_thenReturnMessage() throws Exception {
         String result = """
                 
                 Réservation encodée
@@ -58,8 +59,9 @@ public class ReservationRequestTests {
                 2
                 
                 """;
+        SqlDataStorage dataStorage = Mockito.mock(SqlDataStorage.class);
 
-        String message = request.encodeReservation(data, allRoom, allUser, calendarRepository);
+        String message = request.encodeReservation(data, allRoom, allUser, calendarRepository, dataStorage);
 
         assertEquals(result, message);
 

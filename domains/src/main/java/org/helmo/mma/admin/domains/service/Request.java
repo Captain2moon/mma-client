@@ -1,8 +1,10 @@
 package org.helmo.mma.admin.domains.service;
 
 import org.helmo.mma.admin.domains.entities.Reservation;
+import org.helmo.mma.admin.domains.exception.DataBaseException;
 import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
+import org.helmo.mma.admin.domains.repository.SqlDataStorage;
 
 /**
  * Interface qui gére les requête de reservation
@@ -19,5 +21,6 @@ public interface Request {
      * @param calendarRepository le dépos du calendrier
      * @return un String étant les message afficher si l'encodage est correct
      */
-    String encodeReservation(String[] dataReservation, Rooms allRoom, Users allUser, CalendarRepository calendarRepository) throws WriteFileException;
+    String encodeReservation(String[] dataReservation, Rooms allRoom, Users allUser,
+                                    CalendarRepository calendarRepository, SqlDataStorage dataStorage) throws WriteFileException, DataBaseException;
 }

@@ -3,13 +3,13 @@ package org.helmo.mma.admin.domains.repository;
 import org.helmo.mma.admin.domains.exception.DataBaseException;
 
 /**
- * The {@code StorageInterface} defines the methods for interacting with storage systems
+ * The {@code SqlDataStorage} defines the methods for interacting with storage systems
  * to manage data access and transactional operations. Implementations of this interface
  * are expected to provider mechanism for accessing DOA objects and controlling transactions.
  *
  * @author Jason Engels
  */
-public interface StorageInterface {
+public interface SqlDataStorage {
     /**
      * Initiates a new transaction in the storage system.
      * This method should be called before executing a series of operations
@@ -30,4 +30,8 @@ public interface StorageInterface {
      * transaction cannot be completed successfully.
      */
     void rollbackTransaction() throws DataBaseException;
+
+    ReservationBD getCalendarRepository();
+    ReservationServiceRepository getReservationServiceRepository();
+    ServiceRepository getServiceRepository();
 }

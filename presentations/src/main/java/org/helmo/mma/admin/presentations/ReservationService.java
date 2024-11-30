@@ -1,10 +1,12 @@
 package org.helmo.mma.admin.presentations;
 
+import org.helmo.mma.admin.domains.exception.DataBaseException;
 import org.helmo.mma.admin.domains.exception.IllegalTimeException;
 import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
 import org.helmo.mma.admin.domains.repository.ServiceRepository;
+import org.helmo.mma.admin.domains.repository.SqlDataStorage;
 import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.presentations.view.model.ProposalReservation;
@@ -43,7 +45,8 @@ public class ReservationService {
      * @throws IllegalArgumentException lancé si un donné est incorrect
      * @throws IllegalTimeException lancé si une erreur est détecter au niveau des heures
      */
-    public void encoderReservation(CalendarRepository calendarRepository, MainPresenter presenter, List<String> services){
+    public void encoderReservation(CalendarRepository calendarRepository, MainPresenter presenter,
+                                   List<String> services, SqlDataStorage dataStorage) {
         try {
             List<String> numByService = new ArrayList<>();
             int i = 1;
@@ -54,10 +57,10 @@ public class ReservationService {
 
             String[] dataReservation = mainView.book(numByService);
             Request requestReservation = new ReservationRequest(dataReservation);
-            String message = requestReservation.encodeReservation(dataReservation, allRoom, allUser, calendarRepository);
+            String message = requestReservation.encodeReservation(dataReservation, allRoom, allUser, calendarRepository, dataStorage);
 
             mainView.show(message);
-        }  catch (IllegalTimeException | IllegalArgumentException | WriteFileException e) {
+        }  catch (IllegalTimeException | IllegalArgumentException | WriteFileException | DataBaseException e) {
             mainView.show(e.getMessage());
         } finally {
             presenter.createCalandar();

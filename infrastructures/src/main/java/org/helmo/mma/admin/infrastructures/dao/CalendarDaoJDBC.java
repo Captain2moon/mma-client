@@ -4,14 +4,13 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.exception.ReadException;
+import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
+import org.helmo.mma.admin.domains.repository.ReservationBD;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -23,7 +22,7 @@ import java.util.Set;
  * the retrieval of events and their associated details.
  * </p>
  */
-public class CalendarDaoJDBC implements CalendarRepository {
+public class CalendarDaoJDBC implements ReservationBD {
     private final Connection connection;
     private final Logger LOOGER = LogManager.getLogger();
 
@@ -46,8 +45,8 @@ public class CalendarDaoJDBC implements CalendarRepository {
                 events.add(new Event(
                         new IdRoom(resultSet.getString("Id_Room")),
                         new Matricule(resultSet.getString("Id_User")),
-                        LocalDateTime.of(resultSet.getDate("dateReservation").toLocalDate(), resultSet.getTime("_start").toLocalTime()),
-                        LocalDateTime.of(resultSet.getDate("dateReservation").toLocalDate(), resultSet.getTime("_end").toLocalTime()),
+                        resultSet.getTimestamp("_start").toLocalDateTime(),
+                        resultSet.getTimestamp("_end").toLocalDateTime(),
                         resultSet.getString("Summary"),
                         resultSet.getString("Summary")
 
@@ -62,7 +61,42 @@ public class CalendarDaoJDBC implements CalendarRepository {
     }
 
     @Override
-    public void addEvent(Event event, String username, String email) {
+    public void addEvent(Event event, String username, String email) throws WriteFileException {
+        String query = "INSERT INTO Reservation (Id_Room, Id_User, _start, _end, title, summary) VALUES (?,?,?,?,?,?)";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+            preparedStatement.setString(1, event.idRoom().getId());
+            preparedStatement.setString(2, event.matricule().getUserMatricule());
+            preparedStatement.setTimestamp(3, Timestamp.valueOf(event.start()));
+            preparedStatement.setTimestamp(4, Timestamp.valueOf(event.end()));
+            preparedStatement.setString(5, event.title());
+            preparedStatement.setString(6, event.summary());
 
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            LOOGER.error(e.getMessage());
+            throw new WriteFileException("Une erreur lors de l'écriture dans la table  \"Reservation\" est survenu");
+        }
+
+    }
+
+    @Override
+    public int getID(String idRoom, LocalDateTime start, LocalDateTime end) throws ReadException {
+        String query = "SELECT * FROM Reservation WHERE Id_Room = ? AND _start = ? AND _end = ?";
+
+        try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+            preparedStatement.setString(1, idRoom);
+            preparedStatement.setTimestamp(2, Timestamp.valueOf(start));
+            preparedStatement.setTimestamp(3, Timestamp.valueOf(end));
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getInt("id_reservation");
+                }
+            }
+        } catch (SQLException e) {
+            LOOGER.error(e.getMessage());
+            throw new ReadException("Une erreur lors de la lecture du la table  \"Reservation\" est survenu", e);
+        }
+
+        return -1;
     }
 }

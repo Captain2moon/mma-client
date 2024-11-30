@@ -14,18 +14,6 @@ import java.util.Set;
  * </p>
  */
 public interface ServiceRepository {
-    /**
-     * Retrieves the ID of a service by its name.
-     * <p>
-     * This method looks up a service in the data source based on its label
-     * and returns the corresponding service ID.
-     * </p>
-     *
-     * @param name the name of the service to look up.
-     * @return the ID of the service if found, otherwise -1.
-     * @throws ReadException if an error occurs while reading from the data source.
-     */
-    int readByName(String name) throws ReadException;
-
     List<String> readAll() throws ReadException;
+    boolean isIdExist(int id) throws ReadException;
 }

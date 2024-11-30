@@ -5,10 +5,7 @@ import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.objet_value.Email;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
-import org.helmo.mma.admin.domains.repository.CalendarRepository;
-import org.helmo.mma.admin.domains.repository.RoomRepository;
-import org.helmo.mma.admin.domains.repository.ServiceRepository;
-import org.helmo.mma.admin.domains.repository.UserRepository;
+import org.helmo.mma.admin.domains.repository.*;
 import org.helmo.mma.admin.domains.service.Request;
 import org.helmo.mma.admin.presentations.view.View;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,6 +35,8 @@ public class MainPresenterTest {
     @Mock
     private ServiceRepository mockServiceRepository;
     @Mock
+    private SqlDataStorage mockSqlDataStorage;
+    @Mock
     private Request request;
 
     MainPresenter presenter;
@@ -55,7 +54,7 @@ public class MainPresenterTest {
         when(mockCalendarRepository.read()).thenReturn(Collections.emptySet());
 
         this.presenter = new MainPresenter(
-                mockView, mockRoomRepository, mockUserRepository, mockCalendarRepository, mockServiceRepository);
+                mockView, mockRoomRepository, mockUserRepository, mockCalendarRepository, mockServiceRepository, mockSqlDataStorage);
     }
 
     @Test

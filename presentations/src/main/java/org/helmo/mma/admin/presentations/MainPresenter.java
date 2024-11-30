@@ -9,6 +9,7 @@ import org.helmo.mma.admin.presentations.menu.*;
 import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.domains.repository.*;
 
+import java.sql.Connection;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -36,7 +37,7 @@ public class MainPresenter {
      * @param userRepository dépot des users
      */
     public MainPresenter(View mainView, RoomRepository roomRepository, UserRepository userRepository,
-                         CalendarRepository calandarRepository, ServiceRepository serviceRepository) throws ReadException {
+                         CalendarRepository calandarRepository, ServiceRepository serviceRepository, SqlDataStorage dataStorage) throws ReadException {
 
         this.mainView = Objects.requireNonNull(mainView);
         this.calendarRepository = Objects.requireNonNull(calandarRepository);
@@ -52,7 +53,7 @@ public class MainPresenter {
 
         this.date = LocalDate.now();
         reservationService = new ReservationService(mainView, allRoom, allUser);
-        initMenu(service);
+        initMenu(service, dataStorage);
         onEnter();
     }
 
@@ -126,9 +127,9 @@ public class MainPresenter {
     }
 
 
-    private void initMenu(List<String> service) {
+    private void initMenu(List<String> service, SqlDataStorage dataStorage) {
         menuActions.put(1, new ChooseDateAction(this, mainView));
-        menuActions.put(2, new ReservationAction(reservationService, calendarRepository, service,  this));
+        menuActions.put(2, new ReservationAction(reservationService, calendarRepository, service,  this, dataStorage));
         menuActions.put(3, new SearchReservationAction(reservationService, this));
         menuActions.put(4, new SearchReservationPotentielAction(reservationService, this));
         menuActions.put(5, new ExitAction(mainView));

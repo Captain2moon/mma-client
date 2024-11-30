@@ -12,6 +12,7 @@ import org.helmo.mma.admin.presentations.view.model.ProposalReservation;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 /**
@@ -180,26 +181,57 @@ public class MainView implements View {
 
     @Override
     public String[] book(List<String> listService) {
-        String[] data = new String[6];
+        String[] dataReservation = new String[6];
+        List<String> idService = new ArrayList<>();
+        checkExistUserRoom(dataReservation);
 
-        checkExistUserRoom(data);
-
-        data[2] = addDate("Indiquer la date et heure de debut (yyyy-mm-ddThh:mm): ");
-        data[3] = addDate("Indiquer la date et heure de fin (yyyy-mm-ddThh:mm): ");
+        dataReservation[2] = addDate("Indiquer la date et heure de debut (yyyy-mm-ddThh:mm): ");
+        dataReservation[3] = addDate("Indiquer la date et heure de fin (yyyy-mm-ddThh:mm): ");
 
         System.out.println("Indiquer la description: ");
-        data[4] = SCANNER.nextLine();
+        dataReservation[4] = SCANNER.nextLine();
         System.out.println("Indiquer la nombre de personne: ");
-        data[5] = SCANNER.nextLine();
+        dataReservation[5] = SCANNER.nextLine();
 
+        getService(listService, idService);
+
+        return mergeArrayReservationService(idService, dataReservation);
+    }
+
+    private String[] mergeArrayReservationService(List<String> idService, String[] dataReservation) {
+        String[] idServiceArray = idService.toArray(new String[0]);
+        String[] data = new String[dataReservation.length + idServiceArray.length];
+
+        System.arraycopy(dataReservation, 0, data, 0, dataReservation.length);
+        System.arraycopy(idServiceArray, 0, data, dataReservation.length, idServiceArray.length);
+        return data;
+    }
+
+    private void getService(List<String> listService, List<String> idService) {
         if (!listService.isEmpty()) {
-            System.out.println("Voulez vous un service: ");
+            String choix = "";
+            do {
+                System.out.println("Voulez vous un service: (o = oui/ n = non)");
+                choix = SCANNER.nextLine();
+                addService(listService, idService, choix);
+            } while ("o".equals(choix) || "O".equals(choix));
+        }
+    }
+
+    private  void addService(List<String> listService, List<String> idService, String choix) {
+        if ("o".equals(choix) || "O".equals(choix)) {
+            System.out.println("Quel service voulez vous : ");
             for (var service : listService) {
                 System.out.println(service);
             }
-        }
+            String id = SCANNER.nextLine();
 
-        return data;
+            if (!idService.contains(id)) {
+                idService.add(id);
+            } else {
+                System.out.println("Vous avez deja selectione le service " + id);
+            }
+        }
     }
 
     @Override

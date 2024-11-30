@@ -2,6 +2,7 @@ package org.helmo.mma.admin.presentations.menu;
 
 import org.helmo.mma.admin.domains.repository.CalendarRepository;
 import org.helmo.mma.admin.domains.repository.ServiceRepository;
+import org.helmo.mma.admin.domains.repository.SqlDataStorage;
 import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.presentations.ReservationService;
 
@@ -19,6 +20,7 @@ import java.util.Set;
 public class ReservationAction implements MenuAction {
     private final ReservationService reservationService;
     private final CalendarRepository calendarRepository;
+    private final SqlDataStorage dataStorage;
 
     private final MainPresenter mainPresenter;
 
@@ -32,16 +34,18 @@ public class ReservationAction implements MenuAction {
      * @param calendarRepository the repository for managing calendar-related data.
      * @param mainPresenter the main presenter for handling view updates.
      */
-    public ReservationAction(ReservationService reservation, CalendarRepository calendarRepository, List<String> service, MainPresenter mainPresenter) {
+    public ReservationAction(ReservationService reservation, CalendarRepository calendarRepository, List<String> service,
+                             MainPresenter mainPresenter, SqlDataStorage dataStorage) {
         this.reservationService = reservation;
         this.calendarRepository = calendarRepository;
         this.mainPresenter = mainPresenter;
         this.service = service;
+        this.dataStorage = dataStorage;
     }
 
 
     @Override
     public void execute() {
-        reservationService.encoderReservation(calendarRepository, mainPresenter, service);
+        reservationService.encoderReservation(calendarRepository, mainPresenter, service, dataStorage);
     }
 }

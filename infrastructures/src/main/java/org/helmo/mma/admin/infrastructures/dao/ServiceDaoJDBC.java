@@ -35,28 +35,8 @@ public class ServiceDaoJDBC implements ServiceRepository {
     }
 
     @Override
-    public int readByName(String name) throws ReadException {
-       String query = "SELECT * FROM Service WHERE Label = ?";
-
-       try (PreparedStatement statement = connection.prepareStatement(query)) {
-           statement.setString(1, name);
-           try (ResultSet resultSet = statement.executeQuery()) {
-               if (resultSet.next()) {
-                   return resultSet.getInt("Id_service");
-               }
-           }
-
-       } catch (SQLException e) {
-           LOOGER.error(e.getMessage());
-           throw new ReadException("Une erreur lors de la lecture du la table  \"Service\" est survenu", e);
-       }
-
-       return -1; // if not name for service retourn -1
-    }
-
-    @Override
     public List<String> readAll() throws ReadException {
-        String query = "SELECT * FROM Service";
+        String query = "SELECT * FROM Service ORDER BY id_service ASC";
         List<String> result = new ArrayList<>();
 
         try (PreparedStatement statement = connection.prepareStatement(query);
@@ -71,5 +51,19 @@ public class ServiceDaoJDBC implements ServiceRepository {
         }
 
         return result;
+    }
+
+    @Override
+    public boolean isIdExist(int id) throws ReadException {
+        String query = "SELECT * FROM Service WHERE id_service = ?";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+            preparedStatement.setInt(1, id);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                return resultSet.next();
+            }
+        } catch (SQLException e) {
+            LOOGER.error(e.getMessage());
+            throw new ReadException("Une erreur lors de la lecture du la table  \"Service\" est survenu", e);
+        }
     }
 }

@@ -3,10 +3,7 @@ package org.helmo.mma.admin.app;
 import joptsimple.OptionException;
 import org.helmo.mma.admin.domains.exception.CreateFileException;
 import org.helmo.mma.admin.domains.exception.ReadException;
-import org.helmo.mma.admin.domains.repository.RoomRepository;
-import org.helmo.mma.admin.domains.repository.ServiceRepository;
-import org.helmo.mma.admin.domains.repository.UserRepository;
-import org.helmo.mma.admin.domains.repository.CalendarRepository;
+import org.helmo.mma.admin.domains.repository.*;
 import org.helmo.mma.admin.infrastructures.dao.CalendarDaoJDBC;
 import org.helmo.mma.admin.infrastructures.dao.RoomDaoJDBC;
 import org.helmo.mma.admin.infrastructures.dao.ServiceDaoJDBC;
@@ -14,6 +11,7 @@ import org.helmo.mma.admin.infrastructures.dao.UserDaoJDBC;
 import org.helmo.mma.admin.infrastructures.repository.CsvRoomRepository;
 import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
 import org.helmo.mma.admin.infrastructures.repository.IcsCalendarRepository;
+import org.helmo.mma.admin.infrastructures.storage.SqlDataStorageJDBC;
 import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.views.MainView;
 
@@ -57,7 +55,8 @@ public class Program {
             UserRepository userRepository = new UserDaoJDBC(connection);
             CalendarRepository calendarRepository = new CalendarDaoJDBC(connection);
             ServiceRepository serviceRepository = new ServiceDaoJDBC(connection);
-            new MainPresenter(mainView, roomRepository, userRepository, calendarRepository, serviceRepository);
+            SqlDataStorage dataStorage = new SqlDataStorageJDBC(connection);
+            new MainPresenter(mainView, roomRepository, userRepository, calendarRepository, serviceRepository, dataStorage);
         }
     }
 
@@ -67,6 +66,6 @@ public class Program {
         UserRepository userRepository = new CsvUserRepository(path.resolve("user.csv"));
         CalendarRepository icsCalandarRepository =  new IcsCalendarRepository(path.resolve("calendar.ics"));
         ServiceRepository noServiceForFile = null; // Pour l'instant aucun service est obligatoire pour les fichier.
-        new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository, noServiceForFile);
+        new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository, noServiceForFile, null);
     }
 }
