@@ -1,7 +1,5 @@
 package org.helmo.mma.admin.domains.service;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Reservation;
 import org.helmo.mma.admin.domains.exception.DataBaseException;

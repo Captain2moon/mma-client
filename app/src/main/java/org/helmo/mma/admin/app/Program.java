@@ -54,9 +54,8 @@ public class Program {
             RoomRepository roomRepository = new RoomDaoJDBC(connection);
             UserRepository userRepository = new UserDaoJDBC(connection);
             CalendarRepository calendarRepository = new CalendarDaoJDBC(connection);
-            ServiceRepository serviceRepository = new ServiceDaoJDBC(connection);
             SqlDataStorage dataStorage = new SqlDataStorageJDBC(connection);
-            new MainPresenter(mainView, roomRepository, userRepository, calendarRepository, serviceRepository, dataStorage);
+            new MainPresenter(mainView, roomRepository, userRepository, calendarRepository, dataStorage);
         }
     }
 
@@ -65,7 +64,6 @@ public class Program {
         RoomRepository roomRepository = new CsvRoomRepository(path.resolve("room.csv"));
         UserRepository userRepository = new CsvUserRepository(path.resolve("user.csv"));
         CalendarRepository icsCalandarRepository =  new IcsCalendarRepository(path.resolve("calendar.ics"));
-        ServiceRepository noServiceForFile = null; // Pour l'instant aucun service est obligatoire pour les fichier.
-        new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository, noServiceForFile, null);
+        new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository, null);
     }
 }

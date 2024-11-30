@@ -33,10 +33,6 @@ public class MainPresenterTest {
     @Mock
     private UserRepository mockUserRepository;
     @Mock
-    private ServiceRepository mockServiceRepository;
-    @Mock
-    private SqlDataStorage mockSqlDataStorage;
-    @Mock
     private Request request;
 
     MainPresenter presenter;
@@ -54,7 +50,7 @@ public class MainPresenterTest {
         when(mockCalendarRepository.read()).thenReturn(Collections.emptySet());
 
         this.presenter = new MainPresenter(
-                mockView, mockRoomRepository, mockUserRepository, mockCalendarRepository, mockServiceRepository, mockSqlDataStorage);
+                mockView, mockRoomRepository, mockUserRepository, mockCalendarRepository, null);
     }
 
     @Test

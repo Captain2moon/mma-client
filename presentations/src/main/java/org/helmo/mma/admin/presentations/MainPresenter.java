@@ -9,7 +9,6 @@ import org.helmo.mma.admin.presentations.menu.*;
 import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.domains.repository.*;
 
-import java.sql.Connection;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -37,7 +36,7 @@ public class MainPresenter {
      * @param userRepository dépot des users
      */
     public MainPresenter(View mainView, RoomRepository roomRepository, UserRepository userRepository,
-                         CalendarRepository calandarRepository, ServiceRepository serviceRepository, SqlDataStorage dataStorage) throws ReadException {
+                         CalendarRepository calandarRepository, SqlDataStorage dataStorage) throws ReadException {
 
         this.mainView = Objects.requireNonNull(mainView);
         this.calendarRepository = Objects.requireNonNull(calandarRepository);
@@ -46,7 +45,7 @@ public class MainPresenter {
 
         createUserRoom(userRepository, roomRepository);
         Set<Event> events = calandarRepository.read();
-        List<String> service = serviceRepository == null ? Collections.emptyList() : serviceRepository.readAll();
+        List<String> service = dataStorage == null ? Collections.emptyList() : dataStorage.getServiceRepository().readAll();
 
 
         allRoom.initEventToRoom(events);
