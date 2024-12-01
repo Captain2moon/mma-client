@@ -12,7 +12,7 @@ import java.util.List;
 
 public class ReservationService {
     private final SqlDataStorage storage;
-    private final Logger LOGGER = LogManager.getLogger();
+    private static final Logger LOGGER = LogManager.getLogger();
 
     public ReservationService(SqlDataStorage storage) {
         this.storage = storage;

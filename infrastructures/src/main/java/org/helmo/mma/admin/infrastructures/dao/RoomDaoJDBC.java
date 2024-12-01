@@ -23,7 +23,7 @@ import java.util.Set;
  */
 public class RoomDaoJDBC implements RoomRepository {
     private final Connection connection;
-    private final Logger LOOGER = LogManager.getLogger();
+    private static final Logger LOOGER = LogManager.getLogger();
 
     /**
      * Constructs a new {@code RoomDaoJDBC} instance with the specified database connection.

@@ -23,7 +23,7 @@ import java.util.Set;
  */
 public class ServiceDaoJDBC implements ServiceRepository {
     private final Connection connection;
-    private final Logger LOOGER = LogManager.getLogger();
+    private static final Logger LOOGER = LogManager.getLogger();
 
     /**
      * Constructs a new {@code ServiceDaoJDBC} instance with the specified database connection.

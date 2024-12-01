@@ -21,7 +21,7 @@ import java.util.Set;
  */
 public class UserDaoJDBC implements UserRepository {
     private final Connection connection;
-    private final static Logger LOOGER = LogManager.getLogger();
+    private static final Logger LOOGER = LogManager.getLogger();
 
     /**
      * Constructs a UserDaoJDBC instance with the specified database connection.

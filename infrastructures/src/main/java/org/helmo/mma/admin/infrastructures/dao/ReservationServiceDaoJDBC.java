@@ -11,7 +11,7 @@ import java.sql.SQLException;
 
 public class ReservationServiceDaoJDBC implements ReservationServiceRepository {
     private final Connection connection;
-    private final Logger LOGGER = LogManager.getLogger();
+    private static final Logger LOGGER = LogManager.getLogger();
 
     public ReservationServiceDaoJDBC(Connection connection) {
         this.connection = connection;

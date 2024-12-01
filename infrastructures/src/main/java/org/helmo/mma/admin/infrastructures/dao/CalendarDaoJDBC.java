@@ -24,7 +24,7 @@ import java.util.Set;
  */
 public class CalendarDaoJDBC implements ReservationBD {
     private final Connection connection;
-    private final Logger LOOGER = LogManager.getLogger();
+    private static final Logger LOOGER = LogManager.getLogger();
 
     /**
      * Constructs a new {@code CalendarDaoJDBC} instance with the specified database connection.
