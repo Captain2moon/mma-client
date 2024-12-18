@@ -14,6 +14,7 @@ import org.helmo.mma.admin.infrastructures.repository.service.IcsEventService;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
@@ -59,7 +60,7 @@ public class IcsCalendarRepository implements CalendarRepository {
     }
 
     private void writeRepository() throws WriteFileException {
-        try (BufferedWriter writer = Files.newBufferedWriter(path)) {
+        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
             writer.write(calendar.toString());
         } catch (IOException e) {
             LOGGER.error("Erreur da l'écriture du fichier");
@@ -72,7 +73,7 @@ public class IcsCalendarRepository implements CalendarRepository {
         Set<Event> events = new HashSet<>();
 
 
-        try (BufferedReader fileCalandar = Files.newBufferedReader(path)){
+        try (BufferedReader fileCalandar = Files.newBufferedReader(path, StandardCharsets.UTF_8)){
                 icsEventService.extractEventFile(fileCalandar, events);
         } catch (IOException | ParserException e) {
             throw new ReadException(

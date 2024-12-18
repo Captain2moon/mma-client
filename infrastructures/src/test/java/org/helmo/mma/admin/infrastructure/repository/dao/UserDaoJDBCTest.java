@@ -21,7 +21,7 @@ public class UserDaoJDBCTest {
 
     @BeforeEach
     public void Setup() throws Exception {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://192.168.132.200:13306/Q230182", "Q230182", "0182");
+        Connection connection = DriverManager.getConnection("jdbc:sqlite:src\\test\\resources\\dbTest.sqlite");
 
         userDao = new UserDaoJDBC(connection);
     }

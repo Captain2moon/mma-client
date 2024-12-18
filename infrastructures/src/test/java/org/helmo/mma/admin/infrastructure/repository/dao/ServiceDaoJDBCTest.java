@@ -10,16 +10,29 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ServiceDaoJDBCTest {
     private ServiceRepository serviceDao;
 
     @BeforeEach
     public void setUp() throws Exception {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://192.168.132.200:13306/Q230182", "Q230182", "0182");
+        Connection connection = DriverManager.getConnection("jdbc:sqlite:src\\test\\resources\\dbTest.sqlite");
 
         serviceDao = new ServiceDaoJDBC(connection);
+    }
+
+    @Test
+    public void ShouldAllService_WhenCallReadAll() throws Exception {
+        var service = serviceDao.readAll();
+
+        assertEquals(4, service.size());
+    }
+
+    @Test
+    public void ShouldExistIdService_WhenisIdExist() throws Exception {
+        var result = serviceDao.isIdExist(2);
+
+        assertTrue(result);
     }
 }

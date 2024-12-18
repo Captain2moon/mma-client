@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -114,8 +115,8 @@ public class IcsCalendarRepositoryTests {
     }
 
     private void initEvent() throws Exception {
-        Files.write(path,
-                """
+        try (var writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)){
+            writer.write("""
                 BEGIN:VCALENDAR
                 VERSION:2.0
                 PRODID:-//Example Corp//Calendar App//EN
@@ -130,7 +131,8 @@ public class IcsCalendarRepositoryTests {
                 LOCATION:LC1
                 END:VEVENT
                 END:VCALENDAR
-                """.getBytes());
+                """);
+        }
     }
 
 

@@ -19,7 +19,7 @@ public class RoomDaoJDBCTest {
 
     @BeforeEach
     public void setUp() throws Exception {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://192.168.132.200:13306/Q230182", "Q230182", "0182");
+        Connection connection = DriverManager.getConnection("jdbc:sqlite:src\\test\\resources\\dbTest.sqlite");
 
         roomDao = new RoomDaoJDBC(connection);
     }

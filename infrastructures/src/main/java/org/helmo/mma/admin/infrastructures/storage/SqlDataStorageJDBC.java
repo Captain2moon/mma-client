@@ -18,8 +18,8 @@ import java.sql.SQLException;
 public class SqlDataStorageJDBC implements SqlDataStorage {
     private final Connection connection;
     private final ReservationBD calendarRepository;
-    private final ReservationServiceRepository ReservationServiceRepository;
-    private final ServiceRepository ServiceRepository;
+    private final ReservationServiceRepository reservationServiceRepository;
+    private final ServiceRepository serviceRepository;
 
     /**
      * Constructs a new {@code SqlDataStorageJDBC} instance with the given SQL connection.
@@ -30,8 +30,8 @@ public class SqlDataStorageJDBC implements SqlDataStorage {
     public SqlDataStorageJDBC(Connection connection) {
         this.connection = connection;
         this.calendarRepository = new CalendarDaoJDBC(connection);
-        this.ReservationServiceRepository = new ReservationServiceDaoJDBC(connection);
-        this.ServiceRepository = new ServiceDaoJDBC(connection);
+        this.reservationServiceRepository = new ReservationServiceDaoJDBC(connection);
+        this.serviceRepository = new ServiceDaoJDBC(connection);
     }
 
 
@@ -50,12 +50,12 @@ public class SqlDataStorageJDBC implements SqlDataStorage {
     @Override
 
     public ReservationServiceRepository getReservationServiceRepository() {
-        return ReservationServiceRepository;
+        return reservationServiceRepository;
     }
 
     @Override
     public ServiceRepository getServiceRepository() {
-        return ServiceRepository;
+        return serviceRepository;
     }
 
     @Override
