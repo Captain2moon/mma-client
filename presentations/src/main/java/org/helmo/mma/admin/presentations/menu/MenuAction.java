@@ -1,5 +1,7 @@
 package org.helmo.mma.admin.presentations.menu;
 
+import org.helmo.mma.admin.domains.exception.DataBaseException;
+
 /**
  * Represents an action that can be executed from the menu.
  * <p>
@@ -17,5 +19,5 @@ public interface MenuAction {
      * or performing some business logic.
      * </p>
      */
-    void execute();
+    void execute() throws DataBaseException;
 }

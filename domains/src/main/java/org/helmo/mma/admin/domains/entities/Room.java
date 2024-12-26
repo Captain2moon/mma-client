@@ -5,6 +5,7 @@ import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.service.Users;
 
+import java.io.Console;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -105,7 +106,7 @@ public class Room {
      * @return un string composée de la salle et de sa capacité, de la date et de l'heure de débus et de fin, de la
      * déscription et du responsable avec son matricule et son email
      */
-    public String getEvent (String[] data, Users allUser) {
+    public String getEvent (String[] data, Users allUser, List<String> services) {
         IdRoom idRoomEvent = new IdRoom(data[1]);
         LocalDate date = LocalDate.parse(data[0]);
         LocalTime time = LocalTime.parse(data[2]);
@@ -114,7 +115,7 @@ public class Room {
 
         for (Event event : events) {
             if (event.idRoom().equals(idRoomEvent) && event.isBetweenButNotEnd(dateTime)) {
-                return createMessageReservation(event, allUser);
+                return createMessageReservation(event, allUser, services);
             }
         }
 
@@ -167,16 +168,17 @@ public class Room {
                 .toList();
     }
 
-    private String createMessageReservation(Event event, Users allUser) {
+    private String createMessageReservation(Event event, Users allUser, List<String> services) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh 'h' mm");
         User user = allUser.getUser(event.matricule());
 
-        return
+        String mesReservation =
         """
-        Salle : %s (Cap. %d)
+        
+        Salle: %s (Cap. %d)
         %s, de %s a %s
-        Description : %s
-        Responsable : %s (%s, %s)
+        Description: %s
+        Responsable: %s (%s, %s)
         """.formatted(
                 name,
                 capacity,
@@ -188,6 +190,11 @@ public class Room {
                 user.getMatricule().getUserMatricule(),
                 user.getEmail()
         );
+
+        String service = !services.isEmpty() ? "Service: %s".formatted(String.join(", ", services)) : "";
+
+        return mesReservation + service;
+
     }
 
     private boolean isBetween(LocalDateTime dateTime, Event event) {

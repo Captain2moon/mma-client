@@ -102,10 +102,10 @@ public class AllRoom implements Rooms {
     }
 
     @Override
-    public String getEvent(String[] data, Users allUser) {
+    public String getEvent(String[] data, Users allUser, List<String> services) {
         Room room = getRoom(new IdRoom(data[1]));
 
-        return room.getEvent(data, allUser);
+        return room.getEvent(data, allUser, services);
     }
 
 }

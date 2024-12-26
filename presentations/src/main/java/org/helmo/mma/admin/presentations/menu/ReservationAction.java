@@ -20,7 +20,6 @@ import java.util.Set;
 public class ReservationAction implements MenuAction {
     private final ReservationService reservationService;
     private final CalendarRepository calendarRepository;
-    private final SqlDataStorage dataStorage;
 
     private final MainPresenter mainPresenter;
 
@@ -35,17 +34,16 @@ public class ReservationAction implements MenuAction {
      * @param mainPresenter the main presenter for handling view updates.
      */
     public ReservationAction(ReservationService reservation, CalendarRepository calendarRepository, List<String> service,
-                             MainPresenter mainPresenter, SqlDataStorage dataStorage) {
+                             MainPresenter mainPresenter) {
         this.reservationService = reservation;
         this.calendarRepository = calendarRepository;
         this.mainPresenter = mainPresenter;
         this.service = service;
-        this.dataStorage = dataStorage;
     }
 
 
     @Override
     public void execute() {
-        reservationService.encoderReservation(calendarRepository, mainPresenter, service, dataStorage);
+        reservationService.encoderReservation(calendarRepository, mainPresenter, service);
     }
 }

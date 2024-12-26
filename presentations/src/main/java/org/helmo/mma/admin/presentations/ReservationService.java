@@ -11,10 +11,7 @@ import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.view.View;
 import org.helmo.mma.admin.presentations.view.model.ProposalReservation;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -24,6 +21,7 @@ public class ReservationService {
     private final View mainView;
     private final Rooms allRoom;
     private final Users allUser;
+    private final SqlDataStorage dataStorage;
 
     /**
      * Inisialise la classe
@@ -31,10 +29,11 @@ public class ReservationService {
      * @param allRoom l'ensemble des piéces
      * @param allUsers l'ensemble des utilisateurs
      */
-    public ReservationService(View mainView, Rooms allRoom, Users allUsers) {
+    public ReservationService(View mainView, Rooms allRoom, Users allUsers, SqlDataStorage dataStorage) {
         this.mainView = mainView;
         this.allRoom = allRoom;
         this.allUser = allUsers;
+        this.dataStorage = dataStorage;
     }
 
     /**
@@ -46,7 +45,7 @@ public class ReservationService {
      * @throws IllegalTimeException lancé si une erreur est détecter au niveau des heures
      */
     public void encoderReservation(CalendarRepository calendarRepository, MainPresenter presenter,
-                                   List<String> services, SqlDataStorage dataStorage) {
+                                   List<String> services) {
         try {
             List<String> numByService = new ArrayList<>();
             int i = 1;
@@ -70,10 +69,15 @@ public class ReservationService {
     /**
      * Recherche une réservation
      */
-    public void searchReservation() {
+    public void searchReservation() throws DataBaseException {
         String[] data = mainView.encoderReservationRecherche();
+        org.helmo.mma.admin.domains.service.ReservationService reservationService =
+                new org.helmo.mma.admin.domains.service.ReservationService(dataStorage);
 
-        mainView.show(allRoom.getEvent(data, allUser));
+        List<String> services = dataStorage == null ?
+                Collections.emptyList() : reservationService.getServicesForReservation(data);
+
+        mainView.show(allRoom.getEvent(data, allUser, services));
     }
 
     /**

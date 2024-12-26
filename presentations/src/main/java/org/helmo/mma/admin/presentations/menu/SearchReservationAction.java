@@ -1,5 +1,6 @@
 package org.helmo.mma.admin.presentations.menu;
 
+import org.helmo.mma.admin.domains.exception.DataBaseException;
 import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.presentations.ReservationService;
 
@@ -27,7 +28,7 @@ public class SearchReservationAction implements MenuAction {
     }
 
     @Override
-    public void execute() {
+    public void execute() throws DataBaseException {
         reservationService.searchReservation();
         presenter.createCalandar();
     }

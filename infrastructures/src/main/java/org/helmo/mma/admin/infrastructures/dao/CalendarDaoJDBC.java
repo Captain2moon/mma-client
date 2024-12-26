@@ -84,19 +84,34 @@ public class CalendarDaoJDBC implements ReservationBD {
         String query = "SELECT * FROM Reservation WHERE Id_Room = ? AND _start = ? AND _end = ?";
 
         try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
-            preparedStatement.setString(1, idRoom);
-            preparedStatement.setTimestamp(2, Timestamp.valueOf(start));
-            preparedStatement.setTimestamp(3, Timestamp.valueOf(end));
-            try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                if (resultSet.next()) {
-                    return resultSet.getInt("id_reservation");
-                }
-            }
+            return getIdInReservationTable(idRoom, start, end, preparedStatement);
         } catch (SQLException e) {
             LOOGER.error(e.getMessage());
             throw new ReadException("Une erreur lors de la lecture du la table  \"Reservation\" est survenu", e);
         }
+    }
 
+    @Override
+    public int getID(String idRoom, LocalDateTime start) throws ReadException {
+        String query = "SELECT * FROM Reservation WHERE Id_Room = ? AND ? >= _start \n AND ? <= _end;";
+
+        try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+            return getIdInReservationTable(idRoom, start, start, preparedStatement);
+        } catch (SQLException e) {
+            LOOGER.error(e.getMessage());
+            throw new ReadException("Une erreur lors de la lecture du la table  \"Reservation\" est survenu", e);
+        }
+    }
+
+    private static int getIdInReservationTable(String idRoom, LocalDateTime firstTime, LocalDateTime secondTime, PreparedStatement preparedStatement) throws SQLException {
+        preparedStatement.setString(1, idRoom);
+        preparedStatement.setTimestamp(2, Timestamp.valueOf(firstTime));
+        preparedStatement.setTimestamp(3, Timestamp.valueOf(secondTime));
+        try (ResultSet resultSet = preparedStatement.executeQuery()) {
+            if (resultSet.next()) {
+                return resultSet.getInt("id_reservation");
+            }
+        }
         return -1;
     }
 }

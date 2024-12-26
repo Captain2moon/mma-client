@@ -101,6 +101,6 @@ public interface Rooms {
      * @return un string correspondant à l'event (la salle, la date et heure de débus et de fin et
      * le responsable
      */
-    String getEvent(String[] data, Users allUser);
+    String getEvent(String[] data, Users allUser, List<String> services);
 
 }

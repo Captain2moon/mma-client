@@ -72,4 +72,42 @@ public class CalendarDaoJDBCTest {
         assertEquals(1, id);
         dataStorage.rollbackTransaction();
     }
+
+    @Test
+    public void ShouldId1_WhenCallgetIdWithoutEndDate() throws Exception {
+        Event event = new Event(
+                new IdRoom("LC1"),
+                new Matricule("A123456"),
+                LocalDateTime.of(2048, 11, 22, 10, 0),
+                LocalDateTime.of(2048, 11, 22, 12, 30),
+                "c'est un test",
+                "c'est un test"
+        );
+        SqlDataStorage dataStorage = new SqlDataStorageJDBC(connection);
+        dataStorage.beginTransaction();
+        dataStorage.getCalendarRepository().addEvent(event, null, null);
+
+        var id = calendarDao.getID("LC1",
+                LocalDateTime.of(2048, 11, 22, 10, 0));
+
+        assertEquals(1, id);
+        dataStorage.rollbackTransaction();
+    }
+
+    @Test
+    public void ShouldMinusOne_WhenCallgetIdWithNoReservation() throws Exception {
+        var id = calendarDao.getID("LC1",
+                LocalDateTime.of(2048, 11, 22, 10, 0));
+
+        assertEquals(-1, id);
+    }
+
+    @Test
+    public void ShouldMinusOne_WhenCallgetIdWithNoReservation2() throws Exception {
+        var id = calendarDao.getID("LC1",
+                LocalDateTime.of(2048, 11, 22, 10, 0),
+                LocalDateTime.of(2048, 11, 22, 12, 30));
+
+        assertEquals(-1, id);
+    }
 }

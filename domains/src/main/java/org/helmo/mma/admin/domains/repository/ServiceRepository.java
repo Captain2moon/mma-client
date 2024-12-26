@@ -16,4 +16,6 @@ import java.util.Set;
 public interface ServiceRepository {
     List<String> readAll() throws ReadException;
     boolean isIdExist(int id) throws ReadException;
+
+    String getLabel(int idService) throws ReadException;
 }

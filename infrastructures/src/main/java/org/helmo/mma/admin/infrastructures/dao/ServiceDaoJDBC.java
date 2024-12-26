@@ -66,4 +66,23 @@ public class ServiceDaoJDBC implements ServiceRepository {
             throw new ReadException("Une erreur lors de la lecture du la table  \"Service\" est survenu", e);
         }
     }
+
+    @Override
+    public String getLabel(int idService) throws ReadException {
+        String query = "SELECT * FROM Service WHERE id_service = ?";
+
+        try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+            preparedStatement.setInt(1, idService);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getString("Label");
+                }
+            }
+        } catch (SQLException e) {
+            LOOGER.error(e.getMessage());
+            throw new ReadException("Une erreur lors de la lecture du la table  \"Service\" est survenu", e);
+        }
+
+        return "";
+    }
 }

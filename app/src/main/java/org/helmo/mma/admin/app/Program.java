@@ -19,6 +19,7 @@ import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Arrays;
 
 
 public class Program {
@@ -31,10 +32,12 @@ public class Program {
             } else if (pathStr[0].equals("BD")) {
                 createAppForBd(pathStr, mainView);
             }
-        } catch (OptionException |NullPointerException e) {
+        } catch (OptionException | NullPointerException e) {
             mainView.show("argument requis dir manquant ou incorrect");
         } catch (IllegalArgumentException | CreateFileException | ReadException | IllegalStateException | SQLException e) {
             mainView.show(e.getMessage());
+        } catch (Exception e) {
+
         }
     }
 

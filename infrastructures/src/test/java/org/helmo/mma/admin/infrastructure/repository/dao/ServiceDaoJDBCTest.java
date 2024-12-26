@@ -14,10 +14,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ServiceDaoJDBCTest {
     private ServiceRepository serviceDao;
+    private Connection connection;
 
     @BeforeEach
     public void setUp() throws Exception {
-        Connection connection = DriverManager.getConnection("jdbc:sqlite:src\\test\\resources\\dbTest.sqlite");
+        this.connection = DriverManager.getConnection("jdbc:sqlite:src\\test\\resources\\dbTest.sqlite");
 
         serviceDao = new ServiceDaoJDBC(connection);
     }
@@ -34,5 +35,46 @@ public class ServiceDaoJDBCTest {
         var result = serviceDao.isIdExist(2);
 
         assertTrue(result);
+    }
+
+    @Test
+    public void ShouldProjecteur_WhenIdIsThree() throws Exception {
+        var id = 3;
+        var service = "Projecteur";
+
+        var result = serviceDao.getLabel(id);
+
+        assertEquals(service, result);
+    }
+
+    @Test
+    public void ShouldEmptyString_WhenIdIsOneHundred() throws Exception {
+        var id = 100;
+        var service = "";
+
+        var result = serviceDao.getLabel(id);
+
+        assertEquals(service, result);
+    }
+
+    @Test
+    public void ShouldReadExeption_WhenCallReadAllAndConnectionIsClose () throws SQLException {
+        connection.close();
+
+        assertThrows(ReadException.class, () -> serviceDao.readAll());
+    }
+
+    @Test
+    public void ShouldReadExeption_WhenCallIsIdExistAndConnectionIsClose() throws SQLException {
+        connection.close();
+
+        assertThrows(ReadException.class, () -> serviceDao.isIdExist(1));
+    }
+
+    @Test
+    public void ShouldReadExeption_WhenCallGetLabelAndConnectionIsClose() throws SQLException {
+        connection.close();
+
+        assertThrows(ReadException.class, () -> serviceDao.getLabel(1));
     }
 }

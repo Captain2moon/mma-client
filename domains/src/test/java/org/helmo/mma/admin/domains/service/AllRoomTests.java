@@ -237,18 +237,20 @@ public class AllRoomTests {
             testRoom.add(event);
         }
         String[] data = {"2024-10-23", "LC1", "11:00"};
+        List<String> services = new ArrayList<>();
         AllRoom rooms = new AllRoom(setRoom);
 
-        String result = rooms.getEvent(data, allUsers);
-        String expected = """
-                Salle : Learning Center 1 (Cap. 20)
+        String result = rooms.getEvent(data, allUsers, services);
+        String expected =
+                """
+                
+                Salle: Learning Center 1 (Cap. 20)
                 2024-10-23, de 10 h 00 a 12 h 00
-                Description : Description de l'événement
-                Responsable : John Doe (Q230182, j.doe@helmo.be)
+                Description: Description de l'événement
+                Responsable: John Doe (Q230182, j.doe@helmo.be)
                 """;
 
         assertEquals(expected, result);
     }
-
 
 }

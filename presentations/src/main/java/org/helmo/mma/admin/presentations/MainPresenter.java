@@ -3,6 +3,7 @@ package org.helmo.mma.admin.presentations;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
+import org.helmo.mma.admin.domains.exception.DataBaseException;
 import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.service.*;
 import org.helmo.mma.admin.presentations.menu.*;
@@ -51,8 +52,8 @@ public class MainPresenter {
         allRoom.initEventToRoom(events);
 
         this.date = LocalDate.now();
-        reservationService = new ReservationService(mainView, allRoom, allUser);
-        initMenu(service, dataStorage);
+        reservationService = new ReservationService(mainView, allRoom, allUser, dataStorage);
+        initMenu(service);
         onEnter();
     }
 
@@ -75,13 +76,18 @@ public class MainPresenter {
      *
      * @param choix le choix de l'utilisateur
      */
-    public void gestionMenu(int choix) {
-        MenuAction action = menuActions.get(choix);
-        if (action != null) {
-            action.execute();
-        }  else {
-            throw new IllegalStateException("Unexpected value: " + choix);
+    public void gestionMenu(int choix){
+        try{
+            MenuAction action = menuActions.get(choix);
+            if (action != null) {
+                action.execute();
+            }  else {
+                throw new IllegalStateException("Unexpected value: " + choix);
+            }
+        } catch (DataBaseException e) {
+            mainView.show(e.getMessage());
         }
+
     }
 
     /**
@@ -126,9 +132,9 @@ public class MainPresenter {
     }
 
 
-    private void initMenu(List<String> service, SqlDataStorage dataStorage) {
+    private void initMenu(List<String> service) {
         menuActions.put(1, new ChooseDateAction(this, mainView));
-        menuActions.put(2, new ReservationAction(reservationService, calendarRepository, service,  this, dataStorage));
+        menuActions.put(2, new ReservationAction(reservationService, calendarRepository, service,  this));
         menuActions.put(3, new SearchReservationAction(reservationService, this));
         menuActions.put(4, new SearchReservationPotentielAction(reservationService, this));
         menuActions.put(5, new ExitAction(mainView));

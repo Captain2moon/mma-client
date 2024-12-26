@@ -11,6 +11,8 @@ import java.util.Set;
 public interface ReservationBD extends CalendarRepository{
     int getID(String idRoom, LocalDateTime start, LocalDateTime end) throws ReadException;
 
+    int getID(String idRoom, LocalDateTime start) throws ReadException;
+
     @Override
     Set<Event> read() throws ReadException;
 

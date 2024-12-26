@@ -74,7 +74,7 @@ public class MainPresenterTest {
     }
 
     @Test
-    void givenChoixEgal2_whenCallGestionMenu_ThenAddEvent() {
+    void givenChoixEgal2_whenCallGestionMenu_ThenAddEvent() throws Exception {
         int choix = 2;
         String[] mockReservationData = {
                 "LC1",

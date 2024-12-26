@@ -8,6 +8,11 @@ import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.exception.WriteFileException;
 import org.helmo.mma.admin.domains.repository.SqlDataStorage;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class ReservationService {
@@ -38,5 +43,26 @@ public class ReservationService {
             LOGGER.error(e.getMessage());
             throw new DataBaseException("La transaction à échoué: \n" + e.getMessage());
         }
+    }
+
+    public List<String> getServicesForReservation(String[] data) throws DataBaseException {
+        List<String> services = new ArrayList<>();
+
+        try {
+            String idRoom = data[1];
+            LocalDateTime start = LocalDateTime.of(LocalDate.parse(data[0]), LocalTime.parse(data[2]));
+
+            int idReservation = storage.getCalendarRepository().getID(idRoom, start);
+            List<Integer> idService = storage.getReservationServiceRepository().getServices(idReservation);
+            for (var id_service : idService) {
+                services.add(storage.getServiceRepository().getLabel(id_service));
+            }
+
+        } catch (ReadException e) {
+            LOGGER.error(e.getMessage());
+            throw new DataBaseException("La transaction à échoué: \n" + e.getMessage());
+        }
+
+        return services;
     }
 }
