@@ -28,8 +28,6 @@ import java.util.*;
 public class CsvUserRepository implements UserRepository {
     private final Path path;
 
-    private static final Logger LOGGER = LogManager.getLogger();
-
     /**
      * Crée une instance de {@link CsvUserRepository} avec le chemin spécifié du fichier CSV
      *

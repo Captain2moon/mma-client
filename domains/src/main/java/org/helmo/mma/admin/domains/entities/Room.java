@@ -24,8 +24,6 @@ import java.util.*;
  * @author Jason Engels
  */
 public class Room {
-    private static final Logger LOGGER = LogManager.getLogger();
-
     private final IdRoom idRoom;
     private final String name;
     private final int capacity;

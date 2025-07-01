@@ -32,7 +32,7 @@ public class IcsCalendarRepository implements CalendarRepository {
     private final IcsEventService icsEventService;
 
     /**
-     * Inisialiser un IcsCalandareRepository
+     * Initialiser un IcsCalandareRepository
      *
      * @param path le path du fichier
      */

@@ -26,8 +26,6 @@ import java.util.Set;
  * Service qui crée le calendrier d'évenement à partir du ical4j
  */
 public class IcsEventService {
-    private static final Logger LOGGER = LogManager.getLogger();
-
     /**
      * Crée un Vevent qui représent l'évenement à ajouter au calendrier
      * @param event l'évenement

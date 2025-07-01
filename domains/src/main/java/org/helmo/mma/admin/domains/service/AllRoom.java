@@ -20,8 +20,6 @@ import java.util.stream.Collectors;
  * @version 1.0
  */
 public class AllRoom implements Rooms {
-    private static final Logger LOGGER = LogManager.getLogger();
-
     private final Map<IdRoom, Room> rooms;
 
     /**

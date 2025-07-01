@@ -23,13 +23,17 @@ import java.util.Arrays;
 
 
 public class Program {
+
+    private static final String FICHIER = "Fichier";
+    private static final String BD = "BD";
+
     public static void main(String[] args) {
         MainView mainView = new MainView();
         try {
             String[] pathStr = mainView.checkArgument(args);
-            if (pathStr[0].equals("Fichier")) {
+            if (pathStr[0].equals(FICHIER)) {
                 createAppForFile(pathStr, mainView);
-            } else if (pathStr[0].equals("BD")) {
+            } else if (pathStr[0].equals(BD)) {
                 createAppForBd(pathStr, mainView);
             }
         } catch (OptionException | NullPointerException e) {
@@ -37,7 +41,7 @@ public class Program {
         } catch (IllegalArgumentException | CreateFileException | ReadException | IllegalStateException | SQLException e) {
             mainView.show(e.getMessage());
         } catch (Exception e) {
-
+            mainView.show("Une erreur est survenue");
         }
     }
 
@@ -50,15 +54,20 @@ public class Program {
         String matricule = itemConnection[1].split("=")[1].toUpperCase();
         String mdp = itemConnection[2].split("=")[1];
 
+        attemptMainPresenterInitialization(mainView, mdp, matricule, urlBd);
+    }
+
+    private static void attemptMainPresenterInitialization(MainView mainView, String mdp, String matricule, String urlBd) throws SQLException, ReadException {
         if (!mdp.equals(matricule.substring(3))) {
             mainView.show("Mot de passe incorrect");
         } else {
-            Connection connection = DriverManager.getConnection(urlBd, matricule, mdp);
-            RoomRepository roomRepository = new RoomDaoJDBC(connection);
-            UserRepository userRepository = new UserDaoJDBC(connection);
-            CalendarRepository calendarRepository = new CalendarDaoJDBC(connection);
-            SqlDataStorage dataStorage = new SqlDataStorageJDBC(connection);
-            new MainPresenter(mainView, roomRepository, userRepository, calendarRepository, dataStorage);
+            try (Connection connection = DriverManager.getConnection(urlBd, matricule, mdp)) {
+                RoomRepository roomRepository = new RoomDaoJDBC(connection);
+                UserRepository userRepository = new UserDaoJDBC(connection);
+                CalendarRepository calendarRepository = new CalendarDaoJDBC(connection);
+                SqlDataStorage dataStorage = new SqlDataStorageJDBC(connection);
+                new MainPresenter(mainView, roomRepository, userRepository, calendarRepository, dataStorage);
+            }
         }
     }
 
