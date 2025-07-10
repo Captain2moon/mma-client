@@ -4,7 +4,6 @@ package org.helmo.mma.admin.domains.service;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
-import org.helmo.mma.admin.domains.objet_value.Matricule;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -103,4 +102,5 @@ public interface Rooms {
      */
     String getEvent(String[] data, Users allUser, List<String> services);
 
+    List<Event> getAllEventsInPeriod(IdRoom id, LocalDate start, LocalDate end);
 }

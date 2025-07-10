@@ -32,8 +32,14 @@ public class MainPresenterTest {
     private RoomRepository mockRoomRepository;
     @Mock
     private UserRepository mockUserRepository;
+
     @Mock
-    private Request request;
+    private ServiceRepository mockServiceRepository;
+    @Mock
+    private SqlDataStorage mockSqlDataStorage;
+
+    @Mock
+    private ExportRepository mockExport;
 
     MainPresenter presenter;
 
@@ -49,8 +55,10 @@ public class MainPresenterTest {
         ));
         when(mockCalendarRepository.read()).thenReturn(Collections.emptySet());
 
+        when(mockSqlDataStorage.getServiceRepository()).thenReturn(mockServiceRepository);
+
         this.presenter = new MainPresenter(
-                mockView, mockRoomRepository, mockUserRepository, mockCalendarRepository, null);
+                mockView, mockRoomRepository, mockUserRepository, mockExport, mockCalendarRepository, mockSqlDataStorage);
     }
 
     @Test
@@ -109,8 +117,8 @@ public class MainPresenterTest {
     }
 
     @Test
-    void givenChoixEgal5_whenCallGestionMenu_thenExit() throws Exception {
-        int choix = 5;
+    void givenChoixEgal6_whenCallGestionMenu_thenExit() throws Exception {
+        int choix = 6;
 
         presenter.gestionMenu(choix);
 
@@ -138,8 +146,8 @@ public class MainPresenterTest {
     // Test incorrect
 
     @Test
-    void givenChoix6_whenCallIsChoiceRight_thenReturnFalse() throws Exception {
-        int choix = 6;
+    void givenChoix7_whenCallIsChoiceRight_thenReturnFalse() throws Exception {
+        int choix = 7;
 
         boolean result = presenter.isChoiseRigh(choix);
 

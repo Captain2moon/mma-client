@@ -149,7 +149,8 @@ public class MainView implements View {
                 2. Reserver
                 3. Rechercher une reservation
                 4. Trouver une potentiel reservation
-                5. Quitter
+                5. Exporter un fichier des salles occupées
+                6. Quitter
                 
                 Quels option voulez-vous activez: 
                 
@@ -185,8 +186,8 @@ public class MainView implements View {
         List<String> idService = new ArrayList<>();
         checkExistUserRoom(dataReservation);
 
-        dataReservation[2] = addDate("Indiquer la date et heure de debut (yyyy-mm-ddThh:mm): ");
-        dataReservation[3] = addDate("Indiquer la date et heure de fin (yyyy-mm-ddThh:mm): ");
+        dataReservation[2] = addDateWithHour("Indiquer la date et heure de debut (yyyy-mm-ddThh:mm): ");
+        dataReservation[3] = addDateWithHour("Indiquer la date et heure de fin (yyyy-mm-ddThh:mm): ");
 
         System.out.println("Indiquer la description: ");
         dataReservation[4] = SCANNER.nextLine();
@@ -196,6 +197,25 @@ public class MainView implements View {
         getService(listService, idService);
 
         return mergeArrayReservationService(idService, dataReservation);
+    }
+
+    @Override
+    public List<String> exportData() {
+       List<String> dataExport = new ArrayList<>(4);
+
+       System.out.println("Indiquer la salle (exemple: A00)");
+       String room = SCANNER.nextLine().toUpperCase();
+       while(!room.matches("^[A-Z]{2}\\d$") ||!presenter.existIdRoom(room)) {
+           System.out.println("Salle inconnu: ");
+           room = SCANNER.nextLine().toUpperCase();
+       }
+       dataExport.add(room);
+       dataExport.add(addDate("Indiquer la date et heure de debut (yyyy-mm-dd): "));
+       dataExport.add(addDate("Indiquer la date et heure de fin (yyyy-mm-dd): "));
+
+       System.out.println("Indiquer le chemin du fichier (chemin absolue): ");
+       dataExport.add(SCANNER.nextLine().toLowerCase());
+       return dataExport;
     }
 
     private String[] mergeArrayReservationService(List<String> idService, String[] dataReservation) {
@@ -262,12 +282,22 @@ public class MainView implements View {
         }
     }
 
-    private String addDate(String message) {
+    private String addDateWithHour(String message) {
         String date;
         do {
             System.out.println(message);
             date = SCANNER.nextLine();
         } while (!date.matches("^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):([0-5]\\d)$"));
+
+        return date;
+    }
+
+    private String addDate(String message) {
+        String date;
+        do {
+            System.out.println(message);
+            date = SCANNER.nextLine();
+        } while (!date.matches("(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])"));
 
         return date;
     }

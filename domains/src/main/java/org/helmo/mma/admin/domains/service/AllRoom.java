@@ -1,7 +1,5 @@
 package org.helmo.mma.admin.domains.service;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
@@ -104,6 +102,12 @@ public class AllRoom implements Rooms {
         Room room = getRoom(new IdRoom(data[1]));
 
         return room.getEvent(data, allUser, services);
+    }
+
+    @Override
+    public List<Event> getAllEventsInPeriod(IdRoom id, LocalDate start, LocalDate end) {
+        Room room = getRoom(id);
+        return room.getAllEventsInPeriod(start, end);
     }
 
 }

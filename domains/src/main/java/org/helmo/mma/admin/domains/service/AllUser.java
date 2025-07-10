@@ -57,4 +57,11 @@ public class AllUser implements Users {
 
         return dataUser;
     }
+
+    @Override
+    public Map<Matricule, User> getUsers(Set<Matricule> matricules) {
+        return users.entrySet().stream()
+                .filter(entry -> matricules.contains(entry.getKey()))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
 }

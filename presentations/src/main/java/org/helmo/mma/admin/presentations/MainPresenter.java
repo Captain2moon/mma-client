@@ -20,6 +20,8 @@ import java.util.*;
 public class MainPresenter {
     private final View mainView;
     private final CalendarRepository calendarRepository;
+
+    private final ExportRepository exportRepository;
     private final ReservationService reservationService;
     private final Map<Integer, MenuAction> menuActions = new HashMap<>();
 
@@ -36,11 +38,12 @@ public class MainPresenter {
      * @param roomRepository le dépot des room
      * @param userRepository dépot des users
      */
-    public MainPresenter(View mainView, RoomRepository roomRepository, UserRepository userRepository,
+    public MainPresenter(View mainView, RoomRepository roomRepository, UserRepository userRepository, ExportRepository exportRepository,
                          CalendarRepository calandarRepository, SqlDataStorage dataStorage) throws ReadException {
 
         this.mainView = Objects.requireNonNull(mainView);
         this.calendarRepository = Objects.requireNonNull(calandarRepository);
+        this.exportRepository = Objects.requireNonNull(exportRepository);
         Objects.requireNonNull(roomRepository);
         Objects.requireNonNull(userRepository);
 
@@ -53,7 +56,7 @@ public class MainPresenter {
 
         this.date = LocalDate.now();
         reservationService = new ReservationService(mainView, allRoom, allUser, dataStorage);
-        initMenu(service);
+        initMenu(service, dataStorage);
         onEnter();
     }
 
@@ -64,7 +67,7 @@ public class MainPresenter {
      * @return true si le choix est égal à une valeur autorisé
      */
     public boolean isChoiseRigh(int choix) {
-        return choix >= 1 && choix <= 5;
+        return choix >= 1 && choix <= 6;
     }
 
     public void setDate(LocalDate date) {
@@ -132,12 +135,13 @@ public class MainPresenter {
     }
 
 
-    private void initMenu(List<String> service) {
+    private void initMenu(List<String> service, SqlDataStorage dataStorage) throws ReadException {
         menuActions.put(1, new ChooseDateAction(this, mainView));
         menuActions.put(2, new ReservationAction(reservationService, calendarRepository, service,  this));
         menuActions.put(3, new SearchReservationAction(reservationService, this));
         menuActions.put(4, new SearchReservationPotentielAction(reservationService, this));
-        menuActions.put(5, new ExitAction(mainView));
+        menuActions.put(5, new ExportAction(this, mainView, allRoom, allUser, dataStorage, exportRepository));
+        menuActions.put(6, new ExitAction(mainView));
     }
 
 

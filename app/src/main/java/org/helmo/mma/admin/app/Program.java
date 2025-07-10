@@ -11,6 +11,7 @@ import org.helmo.mma.admin.infrastructures.dao.UserDaoJDBC;
 import org.helmo.mma.admin.infrastructures.repository.CsvRoomRepository;
 import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
 import org.helmo.mma.admin.infrastructures.repository.IcsCalendarRepository;
+import org.helmo.mma.admin.infrastructures.repository.IcsExportRepository;
 import org.helmo.mma.admin.infrastructures.storage.SqlDataStorageJDBC;
 import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.views.MainView;
@@ -66,7 +67,8 @@ public class Program {
                 UserRepository userRepository = new UserDaoJDBC(connection);
                 CalendarRepository calendarRepository = new CalendarDaoJDBC(connection);
                 SqlDataStorage dataStorage = new SqlDataStorageJDBC(connection);
-                new MainPresenter(mainView, roomRepository, userRepository, calendarRepository, dataStorage);
+                ExportRepository exportRepository = new IcsExportRepository();
+                new MainPresenter(mainView, roomRepository, userRepository, exportRepository, calendarRepository, dataStorage);
             }
         }
     }
@@ -76,6 +78,6 @@ public class Program {
         RoomRepository roomRepository = new CsvRoomRepository(path.resolve("room.csv"));
         UserRepository userRepository = new CsvUserRepository(path.resolve("user.csv"));
         CalendarRepository icsCalandarRepository =  new IcsCalendarRepository(path.resolve("calendar.ics"));
-        new MainPresenter(mainView, roomRepository, userRepository, icsCalandarRepository, null);
+        new MainPresenter(mainView, roomRepository, userRepository, null, icsCalandarRepository, null);
     }
 }

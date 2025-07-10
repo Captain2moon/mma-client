@@ -48,6 +48,8 @@ public interface View {
      */
     String[] book(List<String> service);
 
+    List<String> exportData();
+
     /**
      * Prompts the user to select a date.
      *

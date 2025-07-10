@@ -1,11 +1,8 @@
 package org.helmo.mma.admin.domains.entities;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.service.Users;
 
-import java.io.Console;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -139,6 +136,17 @@ public class Room {
         createPeriode(startTime, sortedEvents, minDuration, periodes, endTime);
 
         return periodes;
+    }
+
+    public List<Event> getAllEventsInPeriod(LocalDate start, LocalDate end) {
+        return events.stream()
+                .filter(event -> {
+                    LocalDate eventStartDate = event.start().toLocalDate();
+                    return ((eventStartDate.isEqual(start) || eventStartDate.isAfter(start)) &&
+                            (eventStartDate.isEqual(end) || eventStartDate.isBefore(end)));
+                })
+                .sorted(Comparator.comparing(Event::start))
+                .toList();
     }
 
     private void createPeriode(LocalTime startTime, List<Event> sortedEvents, Duration minDuration, List<LocalTime[]> periodes, LocalTime endTime) {

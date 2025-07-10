@@ -5,6 +5,8 @@ import org.helmo.mma.admin.domains.objet_value.Matricule;
 
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Interface représentant tout les utilisateurs, elle donne des méthode qui permet de récuper
@@ -42,4 +44,6 @@ public interface Users {
      * @return un tableau de string composé du nom et email
      */
     List<String> dataUser(Matricule matricule);
+
+    Map<Matricule, User> getUsers(Set<Matricule> matricules);
 }

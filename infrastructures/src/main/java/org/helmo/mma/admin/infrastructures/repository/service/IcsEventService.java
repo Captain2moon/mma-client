@@ -9,8 +9,6 @@ import net.fortuna.ical4j.model.component.VEvent;
 import net.fortuna.ical4j.model.parameter.Cn;
 import net.fortuna.ical4j.model.property.*;
 import net.fortuna.ical4j.model.property.immutable.ImmutableVersion;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.entities.Event;
 import org.helmo.mma.admin.infrastructures.dto.EventDto;
 
@@ -35,7 +33,7 @@ public class IcsEventService {
      */
     public VEvent addEvent(Event event, String  username, String email) {
         VEvent meeting = new VEvent();
-        Organizer booker = getOrgizer(username, email);
+        Organizer booker = getOrganizer(username, email);
         meeting.add(getUid(event));
         meeting.add(booker);
         meeting.add(new DtStart<>(formatDate(event.start())));
@@ -46,6 +44,13 @@ public class IcsEventService {
 
         return meeting;
 
+    }
+
+    public VEvent addEventWithServices(Event event, String  username, String email, List<String> services) {
+        var vEvent = addEvent(event, username, email);
+        vEvent.add(new Resources(services));
+
+        return vEvent;
     }
 
     /**
@@ -79,8 +84,8 @@ public class IcsEventService {
      * Extrait les events de fichier
      *
      * @param fileCalandar le fichier calendrier
-     * @param events un collection vide d'evnts
-     * @throws IOException lancé si un erreur de lecture est survenue
+     * @param events une collection vide d'events
+     * @throws IOException lancé si une erreur de lecture est survenue
      * @throws ParserException lancé si une erreur est lancé dans la construction des events
      */
     public void extractEventFile(BufferedReader fileCalandar, Set<Event> events) throws IOException, ParserException {
@@ -134,7 +139,7 @@ public class IcsEventService {
     }
 
 
-    private static Organizer getOrgizer(String username, String email) {
+    private static Organizer getOrganizer(String username, String email) {
         Organizer booker = new Organizer(URI.create("Mailto:" + email));
         booker.add(new Cn(username));
         return booker;
