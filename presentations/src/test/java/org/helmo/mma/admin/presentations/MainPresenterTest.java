@@ -37,10 +37,8 @@ public class MainPresenterTest {
     private ServiceRepository mockServiceRepository;
     @Mock
     private SqlDataStorage mockSqlDataStorage;
-
     @Mock
     private ExportRepository mockExport;
-
     MainPresenter presenter;
 
     @BeforeEach
@@ -57,8 +55,15 @@ public class MainPresenterTest {
 
         when(mockSqlDataStorage.getServiceRepository()).thenReturn(mockServiceRepository);
 
+        PresenterContext context = new PresenterContext(
+                mockRoomRepository,
+                mockUserRepository,
+                mockCalendarRepository,
+                mockExport
+        );
+
         this.presenter = new MainPresenter(
-                mockView, mockRoomRepository, mockUserRepository, mockExport, mockCalendarRepository, mockSqlDataStorage);
+                mockView,context, mockSqlDataStorage);
     }
 
     @Test
