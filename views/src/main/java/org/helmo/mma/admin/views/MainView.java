@@ -205,8 +205,8 @@ public class MainView implements View {
 
        System.out.println("Indiquer la salle (exemple: A00)");
        String room = SCANNER.nextLine().toUpperCase();
-       while(!room.matches("^[A-Z]{2}\\d$") ||!presenter.existIdRoom(room)) {
-           System.out.println("Salle inconnu: ");
+       while(!room.matches("^[A-Z]{2}\\d$")) {
+           System.out.println("Format incorrect: ");
            room = SCANNER.nextLine().toUpperCase();
        }
        dataExport.add(room);

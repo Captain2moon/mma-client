@@ -6,7 +6,7 @@ import org.helmo.mma.admin.domains.objet_value.Matricule;
 import java.time.LocalDateTime;
 
 /**
- * Record représent un évent. Un évent posséde un id de salle, un matricule uilisateir, et date de début et de fin
+ * Record représent un évent. Un évent posséde un id de salle, un matricule utilisateur, une date de début et de fin ,
  * un titre et un déscription
  *
  * @param idRoom l'id de la salle

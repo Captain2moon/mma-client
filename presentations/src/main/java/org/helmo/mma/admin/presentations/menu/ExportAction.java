@@ -15,7 +15,8 @@ import java.time.LocalDate;
 import java.util.*;
 
 /**
- * todo: Faire les message de confirmation et d'erreur
+ * todo: Faire les message de confirmation et d'erreur :
+ * - Transfère la verif du matricule de la view au presenter
  */
 
 public class ExportAction implements MenuAction {
@@ -36,57 +37,63 @@ public class ExportAction implements MenuAction {
 
         LocalDate start = LocalDate.parse(dataExport.get(1));
         LocalDate end =  LocalDate.parse(dataExport.get(2));
-        IdRoom id = new IdRoom(dataExport.getFirst());
+        String id = dataExport.getFirst();
         String pathAbsolue = dataExport.getLast();
 
-        boolean error = checkDate(start, end) || checkPath(Path.of(pathAbsolue));
-
-        if (tryRunExport(error, id, start, end, pathAbsolue)) {
-            return;
-        }
+        String error = getErrorMessage(start, end, pathAbsolue, id);
+        tryRunExport(error, id, start, end, pathAbsolue);
 
 
         presenter.createCalandar();
     }
 
-    private boolean tryRunExport(boolean error, IdRoom id, LocalDate start, LocalDate end, String path) {
-        if (error) {
-            return false;
+    private void tryRunExport(String error, String idString, LocalDate start, LocalDate end, String path) {
+        if (!error.isEmpty()) {
+            view.show("\nFichier ics non créé\n" + error);
+            return;
         }
 
         try {
+            IdRoom id = new IdRoom(idString);
             processor.processExport(id, start, end, path);
+            view.show("Fichier ics créé, valide et contenant les occupations correspondantes");
         } catch (ReadException e) {
             LOGGER.fatal("Erreur de lecture", e);
             view.show("Erreur lors de la lecture des réservations");
-            return true;
         } catch (WriteFileException e) {
             LOGGER.error("Erreur d'écriture", e);
             view.show("Erreur lors de la création du fichier");
         }
+    }
 
-        return false;
+    private String getErrorMessage(LocalDate start, LocalDate end, String  path, String id) {
+        StringBuilder sb = new StringBuilder();
+
+        if (checkRoom(id)) {
+            sb.append("Salle non trouvée\n");
+        }
+        if (checkDate(start, end)) {
+            sb.append("Période invalide\n");
+        }
+
+        if (checkPath(Path.of(path))) {
+            sb.append("Chemin vers le fichier incorrect\n");
+        }
+
+        return sb.toString();
     }
 
     private boolean checkPath(Path path) {
         Path parent = path.getParent();
-        boolean error = false;
 
-        if (!path.isAbsolute()) {
-            view.show(String.format("Erreur : Le chemin \"%s\" n'est pas absolu.", path));
-            error = true;
-        } else if (parent == null || !Files.exists(parent)) {
-            view.show("Erreur : Le dossier de destination n'existe pas.");
-            error = true;
-        }
-        return error;
+        return !path.isAbsolute() || parent == null || !Files.exists(parent);
     }
 
     private boolean checkDate(LocalDate start, LocalDate end) {
-        if (start.isAfter(end)) {
-            view.show("Erreur: La date de débus ne doit pas être après la date de fin");
-           return true;
-        }
-        return false;
+        return start.isAfter(end);
+    }
+
+    private boolean checkRoom(String idRoom) {
+        return !presenter.existIdRoom(idRoom);
     }
 }

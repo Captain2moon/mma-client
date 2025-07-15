@@ -145,15 +145,6 @@ public class RoomTest {
         assertTrue(result);
     }
 
-//    @Test
-//    void givenNoEvent_whenCallGetPeriodeFor6_thenReturnfourPeriodes() {
-//        List<LocalTime[]> periodes;
-//
-//        periodes = room.getPeriode(6, LocalDate.now());
-//
-//        assertEquals(10, periodes.size());
-//    }
-
     @Test
     void givenEvent9h10h_whenCallGetPeriodeFor6_thenReturnOnePeriodes() {
         room.add(new Event(
@@ -171,4 +162,56 @@ public class RoomTest {
         assertEquals(1, periodes.size());
     }
 
+    @Test
+    void givenEventInAndOutPeriod_whenCallGetAllEventsInPeriod_thenReturnSortedFilteredList() {
+        Event eventBefore = new Event(
+                new IdRoom("LC1"),
+                new Matricule("Q230182"),
+                LocalDateTime.of(2024, 10, 10, 10, 0),
+                LocalDateTime.of(2024, 10, 10, 12, 0),
+                "Before period",
+                "Hors période"
+        );
+
+        Event eventInPeriod1 = new Event(
+                new IdRoom("LC1"),
+                new Matricule("Q230183"),
+                LocalDateTime.of(2024, 10, 15, 9, 0),
+                LocalDateTime.of(2024, 10, 15, 11, 0),
+                "Inside period 1",
+                "Dans la période"
+        );
+
+        Event eventInPeriod2 = new Event(
+                new IdRoom("LC1"),
+                new Matricule("Q230184"),
+                LocalDateTime.of(2024, 10, 18, 14, 0),
+                LocalDateTime.of(2024, 10, 18, 16, 0),
+                "Inside period 2",
+                "Dans la période"
+        );
+
+        Event eventAfter = new Event(
+                new IdRoom("LC1"),
+                new Matricule("Q230185"),
+                LocalDateTime.of(2024, 10, 25, 10, 0),
+                LocalDateTime.of(2024, 10, 25, 12, 0),
+                "After period",
+                "Hors période"
+        );
+
+        room.add(eventBefore);
+        room.add(eventInPeriod2);
+        room.add(eventInPeriod1);
+        room.add(eventAfter);
+
+        List<Event> eventsInPeriod = room.getAllEventsInPeriod(
+                LocalDate.of(2024, 10, 14),
+                LocalDate.of(2024, 10, 20)
+        );
+
+        assertEquals(2, eventsInPeriod.size());
+        assertEquals(eventInPeriod1, eventsInPeriod.get(0));
+        assertEquals(eventInPeriod2, eventsInPeriod.get(1));
+    }
 }

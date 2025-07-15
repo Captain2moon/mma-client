@@ -138,6 +138,18 @@ public class Room {
         return periodes;
     }
 
+    /**
+     * Récupère tous les événements dont la date de début est comprise entre deux dates incluses.
+     *
+     *<p>
+     *    Les événements retournés ont un date de débus supérieure ou égale à {@code start} et inférieur ou égal à {@code end}.
+     *    La liste retournée est trié par date de début croissante.
+     *</p>
+     *
+     * @param start la date de début de la période (inclus)
+     * @param end la date de fin de la période (inclus)
+     * @return une liste triée des événements qui commence dans la période spécifiée.
+     */
     public List<Event> getAllEventsInPeriod(LocalDate start, LocalDate end) {
         return events.stream()
                 .filter(event -> {
