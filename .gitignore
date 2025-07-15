@@ -28,3 +28,5 @@ out
 
 logs/*.log
 **/logs/*.log
+
+infrastructures/src/test/resources/icsExportRepositoryTests.ics
