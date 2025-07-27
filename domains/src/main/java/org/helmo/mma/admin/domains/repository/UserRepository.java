@@ -3,6 +3,7 @@ package org.helmo.mma.admin.domains.repository;
 import org.helmo.mma.admin.domains.entities.Room;
 import org.helmo.mma.admin.domains.entities.User;
 import org.helmo.mma.admin.domains.exception.ReadException;
+import org.helmo.mma.admin.domains.objet_value.Matricule;
 
 import java.util.Set;
 
@@ -21,4 +22,6 @@ public interface UserRepository {
      * @throws ReadException une exception lancé lors d'un {@link java.io.IOException}
      */
     Set<User> read() throws ReadException;
+
+    boolean existsUser(Matricule matricule) throws ReadException;
 }

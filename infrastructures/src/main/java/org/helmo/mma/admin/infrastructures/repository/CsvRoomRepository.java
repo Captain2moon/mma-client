@@ -61,6 +61,11 @@ public class CsvRoomRepository implements RoomRepository {
         return roomsCsv;
     }
 
+    @Override
+    public boolean existsRoom(IdRoom idRoom) throws ReadException {
+        return false;
+    }
+
     private void createRoom(BufferedReader reader, Set<Room> roomsCsv) throws IOException {
         String line;
 

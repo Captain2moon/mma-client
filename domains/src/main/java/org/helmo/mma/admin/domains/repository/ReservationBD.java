@@ -40,6 +40,7 @@ public interface ReservationBD extends CalendarRepository{
      */
     int getID(String idRoom, LocalDateTime start) throws ReadException;
 
+    boolean overlaps(LocalDateTime start, LocalDateTime end) throws ReadException;
 
     @Override
     Set<Event> read() throws ReadException;

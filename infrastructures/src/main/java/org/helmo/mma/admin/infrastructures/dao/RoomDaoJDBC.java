@@ -55,4 +55,19 @@ public class RoomDaoJDBC implements RoomRepository {
 
         return rooms;
     }
+
+    @Override
+    public boolean existsRoom(IdRoom idRoom) throws ReadException {
+        String query = "SELECT * FROM Room WHERE Id_Room = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setString(1, idRoom.getId());
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next();
+            }
+        } catch (SQLException e) {
+            LOOGER.error(e.getMessage());
+            throw new ReadException("Une erreur lors de la lecture du la table  \"Room\" est survenu", e);
+        }
+    }
 }

@@ -69,7 +69,7 @@ public class ReservationService {
      */
     public void searchReservation() throws DataBaseException {
         String[] data = mainView.encoderReservationRecherche();
-        org.helmo.mma.admin.domains.service.ReservationService reservationService =
+        ReservationManager reservationService =
                 new org.helmo.mma.admin.domains.service.ReservationService(dataStorage);
 
         List<String> services = dataStorage == null ?

@@ -55,4 +55,21 @@ public class UserDaoJDBC implements UserRepository {
 
         return users;
     }
+
+    @Override
+    public boolean existsUser(Matricule matricule) throws ReadException {
+        String query = "SELECT * FROM Utilisateur WHERE Id_User = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setString(1, matricule.getUserMatricule());
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next();
+            }
+        } catch (SQLException e) {
+            LOOGER.error(e.getMessage());
+            throw new ReadException("Une erreur lors de la lecture du la table  \"User\" est survenu", e);
+        }
+
+
+    }
 }

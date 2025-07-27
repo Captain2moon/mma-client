@@ -150,7 +150,8 @@ public class MainView implements View {
                 3. Rechercher une reservation
                 4. Trouver une potentiel reservation
                 5. Exporter un fichier des salles occupées
-                6. Quitter
+                6. Importé les donnée des salles occupées
+                7. Quitter
                 
                 Quels option voulez-vous activez: 
                 
@@ -263,6 +264,13 @@ public class MainView implements View {
         } while (!date.matches("^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"));
 
         return date;
+    }
+
+    @Override
+    public String getPathForImport() {
+        System.out.println("Indiquer le chemin du fichier (chemin absolue): ");
+
+        return SCANNER.nextLine();
     }
 
     private void checkExistUserRoom(String[] data) {

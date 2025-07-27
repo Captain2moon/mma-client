@@ -86,7 +86,7 @@ public class ExportAction implements MenuAction {
     private boolean checkPath(Path path) {
         Path parent = path.getParent();
 
-        return !path.isAbsolute() || parent == null || !Files.exists(parent);
+        return !path.isAbsolute() || parent == null || !Files.exists(parent) || !path.toString().toLowerCase().endsWith(".ics");
     }
 
     private boolean checkDate(LocalDate start, LocalDate end) {

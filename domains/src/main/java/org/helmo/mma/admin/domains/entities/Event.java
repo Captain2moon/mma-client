@@ -60,4 +60,8 @@ public record Event(IdRoom idRoom, Matricule matricule,
     public boolean isBetweenButNotEnd(LocalDateTime dateTime) {
         return (dateTime.equals(start()) || (dateTime.isAfter(start()) && dateTime.isBefore(end())));
     }
+
+    public boolean overlaps(Event other) {
+        return this.start().isBefore(other.end()) && other.start().isBefore(this.end());
+    }
 }

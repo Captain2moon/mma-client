@@ -58,6 +58,44 @@ public class ServiceDaoJDBCTest {
     }
 
     @Test
+    public void ShouldReturnId_whenLabelExists() throws Exception {
+        var label = "Projecteur";
+        var expectedID = 3;
+
+        var result = serviceDao.getId(label);
+
+        assertEquals(expectedID, result);
+    }
+
+    @Test
+    public void ShouldReturnMinusOne_whenServicesDoesNotExist() throws Exception {
+        var label = "Micro";
+        var expectedID = -1;
+
+        var result = serviceDao.getId(label);
+
+        assertEquals(expectedID, result);
+    }
+
+    @Test
+    public void ShouldReturnTrue_whenLabelExists() throws Exception {
+        var label = "Projecteur";
+
+        var result = serviceDao.existLabel(label);
+
+        assertTrue(result);
+    }
+
+    @Test
+    public void ShouldReturnFalse_whenLabelDoesNotExist() throws Exception {
+        var label = "Micro";
+
+        var result = serviceDao.existLabel(label);
+
+        assertFalse(result);
+    }
+
+    @Test
     public void ShouldReadExeption_WhenCallReadAllAndConnectionIsClose () throws SQLException {
         connection.close();
 
@@ -76,5 +114,19 @@ public class ServiceDaoJDBCTest {
         connection.close();
 
         assertThrows(ReadException.class, () -> serviceDao.getLabel(1));
+    }
+
+    @Test
+    public void ShouldReadException_whenCallGetIdAndConnectionIsClose() throws SQLException {
+        connection.close();
+
+        assertThrows(ReadException.class, () -> serviceDao.getId("Projecteur"));
+    }
+
+    @Test
+    public void ShouldReadException_whenCallExistLabelAndConnectionIsClose() throws SQLException {
+        connection.close();
+
+        assertThrows(ReadException.class, () -> serviceDao.existLabel("Projecteur"));
     }
 }

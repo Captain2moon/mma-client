@@ -17,8 +17,8 @@ import java.io.IOException;
 import java.net.URI;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Service qui crée le calendrier d'évenement à partir du ical4j
@@ -97,6 +97,29 @@ public class IcsEventService {
         for (CalendarComponent vEvent : vEvents) {
             EventDto event = createEventDto(vEvent);
             events.add(event.createEvent());
+        }
+    }
+
+    public void extractEventFileWithServices(BufferedReader fileCalandar, Map<Event, List<String>> events) throws IOException, ParserException {
+        CalendarBuilder builder = new CalendarBuilder();
+        Calendar calendar = builder.build(fileCalandar);
+
+        List<CalendarComponent> vEvents = calendar.getComponents();
+
+        for (CalendarComponent vEvent : vEvents) {
+            EventDto event = createEventDto(vEvent);
+            List<Property> resourceProp = vEvent.getProperties("RESOURCES");
+            List<String> services = new ArrayList<>();
+
+
+            if (!resourceProp.isEmpty()) {
+                String rawValue = resourceProp.getFirst().getValue();
+                services = Arrays.stream(rawValue.split(","))
+                        .map(String::trim)
+                        .toList();
+            }
+
+            events.put(event.createEvent(), services);
         }
     }
 

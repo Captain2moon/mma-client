@@ -39,6 +39,9 @@ public class MainPresenterTest {
     private SqlDataStorage mockSqlDataStorage;
     @Mock
     private ExportRepository mockExport;
+
+    @Mock
+    private ImportRepository mockImport;
     MainPresenter presenter;
 
     @BeforeEach
@@ -59,7 +62,8 @@ public class MainPresenterTest {
                 mockRoomRepository,
                 mockUserRepository,
                 mockCalendarRepository,
-                mockExport
+                mockExport,
+                mockImport
         );
 
         this.presenter = new MainPresenter(
@@ -123,7 +127,7 @@ public class MainPresenterTest {
 
     @Test
     void givenChoixEgal6_whenCallGestionMenu_thenExit() throws Exception {
-        int choix = 6;
+        int choix = 7;
 
         presenter.gestionMenu(choix);
 
@@ -152,7 +156,7 @@ public class MainPresenterTest {
 
     @Test
     void givenChoix7_whenCallIsChoiceRight_thenReturnFalse() throws Exception {
-        int choix = 7;
+        int choix = 8;
 
         boolean result = presenter.isChoiseRigh(choix);
 

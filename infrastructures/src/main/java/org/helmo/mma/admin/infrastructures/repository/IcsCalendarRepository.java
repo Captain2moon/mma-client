@@ -72,7 +72,6 @@ public class IcsCalendarRepository implements CalendarRepository {
     public Set<Event> read() throws ReadException {
         Set<Event> events = new HashSet<>();
 
-
         try (BufferedReader fileCalandar = Files.newBufferedReader(path, StandardCharsets.UTF_8)){
                 icsEventService.extractEventFile(fileCalandar, events);
         } catch (IOException | ParserException e) {

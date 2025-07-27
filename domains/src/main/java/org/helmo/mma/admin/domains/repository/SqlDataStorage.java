@@ -34,4 +34,8 @@ public interface SqlDataStorage {
     ReservationBD getCalendarRepository();
     ReservationServiceRepository getReservationServiceRepository();
     ServiceRepository getServiceRepository();
+
+    RoomRepository getRoomRepository();
+
+    UserRepository getUserRepository();
 }

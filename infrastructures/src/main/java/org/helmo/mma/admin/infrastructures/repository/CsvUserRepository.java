@@ -62,6 +62,11 @@ public class CsvUserRepository implements UserRepository {
         return usersCsv;
     }
 
+    @Override
+    public boolean existsUser(Matricule matricule) throws ReadException {
+        return false;
+    }
+
     private void createUser(BufferedReader reader, Set<User> usersCsv) throws IOException {
         String line;
 

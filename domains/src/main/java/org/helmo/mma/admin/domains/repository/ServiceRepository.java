@@ -18,4 +18,8 @@ public interface ServiceRepository {
     boolean isIdExist(int id) throws ReadException;
 
     String getLabel(int idService) throws ReadException;
+
+    boolean existLabel(String label) throws ReadException;
+
+    int getId(String label) throws ReadException;
 }

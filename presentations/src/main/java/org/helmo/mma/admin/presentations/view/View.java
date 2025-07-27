@@ -77,4 +77,6 @@ public interface View {
      * @param proposalReservation the reservation proposal data to display, represented by a {@code ProposalReservation}.
      */
     void showTableurReservation(ProposalReservation proposalReservation);
+
+    String getPathForImport();
 }

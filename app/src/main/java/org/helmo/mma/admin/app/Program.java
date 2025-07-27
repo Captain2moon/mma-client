@@ -1,6 +1,8 @@
 package org.helmo.mma.admin.app;
 
 import joptsimple.OptionException;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.exception.CreateFileException;
 import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.repository.*;
@@ -8,10 +10,7 @@ import org.helmo.mma.admin.infrastructures.dao.CalendarDaoJDBC;
 import org.helmo.mma.admin.infrastructures.dao.RoomDaoJDBC;
 import org.helmo.mma.admin.infrastructures.dao.ServiceDaoJDBC;
 import org.helmo.mma.admin.infrastructures.dao.UserDaoJDBC;
-import org.helmo.mma.admin.infrastructures.repository.CsvRoomRepository;
-import org.helmo.mma.admin.infrastructures.repository.CsvUserRepository;
-import org.helmo.mma.admin.infrastructures.repository.IcsCalendarRepository;
-import org.helmo.mma.admin.infrastructures.repository.IcsExportRepository;
+import org.helmo.mma.admin.infrastructures.repository.*;
 import org.helmo.mma.admin.infrastructures.storage.SqlDataStorageJDBC;
 import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.presentations.PresenterContext;
@@ -25,7 +24,7 @@ import java.util.Arrays;
 
 
 public class Program {
-
+    private static final Logger LOGGER = LogManager.getLogger();
     private static final String FICHIER = "Fichier";
     private static final String BD = "BD";
 
@@ -43,6 +42,7 @@ public class Program {
         } catch (IllegalArgumentException | CreateFileException | ReadException | IllegalStateException | SQLException e) {
             mainView.show(e.getMessage());
         } catch (Exception e) {
+            LOGGER.error(e);
             mainView.show("Une erreur est survenue");
         }
     }
@@ -69,7 +69,8 @@ public class Program {
                 CalendarRepository calendarRepository = new CalendarDaoJDBC(connection);
                 SqlDataStorage dataStorage = new SqlDataStorageJDBC(connection);
                 ExportRepository exportRepository = new IcsExportRepository();
-                PresenterContext context = new PresenterContext(roomRepository, userRepository, calendarRepository, exportRepository);
+                ImportRepository importRepository = new IcsImportRepository();
+                PresenterContext context = new PresenterContext(roomRepository, userRepository, calendarRepository, exportRepository, importRepository);
                 new MainPresenter(mainView, context, dataStorage);
             }
         }
@@ -80,7 +81,7 @@ public class Program {
         RoomRepository roomRepository = new CsvRoomRepository(path.resolve("room.csv"));
         UserRepository userRepository = new CsvUserRepository(path.resolve("user.csv"));
         CalendarRepository icsCalandarRepository =  new IcsCalendarRepository(path.resolve("calendar.ics"));
-        PresenterContext context = new PresenterContext(roomRepository, userRepository, icsCalandarRepository, null);
+        PresenterContext context = new PresenterContext(roomRepository, userRepository, icsCalandarRepository, null, null);
         new MainPresenter(mainView, context, null);
     }
 }

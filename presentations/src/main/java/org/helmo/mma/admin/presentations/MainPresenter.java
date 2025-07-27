@@ -18,6 +18,8 @@ import java.util.*;
  * ou faire une demande de réservation
  */
 public class MainPresenter {
+    private static final int FIRST_ACTION = 1;
+    private static final int LAST_ACTION = 7;
     private final View mainView;
     private final ReservationService reservationService;
 
@@ -53,7 +55,7 @@ public class MainPresenter {
         reservationService = initializer.buildReservationService(mainView, allRoom, allUser, dataStorage);
         ExportService processor = initializer.buildExportService(allRoom, allUser, dataStorage, context.exportRepository());
 
-        initMenu(service, processor);
+        initMenu(service, processor, dataStorage);
         onEnter();
     }
 
@@ -64,7 +66,7 @@ public class MainPresenter {
      * @return true si le choix est égal à une valeur autorisé
      */
     public boolean isChoiseRigh(int choix) {
-        return choix >= 1 && choix <= 6;
+        return choix >= FIRST_ACTION && choix <= LAST_ACTION;
     }
 
     public void setDate(LocalDate date) {
@@ -124,13 +126,14 @@ public class MainPresenter {
     }
 
 
-    private void initMenu(List<String> service, ExportService processor) throws ReadException {
-        menuActions.put(1, new ChooseDateAction(this, mainView));
+    private void initMenu(List<String> service, ExportService processor, SqlDataStorage storage) throws ReadException {
+        menuActions.put(FIRST_ACTION, new ChooseDateAction(this, mainView));
         menuActions.put(2, new ReservationAction(reservationService, context.calendarRepository(), service,  this));
         menuActions.put(3, new SearchReservationAction(reservationService, this));
         menuActions.put(4, new SearchReservationPotentielAction(reservationService, this));
         menuActions.put(5, new ExportAction(this, mainView, processor));
-        menuActions.put(6, new ExitAction(mainView));
+        menuActions.put(6, new ImportAction(this, mainView, context.importRepository(), storage, allRoom));
+        menuActions.put(LAST_ACTION, new ExitAction(mainView));
     }
 
 

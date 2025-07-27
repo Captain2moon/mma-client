@@ -23,6 +23,7 @@ import java.util.Set;
  * </p>
  */
 public class CalendarDaoJDBC implements ReservationBD {
+    public static final String READ_DB_RESERVATION_ERROR = "Une erreur lors de la lecture du la table  \"Reservation\" est survenu";
     private final Connection connection;
     private static final Logger LOOGER = LogManager.getLogger();
 
@@ -54,7 +55,7 @@ public class CalendarDaoJDBC implements ReservationBD {
             }
         } catch (SQLException e) {
             LOOGER.error(e.getMessage());
-            throw new ReadException("Une erreur lors de la lecture du la table  \"Reservation\" est survenu", e);
+            throw new ReadException(READ_DB_RESERVATION_ERROR, e);
         }
 
         return events;
@@ -87,7 +88,7 @@ public class CalendarDaoJDBC implements ReservationBD {
             return getIdInReservationTable(idRoom, start, end, preparedStatement);
         } catch (SQLException e) {
             LOOGER.error(e.getMessage());
-            throw new ReadException("Une erreur lors de la lecture du la table  \"Reservation\" est survenu", e);
+            throw new ReadException(READ_DB_RESERVATION_ERROR, e);
         }
     }
 
@@ -99,10 +100,26 @@ public class CalendarDaoJDBC implements ReservationBD {
             return getIdInReservationTable(idRoom, start, start, preparedStatement);
         } catch (SQLException e) {
             LOOGER.error(e.getMessage());
-            throw new ReadException("Une erreur lors de la lecture du la table  \"Reservation\" est survenu", e);
+            throw new ReadException(READ_DB_RESERVATION_ERROR, e);
         }
     }
 
+    @Override
+    public boolean overlaps(LocalDateTime start, LocalDateTime end) throws ReadException {
+        String query = "SELECT * FROM Reservation WHERE _start < ? AND _end > ? LIMIT 1";
+
+        try (PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setTimestamp(1, Timestamp.valueOf(end));
+            statement.setTimestamp(2, Timestamp.valueOf(start));
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next();
+            }
+        } catch (SQLException e) {
+            LOOGER.error(e.getMessage());
+            throw new ReadException(READ_DB_RESERVATION_ERROR, e);
+        }
+    }
     private static int getIdInReservationTable(String idRoom, LocalDateTime firstTime, LocalDateTime secondTime, PreparedStatement preparedStatement) throws SQLException {
         preparedStatement.setString(1, idRoom);
         preparedStatement.setTimestamp(2, Timestamp.valueOf(firstTime));

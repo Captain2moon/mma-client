@@ -5,15 +5,12 @@ import org.apache.logging.log4j.Logger;
 import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.repository.ServiceRepository;
 
-import javax.lang.model.element.Name;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Implementation of the {@link ServiceRepository} interface using JDBC to interact with a database.
@@ -22,6 +19,7 @@ import java.util.Set;
  * </p>
  */
 public class ServiceDaoJDBC implements ServiceRepository {
+    public static final String READ_DB_SERVICE_ERROR = "Une erreur lors de la lecture du la table  \"Service\" est survenu";
     private final Connection connection;
     private static final Logger LOOGER = LogManager.getLogger();
 
@@ -47,7 +45,7 @@ public class ServiceDaoJDBC implements ServiceRepository {
 
         } catch (SQLException e) {
             LOOGER.error(e.getMessage());
-            throw new ReadException("Une erreur lors de la lecture du la table  \"Service\" est survenu", e);
+            throw new ReadException(READ_DB_SERVICE_ERROR, e);
         }
 
         return result;
@@ -63,7 +61,7 @@ public class ServiceDaoJDBC implements ServiceRepository {
             }
         } catch (SQLException e) {
             LOOGER.error(e.getMessage());
-            throw new ReadException("Une erreur lors de la lecture du la table  \"Service\" est survenu", e);
+            throw new ReadException(READ_DB_SERVICE_ERROR, e);
         }
     }
 
@@ -80,9 +78,43 @@ public class ServiceDaoJDBC implements ServiceRepository {
             }
         } catch (SQLException e) {
             LOOGER.error(e.getMessage());
-            throw new ReadException("Une erreur lors de la lecture du la table  \"Service\" est survenu", e);
+            throw new ReadException(READ_DB_SERVICE_ERROR, e);
         }
 
         return "";
+    }
+
+    @Override
+    public int getId(String label) throws ReadException {
+        String query = "SELECT * FROM Service WHERE label = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setString(1, label);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getInt("id_service");
+                }
+            }
+        } catch (SQLException e) {
+            LOOGER.error(e.getMessage());
+            throw new ReadException(READ_DB_SERVICE_ERROR, e);
+        }
+
+        return -1;
+    }
+
+    @Override
+    public boolean existLabel(String label) throws ReadException {
+        String query = "SELECT * FROM Service WHERE label = ?";
+
+        try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+            preparedStatement.setString(1, label);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                return resultSet.next();
+            }
+        } catch (SQLException e) {
+            LOOGER.error(e.getMessage());
+            throw new ReadException(READ_DB_SERVICE_ERROR, e);
+        }
     }
 }
