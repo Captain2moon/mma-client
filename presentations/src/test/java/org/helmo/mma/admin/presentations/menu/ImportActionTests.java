@@ -5,6 +5,7 @@ import org.helmo.mma.admin.domains.exception.ReadException;
 import org.helmo.mma.admin.domains.objet_value.IdRoom;
 import org.helmo.mma.admin.domains.objet_value.Matricule;
 import org.helmo.mma.admin.domains.repository.*;
+import org.helmo.mma.admin.domains.service.Rooms;
 import org.helmo.mma.admin.presentations.MainPresenter;
 import org.helmo.mma.admin.presentations.view.View;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,13 +34,16 @@ public class ImportActionTests {
     private ImportRepository mockImportRepository;
     @Mock
     private SqlDataStorage mockSqlDataStorage;
+
+    @Mock
+    private Rooms mockRooms;
     private MenuAction importAction;
 
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
 
-        this.importAction = new ImportAction(mockPresenter, mockView, mockImportRepository, mockSqlDataStorage);
+        this.importAction = new ImportAction(mockPresenter, mockView, mockImportRepository, mockSqlDataStorage, mockRooms);
     }
 
     @Test
