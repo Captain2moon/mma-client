@@ -64,9 +64,9 @@ public class ImportAction implements MenuAction {
 
         reservationService.importAndAddEventWithServices(importedEvent, eventsWithService);
 
-//        importedEvent.forEach(event -> {
-//            rooms.addEventToRoom(event, event.idRoom());
-//        });
+        importedEvent.forEach(event -> {
+            rooms.addEventToRoom(event, event.idRoom());
+        });
     }
 
     private boolean checkNoOverlapInFile(List<Event> importedEvent) {
